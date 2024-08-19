@@ -1,0 +1,41 @@
+{
+  "name": "sms-manager",
+  "title": "SMS Manager",
+  "version": "1.0.0",
+  "description": "SMS Manager for WooCommerce allows you to send SMS notifications to your customers.",
+  "homepage": "https://beautifulplugins.com/plugins/sms-manager/",
+  "license": "GPL-2.0-or-later",
+  "author": "BeautifulPlugins",
+  "prettier": "@wordpress/prettier-config",
+  "scripts": {
+    "build": "wp-scripts build && grunt build",
+    "check-engines": "wp-scripts check-engines",
+    "check-licenses": "wp-scripts check-licenses",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "lint:md:docs": "wp-scripts lint-md-docs",
+    "lint:pkg-json": "wp-scripts lint-pkg-json",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "start": "wp-scripts start",
+    "test:e2e": "wp-scripts test-e2e",
+    "test:unit": "wp-scripts test-unit-js"
+  },
+  "devDependencies": {
+    "@lodder/time-grunt": "^4.0.0",
+    "@wordpress/scripts": "^28.5.0",
+    "clean-webpack-plugin": "^4.0.0",
+    "copy-webpack-plugin": "^11.0.0",
+    "grunt": "^1.6.1",
+    "grunt-checktextdomain": "^1.0.1",
+    "grunt-wp-i18n": "^1.0.3",
+    "load-grunt-tasks": "^5.1.0",
+    "webpack-remove-empty-scripts": "^1.0.4"
+  },
+  "browserslist": [
+    "> 0.1%",
+    "ie 8",
+    "ie 9"
+  ]
+}
