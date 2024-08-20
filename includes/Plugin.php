@@ -214,11 +214,13 @@ class Plugin {
 	 * @return void
 	 */
 	public function init() {
-		// Initialize the plugin.
-
+		// Load the admin class.
 		if ( is_admin() ) {
-			// Load admin classes.
+			new Admin\Admin();
 		}
+
+		// Load the notifications class.
+		new Handlers\Notifications();
 
 		/**
 		 * Fires when the plugin is initialized.
