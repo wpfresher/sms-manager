@@ -210,7 +210,7 @@ class Admin {
 		$text_message = ! empty( $text_message ) ? $text_message : $default_text;
 		?>
 		<textarea name="smsm_sms_manager[text_message]" id="smsm_sms_manager[text_message]" class="regular-text" rows="4"><?php echo esc_textarea( $text_message ); ?></textarea>
-		<p class="description"><?php esc_html_e( 'Enter the text message to be sent. Use the following placeholders: {total_amount}, {product_title}, {order_number}, {order_date}, {order_status}.', 'sms-manager' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Enter the text message to be sent. Use the following placeholders: {total_amount}, {order_number}, {order_date}, {order_status}.', 'sms-manager' ); ?></p>
 		<?php
 	}
 }
