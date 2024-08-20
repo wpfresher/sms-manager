@@ -139,6 +139,15 @@ class Plugin {
 	 */
 	public function activate() {
 		update_option( 'smsm_version', SMSM_VERSION );
+
+		// Set default settings.
+		$default_settings = array(
+			'sms_is_enabled'      => 'no',
+			'twilio_sid'          => '',
+			'twilio_token'        => '',
+			'twilio_phone_number' => '',
+			'text_message'        => __( 'Your order#{order_number} is {order_status}. Thank you for shopping with us.', 'sms-manager' ),
+		);
 	}
 
 	/**
