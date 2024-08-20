@@ -75,6 +75,7 @@ Thumbs.db
 *.*.map
 
 # Build related files
+assets
 src
 /src/js
 /src/css
