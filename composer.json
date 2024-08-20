@@ -40,8 +40,7 @@
       "composer dump-autoload"
     ],
     "phpcs": "@php ./vendor/bin/phpcs --standard=phpcs.xml -s -v",
-    "phpcbf": "@php ./vendor/bin/phpcbf --standard=phpcs.xml -v",
-    "test": "phpunit"
+    "phpcbf": "@php ./vendor/bin/phpcbf --standard=phpcs.xml -v"
   },
   "extra": {}
 }
