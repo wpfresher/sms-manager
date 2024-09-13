@@ -118,7 +118,7 @@ msgid "Twilio settings are not configured properly."
 msgstr ""
 
 #. Plugin URI of the plugin/theme
-msgid "https://beautifulplugins.com/plugins/sms-manager/"
+msgid "https://beautifulplugins.com/sms-manager/"
 msgstr ""
 
 #. Description of the plugin/theme

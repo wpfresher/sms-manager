@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       SMS Manager
- * Plugin URI:        https://beautifulplugins.com/plugins/sms-manager/
+ * Plugin URI:        https://beautifulplugins.com/sms-manager/
  * Description:       SMS Manager for WooCommerce allows you to send SMS notifications to your customers.
  * Version:           1.0.0
  * Requires at least: 5.0

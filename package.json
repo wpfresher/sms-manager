@@ -3,7 +3,7 @@
   "title": "SMS Manager",
   "version": "1.0.0",
   "description": "SMS Manager for WooCommerce allows you to send SMS notifications to your customers.",
-  "homepage": "https://beautifulplugins.com/plugins/sms-manager/",
+  "homepage": "https://beautifulplugins.com/sms-manager/",
   "license": "GPL-2.0-or-later",
   "author": "BeautifulPlugins",
   "prettier": "@wordpress/prettier-config",
