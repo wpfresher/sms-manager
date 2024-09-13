@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSManager\Admin;
+namespace SMSM\Admin;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * Admin class.
  *
  * @since 1.0.0
- * @package SMSManager
+ * @package SMSM
  */
 class Admin {
 	/**

@@ -3,7 +3,7 @@
  * SMS Manager Uninstall.
  *
  * @since 1.0.0
- * @package SMSManager
+ * @package SMSM
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit; // Exit if accessed directly.

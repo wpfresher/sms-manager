@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSManager\Handlers;
+namespace SMSM\Handlers;
 
 use Twilio\Rest\Client;
 
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * This class is used to sending SMS notifications with Twilio.
  *
  * @since 1.0.0
- * @package SMSManager
+ * @package SMSM
  */
 class Notifications {
 	/**

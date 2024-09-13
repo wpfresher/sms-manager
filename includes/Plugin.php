@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSManager;
+namespace SMSM;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * Plugin class.
  *
  * @since 1.0.0
- * @package SMSManager
+ * @package SMSM
  */
 class Plugin {
 	/**
@@ -128,6 +128,7 @@ class Plugin {
 	public function declare_compatibility() {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', SMSM_FILE, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', SMSM_FILE, true );
 		}
 	}
 
@@ -245,6 +246,6 @@ class Plugin {
 		 *
 		 * @since 1.0.0
 		 */
-		do_action( 'sms_manager_init', $this );
+		do_action( 'smsm_sms_manager_init', $this );
 	}
 }
