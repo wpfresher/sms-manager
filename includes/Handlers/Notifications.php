@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * This class is used to sending SMS notifications with Twilio.
  *
  * @since 1.0.0
- * @package SMSM
+ * @package SMSManager
  */
 class Notifications {
 	/**

@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * Admin class.
  *
  * @since 1.0.0
- * @package SMSM
+ * @package SMSManager
  */
 class Admin {
 	/**
