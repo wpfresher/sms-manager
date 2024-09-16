@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMS Manager 1.0.0\n"
 "Report-Msgid-Bugs-To: https://beautifulplugins.com/support/\n"
-"POT-Creation-Date: 2024-09-13 21:21:34+00:00\n"
+"POT-Creation-Date: 2024-09-16 09:57:22+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -82,7 +82,7 @@ msgstr ""
 msgid "Enter your Twilio Phone Number."
 msgstr ""
 
-#: includes/Admin/Admin.php:209 includes/Handlers/Notifications.php:90
+#: includes/Admin/Admin.php:209 includes/Handlers/Notifications.php:88
 #: includes/Plugin.php:153
 msgid "Your order#{order_number} is {order_status}. Thank you for shopping with us."
 msgstr ""
@@ -93,28 +93,32 @@ msgid ""
 "{total_amount}, {order_number}, {order_date}, {order_status}."
 msgstr ""
 
-#: includes/Handlers/Notifications.php:40
+#: includes/Handlers/Notifications.php:38
 msgid "Send order SMS to customer"
 msgstr ""
 
-#: includes/Handlers/Notifications.php:57
+#: includes/Handlers/Notifications.php:55
 msgid ""
 "SMS notification is not enabled. Please configure the SMS settings to send "
 "the SMS notifications."
 msgstr ""
 
-#: includes/Handlers/Notifications.php:131
+#: includes/Handlers/Notifications.php:129
 #. translators: 1: error message
 msgid "Failed to send SMS notification. Error: %s"
 msgstr ""
 
-#: includes/Handlers/Notifications.php:139
+#: includes/Handlers/Notifications.php:137
 #. translators: 1: customer phone number
 msgid "SMS notification sent successfully. Customer phone number: %s"
 msgstr ""
 
-#: includes/Handlers/Notifications.php:163
+#: includes/Handlers/Notifications.php:161
 msgid "Twilio settings are not configured properly."
+msgstr ""
+
+#: includes/Handlers/Notifications.php:191
+msgid "Twilio API returned an error."
 msgstr ""
 
 #. Plugin URI of the plugin/theme

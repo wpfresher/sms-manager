@@ -2,8 +2,6 @@
 
 namespace SMSManager\Handlers;
 
-use Twilio\Rest\Client;
-
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
@@ -163,20 +161,43 @@ class Notifications {
 			return new \WP_Error( 'twilio_error', __( 'Twilio settings are not configured properly.', 'sms-manager' ) );
 		}
 
-		// Initialize Twilio client.
-		$client = new Client( $twilio_sid, $twilio_token );
+		// Twilio API URL.
+		$url = 'https://api.twilio.com/2010-04-01/Accounts/' . $twilio_sid . '/Messages.json';
 
-		// Send the SMS notification.
-		try {
-			$client->messages->create(
-				$to,
-				array(
-					'from' => $twilio_number,
-					'body' => $message,
+		// Body for the POST request.
+		$body = array(
+			'From' => $twilio_number,
+			'To'   => $to,
+			'Body' => $message,
+		);
+
+		// Authentication.
+		$auth = base64_encode( $twilio_sid . ':' . $twilio_token ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+
+		// Twilio API arguments.
+		$args = array(
+			'body'    => $body,
+			'headers' => array(
+				'Authorization' => 'Basic ' . $auth,
+			),
+		);
+
+		// Send the POST request.
+		$response = wp_remote_post( $url, $args );
+		// If there is an error return the error.
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+		// Get the response code.
+		$response_code = wp_remote_retrieve_response_code( $response );
+		if ( 201 !== $response_code ) {
+			return new \WP_Error(
+				'twilio-error',
+				sprintf( /* translators: 1: response code */
+					__( 'Failed to send SMS notification. Twilio API returned an error with response code: %s', 'sms-manager' ),
+					esc_html( $response_code )
 				)
 			);
-		} catch ( \Exception $e ) {
-			return new \WP_Error( 'twilio_error', $e->getMessage() );
 		}
 
 		return true;

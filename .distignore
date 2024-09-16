@@ -80,5 +80,3 @@ lib
 development.md
 
 # Plugin specific files
-Dockerfile-dev
-sonar-project.properties
