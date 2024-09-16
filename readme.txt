@@ -1,4 +1,4 @@
-=== SMS Manager ===
+=== SMS Manager - WooCommerce SMS Notifications ===
 Contributors: beautifulplugins
 Tags: sms, sms manager, sms notifications, woocommerce, woocommerce sms
 Requires at least: 5.0

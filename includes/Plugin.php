@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSM;
+namespace SMSManager;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * Plugin class.
  *
  * @since 1.0.0
- * @package SMSM
+ * @package SMSManager
  */
 class Plugin {
 	/**

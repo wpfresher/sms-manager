@@ -14,7 +14,7 @@
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
  *
- * @package SMSM
+ * @package SMSManager
  *
  * SMS Manager for WooCommerce is a free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,7 +30,7 @@
  * along with SMS Manager for WooCommerce. If not, see https://www.gnu.org/licenses/gpl-2.0.html
  */
 
-use SMSM\Plugin;
+use SMSManager\Plugin;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -43,9 +43,9 @@ require_once __DIR__ . '/vendor/autoload.php';
  * @since 1.0.0
  * @return Plugin plugin initialize class.
  */
-function smsm_sms_manager() {
+function sms_manager() {
 	return Plugin::create( __FILE__, '1.0.0' );
 }
 
 // Initialize the plugin.
-smsm_sms_manager();
+sms_manager();
