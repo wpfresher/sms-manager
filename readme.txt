@@ -107,7 +107,7 @@ A: Yes, you can customize the sender information for SMS notifications. Configur
 2. Order Edit - Send SMS Notification to Customer action
 
 == Changelog ==
-= 1.0.0 =
+= 1.0.0 (16th September 2024) =
 * Initial release of the plugin.
 
 == Upgrade Notice ==
