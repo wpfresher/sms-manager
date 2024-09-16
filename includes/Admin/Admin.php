@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSManager\Admin;
+namespace SMSM\Admin;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * Admin class.
  *
  * @since 1.0.0
- * @package SMSManager
+ * @package SMSM
  */
 class Admin {
 	/**
@@ -72,7 +72,7 @@ class Admin {
 	 * @return void
 	 */
 	public function register_settings() {
-		register_setting( 'sms_manager', 'smsm_sms_manager' );
+		register_setting( 'sms_manager', 'smsm_sms_manager', array( $this, 'sanitize_settings' ) );
 
 		// Add settings section.
 		add_settings_section(
@@ -212,5 +212,34 @@ class Admin {
 		<textarea name="smsm_sms_manager[text_message]" id="smsm_sms_manager[text_message]" class="regular-text" rows="4"><?php echo esc_textarea( $text_message ); ?></textarea>
 		<p class="description"><?php esc_html_e( 'Enter the text message to be sent. Use the following placeholders: {total_amount}, {order_number}, {order_date}, {order_status}.', 'sms-manager' ); ?></p>
 		<?php
+	}
+
+	/**
+	 * Sanitize settings.
+	 *
+	 * @param array $settings Settings to sanitize.
+	 *
+	 * @since 1.0.0
+	 * @return array
+	 */
+	public function sanitize_settings( $settings ) {
+		$sanitized_settings = array();
+
+		// Sanitize SMS is enabled.
+		$sanitized_settings['sms_is_enabled'] = isset( $settings['sms_is_enabled'] ) ? 'yes' : 'no';
+
+		// Sanitize Twilio SID.
+		$sanitized_settings['twilio_sid'] = isset( $settings['twilio_sid'] ) ? sanitize_text_field( $settings['twilio_sid'] ) : '';
+
+		// Sanitize Twilio token.
+		$sanitized_settings['twilio_token'] = isset( $settings['twilio_token'] ) ? sanitize_text_field( $settings['twilio_token'] ) : '';
+
+		// Sanitize Twilio phone number.
+		$sanitized_settings['twilio_phone_number'] = isset( $settings['twilio_phone_number'] ) ? sanitize_text_field( $settings['twilio_phone_number'] ) : '';
+
+		// Sanitize text message.
+		$sanitized_settings['text_message'] = isset( $settings['text_message'] ) ? sanitize_textarea_field( $settings['text_message'] ) : '';
+
+		return $sanitized_settings;
 	}
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSManager\Handlers;
+namespace SMSM\Handlers;
 
 use Twilio\Rest\Client;
 
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * This class is used to sending SMS notifications with Twilio.
  *
  * @since 1.0.0
- * @package SMSManager
+ * @package SMSM
  */
 class Notifications {
 	/**
@@ -118,7 +118,7 @@ class Notifications {
 		);
 
 		// Replace the content with the replacements.
-		$message = str_replace( array_keys( $replacements ), array_values( $replacements ), $content );
+		$message = wp_kses_post( str_replace( array_keys( $replacements ), array_values( $replacements ), $content ) );
 
 		// Send the SMS.
 		$result = self::send_sms( $to, $message );
@@ -129,7 +129,7 @@ class Notifications {
 				sprintf(
 					/* translators: 1: error message */
 					__( 'Failed to send SMS notification. Error: %s', 'sms-manager' ),
-					$result->get_error_message()
+					esc_html( $result->get_error_message() )
 				)
 			);
 		} else {
@@ -137,7 +137,7 @@ class Notifications {
 				sprintf(
 					/* translators: 1: customer phone number */
 					__( 'SMS notification sent successfully. Customer phone number: %s', 'sms-manager' ),
-					$to
+					esc_html( $to )
 				)
 			);
 		}

@@ -6,22 +6,15 @@
   "license": "GPL-2.0-or-later",
   "prefer-stable": true,
   "minimum-stability": "dev",
-  "repositories": [
-    {
-      "url": "git@github.com:wpfresher/wpfresher-sniffs.git",
-      "type": "github"
-    }
-  ],
-  "require-dev": {
-    "wpfresher/wpfresher-sniffs": "dev-master"
-  },
+  "repositories": [],
+  "require-dev": {},
   "require": {
     "php": ">=7.4",
-    "twilio/sdk": "^7.0"
+    "twilio/sdk": "^8.3.0"
   },
   "autoload": {
     "psr-4": {
-      "SMSManager\\": ["includes/"]
+      "SMSM\\": ["includes/"]
     }
   },
   "config": {
@@ -38,9 +31,7 @@
     ],
     "post-update-cmd": [
       "composer dump-autoload"
-    ],
-    "phpcs": "@php ./vendor/bin/phpcs --standard=phpcs.xml -s -v",
-    "phpcbf": "@php ./vendor/bin/phpcbf --standard=phpcs.xml -v"
+    ]
   },
   "extra": {}
 }
