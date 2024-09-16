@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: SMS Manager 1.0.0\n"
 "Report-Msgid-Bugs-To: https://beautifulplugins.com/support/\n"
-"POT-Creation-Date: 2024-09-16 09:57:22+00:00\n"
+"POT-Creation-Date: 2024-09-16 10:28:23+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -117,8 +117,11 @@ msgstr ""
 msgid "Twilio settings are not configured properly."
 msgstr ""
 
-#: includes/Handlers/Notifications.php:191
-msgid "Twilio API returned an error."
+#: includes/Handlers/Notifications.php:197
+#. translators: 1: response code
+msgid ""
+"Failed to send SMS notification. Twilio API returned an error with response "
+"code: %s"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
