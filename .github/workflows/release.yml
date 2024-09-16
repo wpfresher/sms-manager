@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '21'  # Adjust this to your Node.js version if necessary. Latest node v21.7.1
+          node-version: '21.7.3'  # Adjust this to your Node.js version if necessary. Latest node v21.7.1
 
       - name: Install SSH key
         run: |
