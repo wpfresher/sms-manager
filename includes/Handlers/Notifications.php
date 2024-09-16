@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSM\Handlers;
+namespace SMSManager\Handlers;
 
 use Twilio\Rest\Client;
 
@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * This class is used to sending SMS notifications with Twilio.
  *
  * @since 1.0.0
- * @package SMSM
+ * @package SMSManager
  */
 class Notifications {
 	/**
@@ -54,7 +54,7 @@ class Notifications {
 
 		// Return & display admin notice if the SMS settings are not enabled.
 		if ( 'yes' !== smsm_get_settings( 'sms_is_enabled', 'no' ) ) {
-			smsm_sms_manager()->flash_notice( __( 'SMS notification is not enabled. Please configure the SMS settings to send the SMS notifications.', 'sms-manager' ), 'error' );
+			sms_manager()->flash_notice( __( 'SMS notification is not enabled. Please configure the SMS settings to send the SMS notifications.', 'sms-manager' ), 'error' );
 			return;
 		}
 

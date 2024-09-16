@@ -14,7 +14,7 @@
   },
   "autoload": {
     "psr-4": {
-      "SMSM\\": ["includes/"]
+      "SMSManager\\": ["includes/"]
     }
   },
   "config": {

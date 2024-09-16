@@ -1,6 +1,6 @@
 <?php
 
-namespace SMSM\Admin;
+namespace SMSManager\Admin;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
  * Admin class.
  *
  * @since 1.0.0
- * @package SMSM
+ * @package SMSManager
  */
 class Admin {
 	/**
@@ -47,7 +47,7 @@ class Admin {
 	public function settings_page() {
 		// Check user capabilities.
 		if ( ! current_user_can( 'manage_options' ) ) {
-			smsm_sms_manager()->flash_notice( __( 'You do not have sufficient permissions to access this page.', 'sms-manager' ), 'error' );
+			sms_manager()->flash_notice( __( 'You do not have sufficient permissions to access this page.', 'sms-manager' ), 'error' );
 			return;
 		}
 		?>
