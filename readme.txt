@@ -1,10 +1,8 @@
 === SMS Manager - WooCommerce SMS Notifications ===
 Contributors: beautifulplugins
 Tags: sms, sms manager, sms notifications, woocommerce, woocommerce sms
-Requires at least: 5.0
-Tested up to: 6.6
-Stable tag: 1.0.0
-Requires PHP: 7.4
+Tested up to: 6.8
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +105,9 @@ A: Yes, you can customize the sender information for SMS notifications. Configur
 2. Order Edit - Send SMS Notification to Customer action
 
 == Changelog ==
+= 1.1.0 (28th July 2025) =
+* Compatibility - Checked compatibility with WooCommerce and WordPress latest versions.
+
 = 1.0.0 (16th September 2024) =
 * Initial release of the plugin.
 
