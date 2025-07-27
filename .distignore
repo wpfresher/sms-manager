@@ -75,8 +75,8 @@ Thumbs.db
 *.*.map
 
 # Build related files
-assets
-lib
-development.md
+/src
+/blueprint.json
 
 # Plugin specific files
+/development.md
