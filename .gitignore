@@ -48,7 +48,6 @@ codeception.yml
 .env.testing
 
 # Framework
-lib
 
-# Build
-assets
+# Build related files
+/assets

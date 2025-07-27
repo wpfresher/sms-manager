@@ -1,18 +1,21 @@
 <?php
 /**
- * Plugin Name:       SMS Manager
- * Plugin URI:        https://beautifulplugins.com/sms-manager/
- * Description:       SMS Manager for WooCommerce allows you to send SMS notifications to your customers.
- * Version:           1.0.0
- * Requires at least: 5.0
- * Requires PHP:      7.4
- * Author:            BeautifulPlugins
- * Author URI:        https://beautifulplugins.com/
- * License:           GPL v2 or later
- * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       sms-manager
- * Domain Path:       /languages
- * Requires Plugins:  woocommerce
+ * Plugin Name:          SMS Manager
+ * Plugin URI:           https://beautifulplugins.com/sms-manager/
+ * Description:          SMS Manager for WooCommerce allows you to send SMS notifications to your customers.
+ * Version:              1.1.0
+ * Requires at least:    5.0
+ * Requires PHP:         7.4
+ * Author:               BeautifulPlugins
+ * Author URI:           https://beautifulplugins.com/
+ * License:              GPL v2 or later
+ * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:          sms-manager
+ * Domain Path:          /languages
+ * Tested up to:         6.8
+ * WC requires at least: 3.0.0
+ * WC tested up to:      10.0
+ * Requires Plugins:     woocommerce
  *
  * @package SMSManager
  *
@@ -44,7 +47,7 @@ require_once __DIR__ . '/vendor/autoload.php';
  * @return Plugin plugin initialize class.
  */
 function sms_manager() {
-	return Plugin::create( __FILE__, '1.0.0' );
+	return Plugin::create( __FILE__, '1.1.0' );
 }
 
 // Initialize the plugin.

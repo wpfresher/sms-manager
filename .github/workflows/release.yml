@@ -17,7 +17,8 @@ jobs:
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.0'  # Adjust this to your PHP version if necessary
+          php-version: '8.2'  # Adjust this to your PHP version if necessary
+          coverage: none
           tools: composer
 
       - name: Set up Node.js
@@ -44,6 +45,9 @@ jobs:
       - name: Run build script
         run: npm run build
 
+      - name: Install Subversion
+        run: sudo apt-get install -y subversion
+
       - name: Checkout SVN repository
         run: svn checkout ${{ secrets.SVN_REPOSITORY_URL }} svn
 
@@ -58,6 +62,8 @@ jobs:
         run: |
           mkdir -p svn/assets
           rsync -r --delete --include '*/' --include '*.png' --include '*.jpg' --include '*.jpeg' --include '*.gif' --include '*.svg' --exclude '*' .wordpress-org/ svn/assets/
+          mkdir -p svn/assets/blueprints
+          cp blueprint.json svn/assets/blueprints/blueprint.json
           cd svn
           svn add --force assets
           svn commit -m "Update assets for version ${{ github.ref }}" --username ${{ secrets.SVN_USERNAME }} --password ${{ secrets.SVN_PASSWORD }} --no-auth-cache --non-interactive
