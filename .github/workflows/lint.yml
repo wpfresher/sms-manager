@@ -28,7 +28,7 @@ jobs:
           tools: composer, cs2pr
 
       - name: Setup github token
-        # run: composer config -g github-oauth.github.com ${{ secrets.ACCESS_TOKEN }}
+        run: composer config -g github-oauth.github.com ${{ secrets.ACCESS_TOKEN }}
 
       - name: Install dependencies
         run: composer install
