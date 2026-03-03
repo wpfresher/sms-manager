@@ -8,8 +8,8 @@ module.exports = [
         ...defaultConfig,
         entry: {
             ...defaultConfig.entry(),
-            //'smsm-admin': './src/css/smsm-admin.scss',
-            //'js/smsm-admin': './src/js/smsm-admin.js',
+            //'css/admin': './resources/css/admin.scss',
+            //'js/admin': './resources/js/admin.js',
         },
         output: {
             ...defaultConfig.output,
@@ -18,11 +18,11 @@ module.exports = [
         },
         plugins: [
             ...defaultConfig.plugins,
-			// Copy images to the build folder.
+			// Copy images to the assets folder.
 			// new CopyWebpackPlugin({
 			// 	patterns: [
 			// 		{
-			// 			from: path.resolve(__dirname, 'src/images'),
+			// 			from: path.resolve(__dirname, 'resources/images'),
 			// 			to: path.resolve(__dirname, 'assets/images'),
 			// 		}
 			// 	]
