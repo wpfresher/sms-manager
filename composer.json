@@ -6,8 +6,6 @@
   "license": "GPL-2.0-or-later",
   "prefer-stable": true,
   "minimum-stability": "dev",
-  "repositories": [],
-  "require-dev": {},
   "require": {
     "php": ">=7.4"
   },
@@ -21,7 +19,7 @@
     "sort-packages": true,
     "allow-plugins": {
       "composer/*": true,
-      "dealerdirect/phpcodesniffer-composer-installer": true
+      "dealerdirect/phpcodesniffer-composer-installer": false
     }
   },
   "scripts": {
@@ -31,6 +29,5 @@
     "post-update-cmd": [
       "composer dump-autoload"
     ]
-  },
-  "extra": {}
+  }
 }

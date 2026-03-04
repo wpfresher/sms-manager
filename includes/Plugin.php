@@ -113,7 +113,6 @@ class Plugin {
 	 */
 	protected function init_hooks() {
 		register_activation_hook( SMSM_FILE, array( $this, 'activate' ) );
-		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 		add_action( 'admin_notices', array( $this, 'display_flash_notices' ), 12 );
 		add_action( 'before_woocommerce_init', array( $this, 'declare_compatibility' ) );
 		add_action( 'woocommerce_init', array( $this, 'init' ), 0 );
@@ -156,16 +155,6 @@ class Plugin {
 
 		// Update the settings.
 		update_option( 'smsm_sms_manager', $default_settings );
-	}
-
-	/**
-	 * Load plugin textdomain.
-	 *
-	 * @since 1.0.0
-	 * @return void
-	 */
-	public function load_textdomain() {
-		load_plugin_textdomain( 'sms-manager', false, dirname( plugin_basename( SMSM_FILE ) ) . '/languages' );
 	}
 
 	/**
@@ -246,6 +235,6 @@ class Plugin {
 		 *
 		 * @since 1.0.0
 		 */
-		do_action( 'smsm_sms_manager_init', $this );
+		do_action( 'sms_manager_init', $this );
 	}
 }

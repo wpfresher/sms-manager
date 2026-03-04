@@ -1,14 +1,14 @@
-# Copyright (C) 2025 BeautifulPlugins
+# Copyright (C) 2026 BeautifulPlugins
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMS Manager 1.2.0\n"
+"Project-Id-Version: SMS Manager 1.2.1\n"
 "Report-Msgid-Bugs-To: https://beautifulplugins.com/support/\n"
-"POT-Creation-Date: 2025-10-28 04:44:01+00:00\n"
+"POT-Creation-Date: 2026-03-03 05:38:02+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2026-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: en\n"
@@ -83,7 +83,7 @@ msgid "Enter your Twilio Phone Number."
 msgstr ""
 
 #: includes/Admin/Admin.php:209 includes/Handlers/Notifications.php:88
-#: includes/Plugin.php:153
+#: includes/Plugin.php:152
 msgid "Your order#{order_number} is {order_status}. Thank you for shopping with us."
 msgstr ""
 
