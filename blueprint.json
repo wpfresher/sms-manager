@@ -1,5 +1,5 @@
 {
-  "landingPage": "wp-admin/options-general.php?page=sms-manager",
+  "landingPage": "/wp-admin/options-general.php?page=sms-manager",
   "preferredVersions": {
     "php": "8.3",
     "wp": "6.9"

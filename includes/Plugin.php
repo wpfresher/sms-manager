@@ -115,7 +115,7 @@ class Plugin {
 		register_activation_hook( SMSM_FILE, array( $this, 'activate' ) );
 		add_action( 'admin_notices', array( $this, 'display_flash_notices' ), 12 );
 		add_action( 'before_woocommerce_init', array( $this, 'declare_compatibility' ) );
-		add_action( 'woocommerce_init', array( $this, 'init' ), 0 );
+		add_action( 'init', array( $this, 'init' ), 0 );
 	}
 
 	/**
@@ -172,13 +172,10 @@ class Plugin {
 		$dismissible_text = ( $dismissible ) ? 'is-dismissible' : '';
 
 		// Add new notice.
-		array_push(
-			$notices,
-			array(
-				'notice'      => $notice,
-				'type'        => $type,
-				'dismissible' => $dismissible_text,
-			)
+		$notices[] = array(
+			'notice'      => $notice,
+			'type'        => $type,
+			'dismissible' => $dismissible_text,
 		);
 
 		// Update the notices array.

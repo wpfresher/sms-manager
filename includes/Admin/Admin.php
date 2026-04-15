@@ -29,6 +29,7 @@ class Admin {
 	 * @return void
 	 */
 	public function add_settings_page() {
+		error_log( 'Adding SMS Manager settings page.' );
 		add_options_page(
 			__( 'SMS Manager', 'sms-manager' ),
 			__( 'SMS Manager', 'sms-manager' ),

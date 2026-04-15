@@ -1,36 +1,40 @@
-const defaultConfig = require('@wordpress/scripts/config/webpack.config');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
-const path = require('path');
-const RemoveEmptyScriptsPlugin = require('webpack-remove-empty-scripts');
+const defaultConfig            = require( '@wordpress/scripts/config/webpack.config' );
+const CopyWebpackPlugin        = require( 'copy-webpack-plugin' );
+const path                     = require( 'path' );
+const RemoveEmptyScriptsPlugin = require( 'webpack-remove-empty-scripts' );
 
 module.exports = [
-    {
-        ...defaultConfig,
-        entry: {
-            ...defaultConfig.entry(),
-            //'css/admin': './resources/css/admin.scss',
-            //'js/admin': './resources/js/admin.js',
-        },
-        output: {
-            ...defaultConfig.output,
-            filename: '[name].js',
-            path: __dirname + '/assets/',
-        },
-        plugins: [
-            ...defaultConfig.plugins,
+	{
+		...defaultConfig,
+		entry: {
+			...defaultConfig.entry(),
+			// 'css/admin': './src/css/admin.scss',
+			// 'js/admin': './src/js/admin.js',
+		},
+		output: {
+			...defaultConfig.output,
+			filename: '[name].js',
+			path: __dirname + '/assets/',
+		},
+		plugins: [
+			...defaultConfig.plugins,
+			// phpcs:disable
 			// Copy images to the assets folder.
 			// new CopyWebpackPlugin({
-			// 	patterns: [
-			// 		{
-			// 			from: path.resolve(__dirname, 'resources/images'),
-			// 			to: path.resolve(__dirname, 'assets/images'),
-			// 		}
-			// 	]
+			// patterns: [
+			// {
+			// from: path.resolve(__dirname, 'src/images'),
+			// to: path.resolve(__dirname, 'assets/images'),
+			// }
+			// ]
 			// }),
-            new RemoveEmptyScriptsPlugin({
-                stage: RemoveEmptyScriptsPlugin.STAGE_AFTER_PROCESS_PLUGINS,
-                remove: /\.(js)$/,
-            }),
-        ],
-    },
-];
+			// phpcs:enable
+			new RemoveEmptyScriptsPlugin(
+				{
+					stage: RemoveEmptyScriptsPlugin.STAGE_AFTER_PROCESS_PLUGINS,
+					remove: /\.(js)$/,
+				}
+			),
+		],
+	},
+	];
