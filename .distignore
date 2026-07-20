@@ -79,4 +79,6 @@ Thumbs.db
 /blueprint.json
 
 # Plugin specific files
-/roadmap.md
+/CLAUDE.md
+/TODO.md
+/content
