@@ -33,6 +33,7 @@ npm-debug.log
 
 # PHPUnit
 /tmp
+.phpunit.result.cache
 
 # Misc
 *.zip
