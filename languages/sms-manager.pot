@@ -1,15 +1,15 @@
 # Copyright (C) 2026 BeautifulPlugins
-# This file is distributed under the GPL v2 or later.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMS Manager 1.2.2\n"
+"Project-Id-Version: SMS Manager 1.2.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sms-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-20T18:45:25+00:00\n"
+"POT-Creation-Date: 2026-08-20T18:53:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sms-manager\n"
