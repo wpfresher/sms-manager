@@ -2,7 +2,7 @@
 Contributors: beautifulplugins
 Tags: sms, sms manager, sms notifications, woocommerce, woocommerce sms
 Tested up to: 7.1
-Stable tag: 1.2.6
+Stable tag: 1.2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
