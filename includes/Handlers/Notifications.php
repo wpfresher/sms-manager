@@ -57,7 +57,20 @@ class Notifications {
 		}
 
 		// Send SMS notification.
-		self::send_notification( $order );
+		$result = self::send_notification( $order );
+
+		if ( is_wp_error( $result ) ) {
+			sms_manager()->flash_notice(
+				sprintf(
+					/* translators: 1: error message */
+					__( 'SMS was not sent: %s', 'sms-manager' ),
+					$result->get_error_message()
+				),
+				'error'
+			);
+		} elseif ( true === $result ) {
+			sms_manager()->flash_notice( __( 'SMS sent to the customer.', 'sms-manager' ) );
+		}
 	}
 
 	/**
@@ -66,57 +79,73 @@ class Notifications {
 	 * @param \WC_Order|int $order The order object or the order ID.
 	 *
 	 * @since 1.0.0
+	 * @return bool|\WP_Error|null True when sent, WP_Error on failure, null when SMS is disabled or the order is missing.
 	 */
 	public static function send_notification( $order ) {
 
 		// Return if the SMS settings are not enabled.
 		if ( 'yes' !== smsm_get_settings( 'sms_is_enabled', 'no' ) ) {
-			return;
+			return null;
 		}
 
 		if ( ! $order instanceof \WC_Order ) {
 			$order = wc_get_order( $order );
 		}
 
-		// Get the customer phone number.
-		$customer_phone = $order->get_billing_phone();
+		if ( ! $order instanceof \WC_Order ) {
+			return null;
+		}
 
-		// Get the customer country.
+		// Get the customer phone number and country.
+		$customer_phone   = $order->get_billing_phone();
 		$customer_country = $order->get_billing_country();
 
 		// Get the SMS content.
-		$content = smsm_get_settings( 'text_message', __( 'Your order#{order_number} is {order_status}. Thank you for shopping with us.', 'sms-manager' ) );
+		$content = smsm_get_settings( 'text_message', smsm_get_default_message() );
 
-		// If keys, customer phone number, customer country or content is empty, return.
-		if ( empty( $customer_phone ) || empty( $customer_country ) || empty( $content ) ) {
-			return;
+		if ( empty( $customer_phone ) ) {
+			return new \WP_Error( 'smsm_missing_phone', __( 'The order has no billing phone number.', 'sms-manager' ) );
+		}
+
+		if ( empty( $content ) ) {
+			return new \WP_Error( 'smsm_missing_message', __( 'The SMS message is empty.', 'sms-manager' ) );
 		}
 
 		// Format the phone number.
 		$to = self::format_phone_number( $customer_phone, $customer_country );
 
-		// Get the order total.
-		$total = $order->get_total();
-
-		// Get the order status.
-		$status = $order->get_status();
-
-		// Get the order number.
-		$order_number = $order->get_order_number();
-
 		// Get the order date.
-		$date = $order->get_date_created()->date( 'Y-m-d H:i:s' );
+		$date_created = $order->get_date_created();
+		$date         = $date_created ? wc_format_datetime( $date_created, wc_date_format() . ' ' . wc_time_format() ) : '';
 
 		// Replacements for the available content placeholders.
-		$replacements = array(
-			'{order_number}' => $order_number,
-			'{order_status}' => $status,
-			'{total_amount}' => $total,
-			'{order_date}'   => $date,
+		$replacements = apply_filters(
+			'smsm_order_sms_replacements',
+			array(
+				'{order_number}'       => $order->get_order_number(),
+				'{order_status}'       => wc_get_order_status_name( $order->get_status() ),
+				'{order_total}'        => self::to_plain_text( wc_price( $order->get_total(), array( 'currency' => $order->get_currency() ) ) ),
+				'{total_amount}'       => $order->get_total(),
+				'{order_date}'         => $date,
+				'{billing_first_name}' => $order->get_billing_first_name(),
+				'{billing_last_name}'  => $order->get_billing_last_name(),
+				'{site_name}'          => self::to_plain_text( get_bloginfo( 'name' ) ),
+			),
+			$order
 		);
 
-		// Replace the content with the replacements.
-		$message = wp_kses_post( str_replace( array_keys( $replacements ), array_values( $replacements ), $content ) );
+		// Replace the placeholders. SMS is plain text, so strip any markup.
+		$message = self::to_plain_text( str_replace( array_keys( $replacements ), array_values( $replacements ), $content ) );
+
+		/**
+		 * Filter the order SMS message before it is sent.
+		 *
+		 * @param string    $message The message.
+		 * @param \WC_Order $order   The order.
+		 *
+		 * @since 1.4.0
+		 */
+		$message = apply_filters( 'smsm_order_sms_message', $message, $order );
 
 		// Send the SMS.
 		$result = self::send_sms( $to, $message );
@@ -139,6 +168,23 @@ class Notifications {
 				)
 			);
 		}
+
+		return $result;
+	}
+
+	/**
+	 * Convert a string to plain SMS text.
+	 *
+	 * @param string $text The text.
+	 *
+	 * @since 1.4.0
+	 * @return string
+	 */
+	protected static function to_plain_text( $text ) {
+		$text = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+		// Non-breaking spaces (e.g. from wc_price) would force Unicode encoding and shorter SMS segments.
+		return trim( str_replace( array( "\xC2\xA0", "\xE2\x80\xAF" ), ' ', $text ) );
 	}
 
 	/**
@@ -153,7 +199,7 @@ class Notifications {
 	public static function send_sms( $to, $message ) {
 		// Get Twilio SID, auth token and phone number.
 		$twilio_sid    = smsm_get_settings( 'twilio_sid' );
-		$twilio_token  = smsm_get_settings( 'twilio_token' );
+		$twilio_token  = smsm_decrypt( smsm_get_settings( 'twilio_token', '' ) );
 		$twilio_number = smsm_get_settings( 'twilio_phone_number' );
 
 		// If any of the required fields are empty return.
@@ -162,7 +208,7 @@ class Notifications {
 		}
 
 		// Twilio API URL.
-		$url = 'https://api.twilio.com/2010-04-01/Accounts/' . $twilio_sid . '/Messages.json';
+		$url = 'https://api.twilio.com/2010-04-01/Accounts/' . rawurlencode( $twilio_sid ) . '/Messages.json';
 
 		// Body for the POST request.
 		$body = array(
@@ -176,6 +222,7 @@ class Notifications {
 
 		// Twilio API arguments.
 		$args = array(
+			'timeout' => 15,
 			'body'    => $body,
 			'headers' => array(
 				'Authorization' => 'Basic ' . $auth,
@@ -184,13 +231,29 @@ class Notifications {
 
 		// Send the POST request.
 		$response = wp_remote_post( $url, $args );
+
 		// If there is an error return the error.
 		if ( is_wp_error( $response ) ) {
 			return $response;
 		}
+
 		// Get the response code.
-		$response_code = wp_remote_retrieve_response_code( $response );
+		$response_code = (int) wp_remote_retrieve_response_code( $response );
 		if ( 201 !== $response_code ) {
+			$data = json_decode( wp_remote_retrieve_body( $response ), true );
+
+			if ( is_array( $data ) && ! empty( $data['message'] ) ) {
+				return new \WP_Error(
+					'twilio-error',
+					sprintf(
+						/* translators: 1: Twilio error message, 2: Twilio error code */
+						__( 'Twilio returned an error: %1$s (code %2$s)', 'sms-manager' ),
+						sanitize_text_field( $data['message'] ),
+						isset( $data['code'] ) ? sanitize_text_field( (string) $data['code'] ) : $response_code
+					)
+				);
+			}
+
 			return new \WP_Error(
 				'twilio-error',
 				sprintf( /* translators: 1: response code */
@@ -204,7 +267,10 @@ class Notifications {
 	}
 
 	/**
-	 * Format phone number.
+	 * Format a phone number to the international E.164 format.
+	 *
+	 * Removes spaces, dashes, brackets and dots, converts a leading 00 to +, and
+	 * removes the national trunk prefix 0 before adding the country calling code.
 	 *
 	 * @param string $phone_number Phone number.
 	 * @param string $country Country code.
@@ -213,21 +279,38 @@ class Notifications {
 	 * @return string
 	 */
 	public static function format_phone_number( $phone_number, $country ) {
-		// If phone number starts with +, return the phone number.
-		if ( 0 === strpos( $phone_number, '+' ) ) {
-			return $phone_number;
+		$phone_number = trim( (string) $phone_number );
+		$has_plus     = 0 === strpos( $phone_number, '+' );
+		$digits       = preg_replace( '/\D+/', '', $phone_number );
+
+		if ( '' === $digits ) {
+			$formatted = '';
+		} elseif ( $has_plus ) {
+			$formatted = '+' . $digits;
+		} elseif ( 0 === strpos( $digits, '00' ) ) {
+			$formatted = '+' . substr( $digits, 2 );
+		} else {
+			$country_code = self::get_country_calling_code( (string) $country );
+
+			if ( empty( $country_code ) ) {
+				$formatted = $digits;
+			} else {
+				// Italy, San Marino and Vatican City keep the leading zero in international format.
+				$national  = in_array( strtoupper( (string) $country ), array( 'IT', 'SM', 'VA' ), true ) ? $digits : ltrim( $digits, '0' );
+				$formatted = '+' . $country_code . $national;
+			}
 		}
 
-		// Get the country code.
-		$country_code = self::get_country_calling_code( $country );
-
-		// If country code is empty, return the phone number.
-		if ( empty( $country_code ) ) {
-			return $phone_number;
-		}
-
-		// Return the formatted phone number.
-		return '+' . $country_code . $phone_number;
+		/**
+		 * Filter the formatted phone number.
+		 *
+		 * @param string $formatted    The formatted phone number.
+		 * @param string $phone_number The original phone number.
+		 * @param string $country      The country code.
+		 *
+		 * @since 1.4.0
+		 */
+		return apply_filters( 'smsm_formatted_phone_number', $formatted, $phone_number, $country );
 	}
 
 	/**
