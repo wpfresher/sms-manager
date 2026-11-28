@@ -1,9 +1,11 @@
 name: Weekly Plugin Auto Release
 
 on:
-  schedule:
-    - cron: '0 0 * * 0' # Every Sunday at midnight UTC — biweekly check below filters alternate weeks
-  workflow_dispatch: # Allow manual trigger
+  # Scheduled releases are paused while 2.0.0 is in development (TODO.md F-00).
+  # Restore this block after 2.0.0 ships.
+  # schedule:
+  #   - cron: '0 0 * * 0' # Every Sunday at midnight UTC — biweekly check below filters alternate weeks
+  workflow_dispatch: # Manual trigger only
 
 jobs:
   check-and-release:
@@ -31,7 +33,10 @@ jobs:
           WEEK_NUM=$(date +%V)
           echo "Current ISO week number: ${WEEK_NUM}"
 
-          if (( WEEK_NUM % 2 == 0 )); then
+          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
+            echo "run=true" >> $GITHUB_OUTPUT
+            echo "✓ Manual run, skipping the biweekly check"
+          elif (( WEEK_NUM % 2 == 0 )); then
             echo "run=true" >> $GITHUB_OUTPUT
             echo "✓ This is a release week"
           else

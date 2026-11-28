@@ -11,7 +11,7 @@ Prerequisite: merge and release **v1.4.0** (branch `release/1.4.0`, already comm
 ## Free v2.0.0 (branch `release/2.0.0`)
 
 ### P0
-- [ ] **F-00 Weekly auto-release to manual-only**: `.github/workflows/weekly-release.yml` runs only on `workflow_dispatch` until 2.0.0 ships, so no half-built 2.0 work is tagged from `master`. Do this before the first 2.0 merge.
+- [x] **F-00 Weekly auto-release to manual-only**: `.github/workflows/weekly-release.yml` runs only on `workflow_dispatch` (the biweekly gate is skipped for manual runs) until 2.0.0 ships, so no automatic version-bump release lands in the middle of 2.0 work. Restore the `schedule` block after 2.0.0.
 - [ ] **F-01 Pro extension points and `smsm_loaded`**: `smsm_loaded` fires once after boot (`sms_manager_init` kept); documented `smsm_register_gateways|events|merge_tags`, `smsm_settings_tabs`, `smsm_before_send`, `smsm_message_sent`.
 - [ ] **F-02 Settings migration from 1.x**: upgrading from 1.3.2 and 1.4.0 moves the encrypted Twilio credentials and the old message (as the Completed template) into the new settings. The migration is idempotent and keeps the old option for one major version.
 - [ ] **F-03 Gateway layer: 6 gateways + custom HTTP**: Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal, plus one custom HTTP gateway, each with Test connection, Send test SMS and recorded-response tests.
