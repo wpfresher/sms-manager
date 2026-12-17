@@ -15,10 +15,12 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 $smsm_redirect = smsm_admin_url( 'gateways' );
 ?>
-<div class="wrap smsm-wrap">
-	<?php Admin::header( __( 'Gateways', 'sms-manager' ) ); ?>
-
-	<p><?php esc_html_e( 'SMS are sent through your own account with an SMS provider, so you pay the provider\'s rates and nothing else. Choose a gateway, enter its credentials, save, then send a test SMS.', 'sms-manager' ); ?></p>
+<?php
+Admin::header(
+	__( 'Gateways', 'sms-manager' ),
+	array( 'subtitle' => __( 'SMS are sent through your own account with an SMS provider, so you pay the provider\'s rates and nothing else. Choose a gateway, enter its credentials, save, then send a test SMS.', 'sms-manager' ) )
+);
+?>
 
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" class="smsm-gateways">
 		<input type="hidden" name="action" value="smsm_save_gateways">
@@ -81,4 +83,4 @@ $smsm_redirect = smsm_admin_url( 'gateways' );
 		<p><?php esc_html_e( 'Save your gateway first. The test uses the saved settings, and the result appears here and in the SMS log.', 'sms-manager' ); ?></p>
 		<?php require __DIR__ . '/test-form.php'; ?>
 	</div>
-</div>
+<?php Admin::footer(); ?>

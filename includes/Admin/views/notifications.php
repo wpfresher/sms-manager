@@ -22,8 +22,12 @@ $smsm_tabs = array(
 	'other'    => __( 'Order notes', 'sms-manager' ),
 );
 ?>
-<div class="wrap smsm-wrap">
-	<?php \SMSManager\Admin\Admin::header( __( 'Notifications', 'sms-manager' ) ); ?>
+<?php
+\SMSManager\Admin\Admin::header(
+	__( 'Notifications', 'sms-manager' ),
+	array( 'subtitle' => __( 'Choose which order updates send an SMS, and what each message says.', 'sms-manager' ) )
+);
+?>
 
 	<?php if ( ! $has_woocommerce ) : ?>
 		<div class="notice notice-warning inline"><p><?php esc_html_e( 'Order SMS need WooCommerce. Install and activate WooCommerce to set them up.', 'sms-manager' ); ?></p></div>
@@ -134,4 +138,4 @@ $smsm_tabs = array(
 		<?php submit_button( __( 'Save notifications', 'sms-manager' ) ); ?>
 	</form>
 	<?php endif; ?>
-</div>
+<?php \SMSManager\Admin\Admin::footer(); ?>

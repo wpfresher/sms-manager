@@ -209,7 +209,25 @@ function initOrderBox() {
 	} );
 }
 
+/**
+ * Move the Screen Options tab and panel below the full-width plugin header.
+ */
+function initScreenMeta() {
+	const main = document.querySelector( '.smsm-admin__main' );
+	if ( ! main ) {
+		return;
+	}
+
+	[ 'screen-meta-links', 'screen-meta' ].forEach( ( id ) => {
+		const el = document.getElementById( id );
+		if ( el ) {
+			main.prepend( el );
+		}
+	} );
+}
+
 domReady( () => {
+	initScreenMeta();
 	initTemplates();
 	initGateways();
 	initOrderBox();

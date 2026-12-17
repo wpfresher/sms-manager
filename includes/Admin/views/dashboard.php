@@ -15,8 +15,15 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 $smsm_statuses = \SMSManager\Logs::get_statuses();
 $smsm_redirect = smsm_admin_url();
 ?>
-<div class="wrap smsm-wrap">
-	<?php \SMSManager\Admin\Admin::header( __( 'Dashboard', 'sms-manager' ) ); ?>
+<?php
+\SMSManager\Admin\Admin::header(
+	__( 'Dashboard', 'sms-manager' ),
+	array(
+		'subtitle' => __( 'An overview of the SMS sent in the last 30 days.', 'sms-manager' ),
+		'sidebar'  => false,
+	)
+);
+?>
 
 	<div class="smsm-stats">
 		<div class="smsm-card smsm-stat"><span class="smsm-stat__num"><?php echo esc_html( number_format_i18n( $counts['sent'] + $counts['delivered'] ) ); ?></span><span class="smsm-stat__label"><?php esc_html_e( 'Sent in the last 30 days', 'sms-manager' ); ?></span></div>
@@ -92,4 +99,4 @@ $smsm_redirect = smsm_admin_url();
 	 */
 	do_action( 'smsm_dashboard_after' );
 	?>
-</div>
+<?php \SMSManager\Admin\Admin::footer(); ?>

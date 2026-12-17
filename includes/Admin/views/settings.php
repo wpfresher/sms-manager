@@ -15,8 +15,12 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 $smsm_retention = absint( smsm_get_option( 'log_retention' ) );
 ?>
-<div class="wrap smsm-wrap">
-	<?php Admin::header( __( 'Settings', 'sms-manager' ) ); ?>
+<?php
+Admin::header(
+	__( 'Settings', 'sms-manager' ),
+	array( 'subtitle' => __( 'Options for sending, the SMS log and your data.', 'sms-manager' ) )
+);
+?>
 
 	<?php if ( count( $tabs ) > 1 ) : ?>
 		<nav class="nav-tab-wrapper smsm-tabs">
@@ -90,4 +94,4 @@ $smsm_retention = absint( smsm_get_option( 'log_retention' ) );
 		<?php submit_button(); ?>
 	</form>
 	<?php endif; ?>
-</div>
+<?php Admin::footer(); ?>

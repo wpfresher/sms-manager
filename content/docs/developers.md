@@ -99,6 +99,7 @@ add_action( 'smsm_message_failed', function ( $log_id, $error ) {
 | `smsm_log_context_label` | `$label`, `$context` | The text shown in the log's **Source** column. |
 | `smsm_capability` | `$capability` | Who can manage SMS Manager (default `manage_options`). |
 | `smsm_privacy_phones` | `$phones`, `$email` | Numbers to include in personal data exports and erasures. |
+| `smsm_admin_sidebar` | `$sidebar`, `$title` | Show or hide the sidebar on a screen (shown on Notifications, Gateways and Settings). |
 | `smsm_settings_tabs`, `smsm_admin_nav_items`, `smsm_screen_ids`, `smsm_sanitize_settings` | — | Extend the admin screens. |
 | `smsmp_rule_conditions`, `smsmp_rule_matches` (**Pro**) | `$conditions`; `$match`, `$order`, `$condition`, `$value` | Add your own template rule conditions. |
 

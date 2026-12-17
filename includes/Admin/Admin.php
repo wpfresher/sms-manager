@@ -29,6 +29,7 @@ class Admin {
 		add_action( 'admin_init', array( $this, 'redirect_old_settings_page' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		add_action( 'admin_notices', array( $this, 'status_notices' ) );
+		add_filter( 'admin_body_class', array( $this, 'body_class' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( SMSM_FILE ), array( $this, 'action_links' ) );
 		add_filter( 'set-screen-option', array( $this, 'set_screen_option' ), 10, 3 );
 
@@ -382,15 +383,79 @@ class Admin {
 	}
 
 	/**
-	 * Print the screen heading with the plugin navigation.
+	 * Whether the sidebar is printed by Admin::footer().
+	 *
+	 * @var bool
+	 * @since 2.0.0
+	 */
+	protected static $sidebar = false;
+
+	/**
+	 * Open a screen: the full-width plugin header, the page heading and the layout.
+	 * Close it with Admin::footer().
 	 *
 	 * @param string $title The screen title.
+	 * @param array  $args  {
+	 *     Optional. Screen options.
+	 *
+	 *     @type string $subtitle A short line under the title.
+	 *     @type bool   $sidebar  Whether the screen has the sidebar. Default true.
+	 * }
 	 *
 	 * @since 2.0.0
 	 * @return void
 	 */
-	public static function header( $title ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Used by the view.
+	public static function header( $title, $args = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Used by the view.
+		$args = wp_parse_args(
+			$args,
+			array(
+				'subtitle' => '',
+				'sidebar'  => true,
+			)
+		);
+
+		/**
+		 * Filter whether an SMS Manager screen shows the sidebar.
+		 *
+		 * @param bool   $sidebar Whether to show the sidebar.
+		 * @param string $title   The screen title.
+		 *
+		 * @since 2.0.0
+		 */
+		$args['sidebar'] = (bool) apply_filters( 'smsm_admin_sidebar', (bool) $args['sidebar'], $title );
+		self::$sidebar   = $args['sidebar'];
+
 		require __DIR__ . '/views/header.php';
+	}
+
+	/**
+	 * Close a screen opened with Admin::header(), with the sidebar when it has one.
+	 *
+	 * @since 2.0.0
+	 * @return void
+	 */
+	public static function footer() {
+		$sidebar = self::$sidebar;
+
+		require __DIR__ . '/views/footer.php';
+	}
+
+	/**
+	 * Mark the plugin screens that use the full-width layout.
+	 *
+	 * @param string $classes Space-separated body classes.
+	 *
+	 * @since 2.0.0
+	 * @return string
+	 */
+	public function body_class( $classes ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+		if ( self::is_plugin_screen() && ! ( $screen && get_plugin_page_hookname( 'smsm-setup', 'sms-manager' ) === $screen->id ) ) {
+			$classes .= ' smsm-admin-screen';
+		}
+
+		return $classes;
 	}
 
 	/**
