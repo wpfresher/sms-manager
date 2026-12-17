@@ -2,23 +2,23 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMS Manager 1.2.5\n"
+"Project-Id-Version: SMS Manager 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sms-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-20T18:53:29+00:00\n"
+"POT-Creation-Date: 2026-12-17T08:14:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sms-manager\n"
 
 #. Plugin Name of the plugin
 #: sms-manager.php
-#: includes/Admin/Admin.php:33
-#: includes/Admin/Admin.php:34
-#: includes/Admin/Admin.php:55
+#: includes/Admin/Admin.php:36
+#: includes/Admin/Admin.php:37
+#: includes/Admin/Admin.php:77
 msgid "SMS Manager"
 msgstr ""
 
@@ -42,66 +42,82 @@ msgstr ""
 msgid "https://beautifulplugins.com/"
 msgstr ""
 
-#: includes/Admin/Admin.php:50
-msgid "You do not have sufficient permissions to access this page."
-msgstr ""
-
-#: includes/Admin/Admin.php:56
-msgid "Configure the SMS settings to enable SMS notifications. Currently, only Twilio is supported."
+#: includes/Admin/Admin.php:57
+msgid "Settings"
 msgstr ""
 
 #: includes/Admin/Admin.php:80
+msgid "WooCommerce is not active. Order SMS notifications are sent only when WooCommerce is installed and active."
+msgstr ""
+
+#: includes/Admin/Admin.php:83
+msgid "Configure the SMS settings to enable SMS notifications. Currently, only Twilio is supported."
+msgstr ""
+
+#: includes/Admin/Admin.php:116
 msgid "SMS Settings"
 msgstr ""
 
-#: includes/Admin/Admin.php:88
+#: includes/Admin/Admin.php:124
 msgid "Enable SMS Notifications"
 msgstr ""
 
-#: includes/Admin/Admin.php:97
+#: includes/Admin/Admin.php:134
 msgid "Twilio Account SID"
 msgstr ""
 
-#: includes/Admin/Admin.php:106
+#: includes/Admin/Admin.php:144
 msgid "Twilio Auth Token"
 msgstr ""
 
-#: includes/Admin/Admin.php:115
+#: includes/Admin/Admin.php:154
 msgid "Twilio Phone Number"
 msgstr ""
 
-#: includes/Admin/Admin.php:124
+#: includes/Admin/Admin.php:164
 msgid "Text Message"
 msgstr ""
 
-#: includes/Admin/Admin.php:138
-msgid "Configure the SMS settings to enable SMS notifications."
+#: includes/Admin/Admin.php:174
+msgid "Remove Data on Uninstall"
 msgstr ""
 
-#: includes/Admin/Admin.php:152
+#: includes/Admin/Admin.php:189
+msgid "SMS notifications are sent to the customer's billing phone when an order is marked as completed, or manually from the order actions."
+msgstr ""
+
+#: includes/Admin/Admin.php:203
 msgid "Enable to send SMS notifications."
 msgstr ""
 
-#: includes/Admin/Admin.php:167
+#: includes/Admin/Admin.php:218
 msgid "Enter your Twilio Account SID."
 msgstr ""
 
-#: includes/Admin/Admin.php:181
-msgid "Enter your Twilio Auth Token."
+#: includes/Admin/Admin.php:237
+msgid "A token is saved. Leave this field blank to keep it, or enter a new token to replace it."
 msgstr ""
 
-#: includes/Admin/Admin.php:195
-msgid "Enter your Twilio Phone Number."
+#: includes/Admin/Admin.php:239
+msgid "Enter your Twilio Auth Token. It is stored encrypted."
 msgstr ""
 
-#: includes/Admin/Admin.php:209
-#: includes/Handlers/Notifications.php:88
-#: includes/Plugin.php:152
+#: includes/Admin/Admin.php:256
+msgid "Enter your Twilio phone number in international format, for example +15005550006."
+msgstr ""
+
+#. translators: %s: list of placeholders
+#: includes/Admin/Admin.php:275
+#, php-format
+msgid "Enter the text message to be sent. Available placeholders: %s"
+msgstr ""
+
+#: includes/Admin/Admin.php:293
+msgid "Delete all SMS Manager settings when the plugin is deleted."
+msgstr ""
+
+#: includes/functions.php:46
 msgid "Your order#{order_number} is {order_status}. Thank you for shopping with us."
-msgstr ""
-
-#: includes/Admin/Admin.php:213
-msgid "Enter the text message to be sent. Use the following placeholders: {total_amount}, {order_number}, {order_date}, {order_status}."
 msgstr ""
 
 #: includes/Handlers/Notifications.php:38
@@ -113,23 +129,47 @@ msgid "SMS notification is not enabled. Please configure the SMS settings to sen
 msgstr ""
 
 #. translators: 1: error message
-#: includes/Handlers/Notifications.php:129
+#: includes/Handlers/Notifications.php:66
+#, php-format
+msgid "SMS was not sent: %s"
+msgstr ""
+
+#: includes/Handlers/Notifications.php:72
+msgid "SMS sent to the customer."
+msgstr ""
+
+#: includes/Handlers/Notifications.php:107
+msgid "The order has no billing phone number."
+msgstr ""
+
+#: includes/Handlers/Notifications.php:111
+msgid "The SMS message is empty."
+msgstr ""
+
+#. translators: 1: error message
+#: includes/Handlers/Notifications.php:158
 #, php-format
 msgid "Failed to send SMS notification. Error: %s"
 msgstr ""
 
 #. translators: 1: customer phone number
-#: includes/Handlers/Notifications.php:137
+#: includes/Handlers/Notifications.php:166
 #, php-format
 msgid "SMS notification sent successfully. Customer phone number: %s"
 msgstr ""
 
-#: includes/Handlers/Notifications.php:161
+#: includes/Handlers/Notifications.php:207
 msgid "Twilio settings are not configured properly."
 msgstr ""
 
+#. translators: 1: Twilio error message, 2: Twilio error code
+#: includes/Handlers/Notifications.php:250
+#, php-format
+msgid "Twilio returned an error: %1$s (code %2$s)"
+msgstr ""
+
 #. translators: 1: response code
-#: includes/Handlers/Notifications.php:197
+#: includes/Handlers/Notifications.php:260
 #, php-format
 msgid "Failed to send SMS notification. Twilio API returned an error with response code: %s"
 msgstr ""

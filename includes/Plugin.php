@@ -138,23 +138,7 @@ class Plugin {
 	 * @return void
 	 */
 	public function activate() {
-		// Set plugin version.
-		update_option( 'smsm_version', SMSM_VERSION );
-
-		// Set default settings.
-		$default_settings = apply_filters(
-			'smsm_default_settings',
-			array(
-				'sms_is_enabled'      => 'no',
-				'twilio_sid'          => '',
-				'twilio_token'        => '',
-				'twilio_phone_number' => '',
-				'text_message'        => __( 'Your order#{order_number} is {order_status}. Thank you for shopping with us.', 'sms-manager' ),
-			)
-		);
-
-		// Update the settings.
-		update_option( 'smsm_sms_manager', $default_settings );
+		Installer::install();
 	}
 
 	/**
@@ -173,8 +157,8 @@ class Plugin {
 
 		// Add new notice.
 		$notices[] = array(
-			'notice'      => $notice,
-			'type'        => $type,
+			'notice'      => wp_strip_all_tags( $notice ),
+			'type'        => sanitize_key( $type ),
 			'dismissible' => $dismissible_text,
 		);
 
@@ -191,7 +175,7 @@ class Plugin {
 	public function display_flash_notices() {
 		$notices = get_option( 'smsm_flash_notices', array() );
 
-		if ( empty( $notices ) ) {
+		if ( empty( $notices ) || ! is_array( $notices ) ) {
 			return;
 		}
 
@@ -205,9 +189,7 @@ class Plugin {
 		}
 
 		// Reset options to prevent notices being displayed forever.
-		if ( ! empty( $notices ) ) {
-			delete_option( 'smsm_flash_notices', array() );
-		}
+		delete_option( 'smsm_flash_notices' );
 	}
 
 	/**
@@ -217,13 +199,18 @@ class Plugin {
 	 * @return void
 	 */
 	public function init() {
+		// Run the upgrade routines after a plugin update.
+		Installer::maybe_update();
+
 		// Load the admin class.
 		if ( is_admin() ) {
 			new Admin\Admin();
 		}
 
-		// Load the notifications class.
-		new Handlers\Notifications();
+		// Load the WooCommerce notifications only when WooCommerce is active.
+		if ( smsm_is_woocommerce_active() ) {
+			new Handlers\Notifications();
+		}
 
 		/**
 		 * Fires when the plugin is initialized.
