@@ -262,3 +262,8 @@ Major update: six gateways, a template per order status, admin SMS, an SMS log a
 
 = 1.4.0 =
 Fixes settings being reset on reactivation and phone number formatting, and encrypts the Twilio Auth Token. Recommended for all users.
+
+== Source Code ==
+The plugin's JavaScript and CSS are compiled. The full, uncompiled source code (SCSS) and the build tools are public on GitHub: [github.com/wpfresher/sms-manager](https://github.com/wpfresher/sms-manager).
+
+To build it yourself, run `composer install`, `npm install` and `npm run build`; the compiled files go to `assets/`. Bug reports and pull requests are welcome on GitHub.

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T10:04:17+00:00\n"
+"POT-Creation-Date: 2026-12-17T10:29:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sms-manager\n"
@@ -26,12 +26,12 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: sms-manager.php
-msgid "https://beautifulplugins.com/sms-manager/"
+msgid "https://beautifulplugins.com/plugins/sms-manager-pro/"
 msgstr ""
 
 #. Description of the plugin
 #: sms-manager.php
-msgid "Send WooCommerce order SMS notifications through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP gateway, with a delivery log and test mode."
+msgid "SMS notifications for WordPress and WooCommerce: order status texts, admin alerts and an SMS log, through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP gateway."
 msgstr ""
 
 #. Author of the plugin

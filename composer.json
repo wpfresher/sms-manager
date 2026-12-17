@@ -1,7 +1,7 @@
 {
   "name": "beautifulplugins/sms-manager",
   "description": "Send WooCommerce order SMS notifications through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP gateway, with a delivery log and test mode.",
-  "homepage": "https://beautifulplugins.com/sms-manager/",
+  "homepage": "https://beautifulplugins.com/plugins/sms-manager-pro/",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "prefer-stable": true,
