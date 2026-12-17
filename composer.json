@@ -1,34 +1,37 @@
 {
   "name": "beautifulplugins/sms-manager",
-  "description": "SMS Manager for WooCommerce allows you to send SMS notifications to your customers.",
+  "description": "Send WooCommerce order SMS notifications through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP gateway, with a delivery log and test mode.",
   "homepage": "https://beautifulplugins.com/sms-manager/",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "prefer-stable": true,
-  "minimum-stability": "dev",
+  "minimum-stability": "stable",
   "require": {
     "php": ">=7.4"
+  },
+  "require-dev": {
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+    "phpcompatibility/phpcompatibility-wp": "^2.1",
+    "wp-coding-standards/wpcs": "^3.1"
   },
   "autoload": {
     "psr-4": {
       "SMSManager\\": "includes/"
-    }
+    },
+    "exclude-from-classmap": [
+      "includes/compat/"
+    ]
   },
   "config": {
     "optimize-autoloader": true,
     "sort-packages": true,
     "allow-plugins": {
-      "composer/*": true,
-      "dealerdirect/phpcodesniffer-composer-installer": false
+      "dealerdirect/phpcodesniffer-composer-installer": true
     }
   },
   "scripts": {
-    "post-install-cmd": [
-      "composer dump-autoload"
-    ],
-    "post-update-cmd": [
-      "composer dump-autoload"
-    ],
-    "makepot": "wp --allow-root i18n make-pot . --include=*.php,assets,includes,templates --domain=sms-manager"
+    "lint": "phpcs",
+    "lint:fix": "phpcbf",
+    "makepot": "wp --allow-root i18n make-pot . languages/sms-manager.pot --include=sms-manager.php,uninstall.php,assets,includes,templates --domain=sms-manager"
   }
 }

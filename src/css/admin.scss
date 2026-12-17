@@ -1,1 +1,380 @@
-// Admin styles for the SMS Manager plugin
+// SMS Manager admin styles.
+$smsm-accent: #0f6c8c;
+$smsm-ok: #17784d;
+$smsm-bad: #b42318;
+$smsm-line: #dcdcde;
+
+.smsm-wrap {
+	max-width: 1200px;
+
+	.smsm-title {
+		margin: 16px 0 8px;
+	}
+}
+
+.smsm-header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 24px;
+	margin: 12px 0 0;
+	padding: 12px 16px;
+	background: #fff;
+	border: 1px solid $smsm-line;
+	border-radius: 8px;
+
+	&__brand {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-weight: 600;
+		font-size: 15px;
+
+		.dashicons {
+			color: $smsm-accent;
+		}
+	}
+
+	&__version {
+		font-weight: 400;
+		color: #646970;
+		font-size: 12px;
+	}
+}
+
+.smsm-nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+
+	&__item {
+		padding: 6px 12px;
+		border-radius: 6px;
+		text-decoration: none;
+		color: #3c434a;
+
+		&:hover,
+		&:focus {
+			background: #f0f6fc;
+			color: $smsm-accent;
+		}
+
+		&.is-active {
+			background: #e3f1f6;
+			color: $smsm-accent;
+			font-weight: 600;
+		}
+	}
+}
+
+.smsm-card {
+	background: #fff;
+	border: 1px solid $smsm-line;
+	border-radius: 8px;
+	padding: 16px 20px;
+	margin: 16px 0;
+
+	h2 {
+		margin-top: 0;
+	}
+}
+
+.smsm-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+
+	.smsm-card {
+		margin: 16px 0 0;
+	}
+}
+
+.smsm-stat {
+	display: grid;
+	gap: 4px;
+
+	&__num {
+		font-size: 28px;
+		font-weight: 700;
+		line-height: 1.2;
+
+		&--failed {
+			color: $smsm-bad;
+		}
+	}
+
+	&__label {
+		color: #646970;
+	}
+}
+
+.smsm-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 0 16px;
+}
+
+.smsm-checklist {
+	margin: 0 0 12px;
+
+	li {
+		padding-left: 24px;
+		position: relative;
+		margin-bottom: 8px;
+
+		&::before {
+			position: absolute;
+			left: 0;
+			font-family: dashicons;
+			font-size: 18px;
+		}
+
+		&.is-ok::before {
+			content: "\f147";
+			color: $smsm-ok;
+		}
+
+		&.is-todo::before {
+			content: "\f534";
+			color: #996800;
+		}
+	}
+}
+
+.smsm-status {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #f0f0f1;
+
+	&--sent,
+	&--delivered {
+		background: #e3f3ea;
+		color: $smsm-ok;
+	}
+
+	&--failed {
+		background: #fde9e7;
+		color: $smsm-bad;
+	}
+
+	&--queued {
+		background: #e3f1f6;
+		color: $smsm-accent;
+	}
+
+	&--test {
+		background: #fcf0dc;
+		color: #8a5300;
+	}
+}
+
+.smsm-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 16px 0;
+
+	&__label {
+		font-weight: 600;
+		margin-right: 4px;
+	}
+}
+
+.smsm-status-table {
+	.smsm-col-send {
+		width: 48px;
+		text-align: center;
+	}
+
+	.smsm-col-status {
+		width: 180px;
+	}
+
+	td {
+		vertical-align: top;
+	}
+}
+
+.smsm-counter {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	margin-top: 2px;
+
+	&.is-unicode {
+		color: #8a5300;
+	}
+}
+
+.smsm-preview {
+	margin: 4px 0 0;
+	padding: 6px 10px;
+	background: #f6f7f7;
+	border-left: 3px solid $smsm-accent;
+	white-space: pre-wrap;
+}
+
+.smsm-gateway-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 10px;
+	margin: 16px 0;
+}
+
+.smsm-gateway-option {
+	position: relative;
+	display: grid;
+	gap: 2px;
+	padding: 12px 12px 12px 36px;
+	background: #fff;
+	border: 1px solid $smsm-line;
+	border-radius: 8px;
+	cursor: pointer;
+
+	input {
+		position: absolute;
+		left: 12px;
+		top: 14px;
+		margin: 0;
+	}
+
+	&.is-active {
+		border-color: $smsm-accent;
+		box-shadow: 0 0 0 1px $smsm-accent;
+	}
+
+	&__name {
+		font-weight: 600;
+	}
+
+	&__region {
+		color: #646970;
+		font-size: 12px;
+	}
+
+	&__ready {
+		color: $smsm-ok;
+		font-size: 12px;
+		font-weight: 600;
+	}
+}
+
+.smsm-required {
+	color: $smsm-bad;
+}
+
+.smsm-log-message {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.smsm-log-meta {
+	color: #646970;
+	font-size: 12px;
+}
+
+.smsm-log-error {
+	margin: 4px 0 0;
+	color: $smsm-bad;
+}
+
+.smsm-upsell {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 16px 0;
+	padding: 12px 16px;
+	background: #f6fbf7;
+	border: 1px solid #b8dfc5;
+	border-radius: 8px;
+
+	p {
+		margin: 0;
+		flex: 1;
+	}
+
+	> .dashicons {
+		color: #39b54a;
+	}
+
+	&__dismiss {
+		color: #646970;
+		text-decoration: none;
+	}
+}
+
+.smsm-wizard {
+	max-width: 760px;
+	margin-left: auto;
+	margin-right: auto;
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-top: 20px;
+	}
+
+	&__choice {
+		display: inline-block;
+		margin: 6px 18px 6px 0;
+	}
+}
+
+.smsm-steps {
+	display: flex;
+	gap: 8px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: smsm-step;
+
+	li {
+		flex: 1;
+		margin: 0;
+		padding: 8px 12px;
+		background: #fff;
+		border: 1px solid $smsm-line;
+		border-radius: 6px;
+		counter-increment: smsm-step;
+
+		&::before {
+			content: counter(smsm-step) ". ";
+			font-weight: 600;
+		}
+
+		&.is-current {
+			border-color: $smsm-accent;
+			color: $smsm-accent;
+			font-weight: 600;
+		}
+
+		&.is-done {
+			color: $smsm-ok;
+		}
+	}
+}
+
+.smsm-order-box {
+	&__result {
+		&.is-success {
+			color: $smsm-ok;
+		}
+
+		&.is-error {
+			color: $smsm-bad;
+		}
+	}
+
+	&__history {
+		margin: 0;
+
+		li {
+			margin-bottom: 8px;
+		}
+	}
+}

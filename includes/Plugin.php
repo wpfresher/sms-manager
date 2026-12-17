@@ -90,6 +90,10 @@ class Plugin {
 			define( 'SMSM_URL', plugin_dir_url( $this->file ) );
 		}
 
+		if ( ! defined( 'SMSM_ASSETS_PATH' ) ) {
+			define( 'SMSM_ASSETS_PATH', SMSM_PATH . 'assets/' );
+		}
+
 		if ( ! defined( 'SMSM_ASSETS_URL' ) ) {
 			define( 'SMSM_ASSETS_URL', SMSM_URL . 'assets/' );
 		}
@@ -113,6 +117,7 @@ class Plugin {
 	 */
 	protected function init_hooks() {
 		register_activation_hook( SMSM_FILE, array( $this, 'activate' ) );
+		register_deactivation_hook( SMSM_FILE, array( $this, 'deactivate' ) );
 		add_action( 'admin_notices', array( $this, 'display_flash_notices' ), 12 );
 		add_action( 'before_woocommerce_init', array( $this, 'declare_compatibility' ) );
 		add_action( 'init', array( $this, 'init' ), 0 );
@@ -142,6 +147,16 @@ class Plugin {
 	}
 
 	/**
+	 * Plugin deactivation hook. Settings and the log are kept.
+	 *
+	 * @since 2.0.0
+	 * @return void
+	 */
+	public function deactivate() {
+		wp_clear_scheduled_hook( Queue::PURGE_HOOK );
+	}
+
+	/**
 	 * Add a flash notice.
 	 *
 	 * @param string  $notice Notice message.
@@ -153,6 +168,7 @@ class Plugin {
 	 */
 	public function flash_notice( $notice = '', $type = 'success', $dismissible = true ) {
 		$notices          = get_option( 'smsm_flash_notices', array() );
+		$notices          = is_array( $notices ) ? $notices : array();
 		$dismissible_text = ( $dismissible ) ? 'is-dismissible' : '';
 
 		// Add new notice.
@@ -163,7 +179,7 @@ class Plugin {
 		);
 
 		// Update the notices array.
-		update_option( 'smsm_flash_notices', $notices );
+		update_option( 'smsm_flash_notices', $notices, false );
 	}
 
 	/**
@@ -202,14 +218,23 @@ class Plugin {
 		// Run the upgrade routines after a plugin update.
 		Installer::maybe_update();
 
-		// Load the admin class.
-		if ( is_admin() ) {
-			new Admin\Admin();
-		}
+		new Queue();
+		new Privacy();
 
 		// Load the WooCommerce notifications only when WooCommerce is active.
 		if ( smsm_is_woocommerce_active() ) {
-			new Handlers\Notifications();
+			new Notifications\WooCommerce();
+		}
+
+		if ( is_admin() ) {
+			new Admin\Admin();
+			new Admin\Wizard();
+			new Admin\Upsell();
+			new Admin\ReviewNotice();
+
+			if ( smsm_is_woocommerce_active() ) {
+				new Admin\OrderMetabox();
+			}
 		}
 
 		/**
@@ -220,5 +245,14 @@ class Plugin {
 		 * @since 1.0.0
 		 */
 		do_action( 'sms_manager_init', $this );
+
+		/**
+		 * Fires once SMS Manager has loaded. Add-ons boot on this action.
+		 *
+		 * @param Plugin $this The plugin instance.
+		 *
+		 * @since 2.0.0
+		 */
+		do_action( 'smsm_loaded', $this );
 	}
 }

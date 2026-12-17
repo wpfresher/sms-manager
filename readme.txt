@@ -1,71 +1,134 @@
 === SMS Manager - SMS Notifications for WooCommerce ===
 Contributors: beautifulplugins
-Tags: sms, sms notifications, woocommerce, woocommerce sms, twilio
-Requires at least: 5.3
+Tags: sms, woocommerce sms, order notifications, twilio, sms gateway
+Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send SMS notifications to your WooCommerce customers through Twilio when their orders are completed.
+Text your WooCommerce customers and yourself on every order status, through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP SMS API.
 
 == Description ==
-SMS Manager sends a text message to the customer's billing phone number when a WooCommerce order is marked as completed. You can also send the order SMS manually from the order screen at any time.
+SMS Manager sends an SMS to the customer when a WooCommerce order changes status, and an SMS to you or your team when a new order comes in. Every message is recorded in an SMS log with the gateway's response, so you can see what was sent, what failed and why.
 
-Messages are sent through your own Twilio account, so you only pay Twilio's standard SMS rates.
+Messages go through your own SMS provider account, so you pay only the provider's rates. SMS Manager adds no fees and sends no data anywhere except to the gateway you choose.
 
-=== Features ===
-* Automatic SMS to the customer when an order is completed.
-* Manual "Send order SMS to customer" action on the WooCommerce order screen.
-* Customizable message with placeholders: `{order_number}`, `{order_status}`, `{order_total}`, `{total_amount}`, `{order_date}`, `{billing_first_name}`, `{billing_last_name}` and `{site_name}`.
-* Phone numbers are converted to international format using the billing country.
-* Every sent or failed SMS is recorded as an order note, including the error returned by Twilio.
-* The Twilio Auth Token is stored encrypted and never shown again after saving.
-* Compatible with WooCommerce High-Performance Order Storage (HPOS) and the block-based checkout.
-* Developer filters: `smsm_order_sms_replacements`, `smsm_order_sms_message` and `smsm_formatted_phone_number`.
+= Gateways =
+* Twilio (phone number or Messaging Service)
+* Vonage (Nexmo)
+* Plivo
+* Clickatell
+* Telnyx
+* Textlocal (India and UK)
+* Custom HTTP gateway: connect any SMS API that takes an HTTPS GET or POST request, with your own parameters and headers.
+* Test mode: try everything without a gateway account. Messages are written to the log instead of being sent.
 
-=== Coming next ===
-OTP and mobile number login, more SMS gateways, a template per order status, admin notifications and an SMS log are planned for upcoming releases.
+= Customer SMS =
+* A separate message for every order status, including custom statuses added by other plugins.
+* An SMS when you add a note to the customer on the order.
+* 15 merge tags such as `{order_number}`, `{order_total}`, `{billing_first_name}`, `{payment_method}`, `{shipping_method}` and `{view_order_url}`.
+* A live character and SMS-part counter that shows when a message switches to Unicode, and a preview with sample order data.
+* A Send SMS box on the order screen to text the customer by hand, from a template or a free message.
+
+= Admin SMS =
+* Get an SMS for new orders and any other status, on one or more phone numbers.
+
+= Reliable sending =
+* SMS are sent in the background with Action Scheduler (or WP-Cron), so checkout never waits for the gateway.
+* Failed messages are retried up to 3 times, and the same order SMS is never sent twice within 10 minutes.
+* Phone numbers are converted to international format with the billing country, and invalid numbers are flagged in the log instead of being sent.
+
+= SMS log =
+* Every SMS with its date, number, message, status, gateway and the gateway's message ID or error.
+* Filter by status, gateway and date, search, resend or delete.
+* Kept for 7, 14 or 30 days, then cleaned up automatically.
+
+= Privacy and security =
+* Gateway passwords and tokens are stored encrypted and never shown again after saving.
+* The SMS log is included in WordPress's personal data export and erase tools.
+* Compatible with WooCommerce High-Performance Order Storage (HPOS) and the block checkout.
+
+= SMS Manager Pro =
+[SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) adds 20 regional gateways, failover to a backup gateway, routing by country, conditional templates, delivery reports and a CSV export of the log.
 
 == Installation ==
-1. Upload the plugin files to the `/wp-content/plugins/sms-manager` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Go to Settings > SMS Manager.
-4. Enter your Twilio Account SID, Auth Token and Twilio phone number, write your message and tick "Enable SMS Notifications".
+1. Install and activate SMS Manager from Plugins > Add New, or upload the plugin folder to `/wp-content/plugins/`.
+2. The setup wizard opens. Choose your gateway and paste the credentials from its console, or choose Test mode.
+3. Send yourself a test SMS.
+4. Choose which order statuses send an SMS, and turn sending on.
+
+You can change everything later under SMS Manager in the admin menu.
 
 == Frequently Asked Questions ==
-= Which SMS gateway does the plugin use? =
-Twilio. You need a Twilio account with a phone number that can send SMS to your customers' countries.
+= Which SMS gateways are supported? =
+Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal, plus any provider with an HTTP API through the Custom HTTP gateway. SMS Manager Pro adds 20 regional gateways.
 
-= When is the SMS sent? =
-Automatically when an order status changes to Completed. You can also send it manually from the order screen with the "Send order SMS to customer" order action.
+= Do I have to pay for SMS? =
+Your SMS provider charges you for each message at its own rates. SMS Manager itself is free.
 
-= Which phone number receives the SMS? =
-The billing phone number on the order. If the number is not in international format, the plugin adds the calling code of the billing country.
+= Can I try it without a gateway account? =
+Yes. Turn on Test mode under SMS Manager > Gateways. Every SMS is written to the log and not sent, and nothing is charged.
 
-= How do I know whether an SMS was sent? =
-Check the order notes. Each attempt adds a note with the phone number, or with the error returned by Twilio.
+= When is an SMS sent? =
+When an order changes to a status you turned on under SMS Manager > Notifications, when you add a note to the customer, and when you send one by hand from the order screen.
 
-= Is my Twilio Auth Token stored securely? =
-The token is encrypted before it is saved and is never printed back into the settings page. For extra protection you can define your own key in wp-config.php: `define( 'SMSM_ENCRYPTION_KEY', 'a-long-random-string' );`. Re-enter the token after adding or changing that key.
+= Which phone number receives the customer SMS? =
+The billing phone number, or the shipping phone number when the billing phone is empty. Numbers without a + get the calling code of the billing country.
 
-= Does the plugin work without WooCommerce? =
-The settings page works, but SMS notifications are only sent for WooCommerce orders, so WooCommerce must be active.
+= Why was an SMS not sent? =
+Open SMS Manager > Logs. Each entry shows the status and the error returned by the gateway. Failed SMS are also noted on the order.
+
+= Why does my message count as 2 SMS? =
+A single SMS holds 160 GSM-7 characters, or 70 characters when the message contains emoji or non-Latin letters. Longer messages are split into parts of 153 or 67 characters. The counter under each template shows the count before you save.
+
+= Are my gateway credentials stored securely? =
+Passwords and tokens are encrypted before they are saved and are never printed back into the page. For extra protection you can define your own key in wp-config.php: `define( 'SMSM_ENCRYPTION_KEY', 'a-long-random-string' );`. Re-enter your credentials after adding or changing the key.
+
+= I upgraded from 1.x. Do I need to set anything up again? =
+No. Your Twilio account, your message and the on/off setting are moved over automatically. Your message becomes the Completed template.
+
+= Does it work without WooCommerce? =
+The gateways, the test SMS and the log work without WooCommerce, and developers can send SMS with `smsm_send_sms()`. Order SMS need WooCommerce.
 
 = What happens to my data when I delete the plugin? =
-Your settings are kept unless you tick "Remove Data on Uninstall" in Settings > SMS Manager before deleting the plugin.
+Settings and the SMS log are kept unless you tick "Remove data on uninstall" under SMS Manager > Settings before deleting the plugin.
 
 = Minimum requirements =
-* WordPress 5.3 or greater
-* PHP version 7.4 or greater
-* WooCommerce 6.0 or greater
+* WordPress 6.5 or greater
+* PHP 7.4 or greater
+* WooCommerce 8.9 or greater for order SMS
 
 == Screenshots ==
-1. SMS Manager Settings
-2. Order Edit - Send SMS Notification to Customer action
+1. Dashboard with SMS statistics, setup status and a test SMS form.
+2. Customer SMS templates with merge tags, the SMS counter and a live preview.
+3. Gateways: pick a provider or test mode.
+4. SMS log with filters, gateway responses and resend.
+5. Setup wizard.
+6. Send SMS box on the WooCommerce order screen.
 
 == Changelog ==
+= 2.0.0 =
+* New: Vonage, Plivo, Clickatell, Telnyx and Textlocal gateways.
+* New: Custom HTTP gateway for any SMS API.
+* New: Test mode, to try the plugin without a gateway account.
+* New: A separate customer message for every order status, including custom statuses.
+* New: Admin SMS for new orders and other statuses, to one or more numbers.
+* New: SMS when you add a note to the customer.
+* New: SMS log with filters, search, gateway responses, resend and automatic cleanup.
+* New: Send SMS box on the order screen, with templates and history.
+* New: Background sending with retries, and protection against duplicate SMS.
+* New: Live SMS counter with GSM-7 and Unicode detection, and a message preview.
+* New: Setup wizard and a dashboard.
+* New: `{payment_method}`, `{shipping_method}`, `{billing_phone}`, `{order_items_count}`, `{customer_note}`, `{view_order_url}` and `{site_url}` merge tags.
+* New: Invalid phone numbers are flagged in the log instead of being sent.
+* New: Personal data export and erase for the SMS log.
+* New: `smsm_send_sms()` function and hooks for developers.
+* Tweak: SMS Manager now has its own admin menu. The old Settings > SMS Manager page redirects there.
+* Tweak: Requires WordPress 6.5 and WooCommerce 8.9.
+* Update: Your 1.x Twilio settings and message are moved over automatically.
+
 = 1.4.0 =
 * Fix: Reactivating the plugin no longer resets your saved settings.
 * Fix: Phone numbers with spaces, dashes, a leading 00 or a national 0 prefix are now converted to the correct international format.
@@ -79,6 +142,33 @@ Your settings are kept unless you tick "Remove Data on Uninstall" in Settings > 
 * New: "Remove Data on Uninstall" option and a Settings link on the plugins screen.
 * Tweak: SMS notifications are only loaded when WooCommerce is active.
 * Tweak: Readme now describes the plugin's current features accurately.
+
+= 1.3.4 =
+* Maintenance release.
+
+= 1.3.3 =
+* Maintenance release.
+
+= 1.3.2 =
+* Maintenance release.
+
+= 1.3.1 =
+* Maintenance release.
+
+= 1.3.0 =
+* Maintenance release.
+
+= 1.2.9 =
+* Maintenance release.
+
+= 1.2.8 =
+* Maintenance release.
+
+= 1.2.7 =
+* Maintenance release.
+
+= 1.2.6 =
+* Maintenance release.
 
 = 1.2.5 (21st August 2026) =
 * Compatibility: Checked compatibility with the latest version of WordPress 11.0 and WooCommerce 11.0.
@@ -99,8 +189,8 @@ Your settings are kept unless you tick "Remove Data on Uninstall" in Settings > 
 * Initial release of the plugin.
 
 == Upgrade Notice ==
+= 2.0.0 =
+Major update: six gateways, a template per order status, admin SMS, an SMS log and background sending. Your Twilio settings move over automatically. Requires WordPress 6.5 and WooCommerce 8.9.
+
 = 1.4.0 =
 Fixes settings being reset on reactivation and phone number formatting, and encrypts the Twilio Auth Token. Recommended for all users.
-
-= License =
-SMS Manager is distributed under the terms of the GNU General Public License v2 (GPLv2). You may use, modify, and distribute this software under the terms of the GPLv2 license. See http://www.gnu.org/licenses/gpl-2.0.html for more details.

@@ -1,11 +1,9 @@
 name: Weekly Plugin Auto Release
 
 on:
-  # Scheduled releases are paused while 2.0.0 is in development (TODO.md F-00).
-  # Restore this block after 2.0.0 ships.
-  # schedule:
-  #   - cron: '0 0 * * 0' # Every Sunday at midnight UTC — biweekly check below filters alternate weeks
-  workflow_dispatch: # Manual trigger only
+  schedule:
+    - cron: '0 0 * * 0' # Every Sunday at midnight UTC — biweekly check below filters alternate weeks
+  workflow_dispatch: # Allow manual trigger
 
 jobs:
   check-and-release:
@@ -30,13 +28,14 @@ jobs:
       - name: Check biweekly schedule
         id: biweekly
         run: |
-          WEEK_NUM=$(date +%V)
+          # 10# forces base 10: ISO weeks 08 and 09 are otherwise invalid octal numbers in bash.
+          WEEK_NUM=$((10#$(date +%V)))
           echo "Current ISO week number: ${WEEK_NUM}"
 
           if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
             echo "run=true" >> $GITHUB_OUTPUT
-            echo "✓ Manual run, skipping the biweekly check"
-          elif (( WEEK_NUM % 2 == 0 )); then
+            echo "✓ Manual run, ignoring the biweekly schedule"
+          elif (( WEEK_NUM % 2 != 0 )); then
             echo "run=true" >> $GITHUB_OUTPUT
             echo "✓ This is a release week"
           else
@@ -108,7 +107,8 @@ jobs:
         id: bump
         if: steps.biweekly.outputs.run == 'true' && steps.check_tag.outputs.tag_exists == 'false' && steps.check_changes.outputs.has_changes == 'false'
         run: |
-          php .github/scripts/bump-version.php
+          # --changelog with no lines adds a generic "= x.y.z =" readme entry, which release.yml checks for.
+          php .github/scripts/bump-version.php --changelog=/dev/null
 
       - name: Commit version changes
         if: steps.biweekly.outputs.run == 'true' && steps.check_tag.outputs.tag_exists == 'false' && steps.check_changes.outputs.has_changes == 'false'
@@ -155,7 +155,7 @@ jobs:
 
       - name: Create GitHub Release
         if: steps.biweekly.outputs.run == 'true' && steps.check_tag.outputs.tag_exists == 'false' && steps.check_changes.outputs.has_changes == 'false'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.bump.outputs.version }}
           name: Release v${{ steps.bump.outputs.version }}

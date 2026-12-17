@@ -31,6 +31,12 @@ jobs:
           coverage: none
           tools: composer, wp-cli
 
+      - name: Verify plugin version matches the tag
+        run: |
+          # Header, Plugin::create() version, readme Stable tag, package.json and the changelog entry
+          # must all equal the tag, so WordPress.org never gets a mismatched release.
+          php .github/scripts/bump-version.php --check="${{ env.TAG_NAME }}"
+
       - name: Set up Node.js
         uses: actions/setup-node@v5
         with:
@@ -94,7 +100,11 @@ jobs:
         run: |
           if [[ -d ".wordpress-org" ]]; then
             echo "➤ Copying assets..."
-            rsync -rc .wordpress-org/ svn/assets/ --delete --delete-excluded
+            # .wordpress-org/source holds the editable originals (HTML/SVG), not directory assets.
+            rsync -rc --exclude='source/' .wordpress-org/ svn/assets/ --delete --delete-excluded
+
+            # New images must be under version control before svn:mime-type can be set on them.
+            svn add --force svn/assets >/dev/null
 
             # Fix screenshots getting force downloaded when clicking them
             # https://developer.wordpress.org/plugins/wordpress-org/plugin-assets/
@@ -170,15 +180,18 @@ jobs:
           fi
 
       - name: Send Slack notification
-        if: always()
-        uses: slackapi/slack-github-action@v2
+        if: success()
+        uses: slackapi/slack-github-action@v4
         with:
+          # v2+ takes the URL from the `webhook` input (the env var below is kept for older setups).
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
           webhook-type: webhook-trigger
           payload: |
             {
               "channel": "#announcement",
               "username": "BeautifulPlugins Bot",
               "icon_emoji": ":rocket:",
+              "text": "SMS Manager v${{ env.TAG_NAME }} has been released!",
               "blocks": [
                 {
                   "type": "section",
@@ -195,10 +208,37 @@ jobs:
                   }
                 },
                 {
+                  "type": "context",
+                  "elements": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "<https://plugins.trac.wordpress.org/browser/sms-manager/tags/${{ env.TAG_NAME }}|SVN tag> · :tada: Well done, team! Let's keep the momentum going!"
+                    }
+                  ]
+                }
+              ]
+            }
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+      - name: Send Slack failure notification
+        if: failure()
+        uses: slackapi/slack-github-action@v4
+        with:
+          webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
+          webhook-type: webhook-trigger
+          payload: |
+            {
+              "channel": "#announcement",
+              "username": "BeautifulPlugins Bot",
+              "icon_emoji": ":rotating_light:",
+              "text": "SMS Manager ${{ github.ref_name }} release failed",
+              "blocks": [
+                {
                   "type": "section",
                   "text": {
                     "type": "mrkdwn",
-                    "text": ":tada: Well done, team! Let's keep the momentum going!"
+                    "text": ":rotating_light: *SMS Manager ${{ github.ref_name }} failed to release to WordPress.org.*\nTriggered by *${{ github.actor }}*. <${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|View the workflow run> to see what went wrong."
                   }
                 }
               ]
