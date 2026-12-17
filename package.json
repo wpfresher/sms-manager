@@ -1,41 +1,34 @@
 {
-    "name": "sms-manager",
-    "title": "SMS Manager",
-    "version": "1.4.0",
-    "description": "SMS Manager for WooCommerce allows you to send SMS notifications to your customers.",
-    "homepage": "https://beautifulplugins.com/sms-manager/",
-    "license": "GPL-v2.0-or-later",
-    "author": "BeautifulPlugins",
-    "prettier": "@wordpress/prettier-config",
-    "engines": {
-        "node": ">=24"
-    },
-    "scripts": {
-        "build": "wp-scripts build --webpack-src-dir=src && composer run makepot",
-        "check-engines": "wp-scripts check-engines",
-        "check-licenses": "wp-scripts check-licenses",
-        "format": "wp-scripts format",
-        "lint:css": "wp-scripts lint-style",
-        "lint:js": "wp-scripts lint-js",
-        "lint:md:docs": "wp-scripts lint-md-docs",
-        "lint:pkg-json": "wp-scripts lint-pkg-json",
-        "packages-update": "wp-scripts packages-update",
-        "plugin-zip": "wp-scripts plugin-zip",
-        "start": "wp-scripts start --webpack-src-dir=src",
-        "test:e2e": "wp-scripts test-e2e",
-        "test:unit": "wp-scripts test-unit-js"
-    },
-    "devDependencies": {
-        "@lodder/time-grunt": "^4.0.0",
-        "@wordpress/scripts": "^31.8.0",
-        "clean-webpack-plugin": "^4.0.0",
-        "copy-webpack-plugin": "^13.0.0",
-        "grunt": "^1.6.1",
-        "load-grunt-tasks": "^5.1.0",
-        "webpack-remove-empty-scripts": "^1.0.4"
-    },
-    "browserslist": [
-        "> 0.1%",
-        "not ie <= 11"
-    ]
+  "name": "sms-manager",
+  "title": "SMS Manager",
+  "version": "2.0.0",
+  "description": "Send WooCommerce order SMS notifications through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP gateway, with a delivery log and test mode.",
+  "homepage": "https://beautifulplugins.com/plugins/sms-manager-pro/",
+  "author": "BeautifulPlugins",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "prettier": "@wordpress/prettier-config",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "wp-scripts build --webpack-src-dir=src && composer run makepot",
+    "start": "wp-scripts start --webpack-src-dir=src",
+    "check-engines": "wp-scripts check-engines",
+    "check-licenses": "wp-scripts check-licenses",
+    "format": "wp-scripts format ./src",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+    "lint:js": "wp-scripts lint-js ./src",
+    "lint:pkg-json": "wp-scripts lint-pkg-json",
+    "packages-update": "wp-scripts packages-update"
+  },
+  "devDependencies": {
+    "@babel/runtime": "^7.29.7",
+    "@wordpress/scripts": "^34.2.0",
+    "webpack-remove-empty-scripts": "^1.1.1"
+  },
+  "browserslist": [
+    "> 0.1%",
+    "not ie <= 11"
+  ]
 }

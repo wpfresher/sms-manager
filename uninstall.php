@@ -3,7 +3,7 @@
  * Uninstalling SMS Manager.
  *
  * Data is only removed when the site owner has opted in through
- * Settings → SMS Manager → Remove Data on Uninstall.
+ * SMS Manager → Settings → Remove data on uninstall.
  *
  * @since 1.4.0
  * @package SMSManager
@@ -15,7 +15,38 @@ if ( 'yes' !== get_option( 'smsm_delete_data_on_uninstall' ) ) {
 	return;
 }
 
-delete_option( 'smsm_sms_manager' );
-delete_option( 'smsm_version' );
-delete_option( 'smsm_flash_notices' );
-delete_option( 'smsm_delete_data_on_uninstall' );
+global $wpdb;
+
+// The plugin's own table.
+// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Opted-in removal of the plugin's table.
+$wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'smsm_logs' ) );
+
+$smsm_options = array(
+	'smsm_sms_manager',
+	'smsm_settings',
+	'smsm_gateways',
+	'smsm_notifications',
+	'smsm_version',
+	'smsm_flash_notices',
+	'smsm_installed_at',
+	'smsm_sent_count',
+	'smsm_setup_done',
+	'smsm_delete_data_on_uninstall',
+);
+
+foreach ( $smsm_options as $smsm_option ) {
+	delete_option( $smsm_option );
+}
+
+delete_transient( 'smsm_setup_redirect' );
+
+foreach ( array( 'smsm_test_phone', 'smsm_dismissed_upsells', 'smsm_review_notice', 'smsm_logs_per_page' ) as $smsm_meta_key ) {
+	delete_metadata( 'user', 0, $smsm_meta_key, '', true );
+}
+
+wp_clear_scheduled_hook( 'smsm_purge_logs' );
+wp_unschedule_hook( 'smsm_send_queued_sms' );
+
+if ( function_exists( 'as_unschedule_all_actions' ) ) {
+	as_unschedule_all_actions( '', array(), 'sms-manager' );
+}

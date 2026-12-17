@@ -1,9 +1,24 @@
 <?php
+/**
+ * Plugin Functions.
+ *
+ * Global helper functions available once the plugin has booted.
+ *
+ * @since 1.0.0
+ * @package SMSManager
+ */
+
+use SMSManager\Gateways\Registry;
+use SMSManager\Phone;
+use SMSManager\Sender;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
- * Get settings option.
+ * Get a value from the 1.x settings option.
+ *
+ * Kept for one major version so code written for 1.x keeps working. New code reads
+ * smsm_get_option(), smsm_get_gateway_settings() and smsm_get_notification_settings().
  *
  * @param string $option Option name.
  * @param mixed  $default_value Default value.
@@ -18,7 +33,7 @@ function smsm_get_settings( $option, $default_value = null ) {
 }
 
 /**
- * Get the default settings.
+ * Get the 1.x default settings.
  *
  * @since 1.4.0
  * @return array
@@ -47,6 +62,286 @@ function smsm_get_default_message() {
 }
 
 /**
+ * Get the default general settings.
+ *
+ * @since 2.0.0
+ * @return array
+ */
+function smsm_get_default_options() {
+	/**
+	 * Filter the default general settings.
+	 *
+	 * @param array $defaults The default settings.
+	 *
+	 * @since 2.0.0
+	 */
+	return apply_filters(
+		'smsm_default_options',
+		array(
+			'enabled'            => 'no',
+			'gateway'            => '',
+			'test_mode'          => 'no',
+			'log_retention'      => 30,
+			'send_in_background' => 'yes',
+		)
+	);
+}
+
+/**
+ * Get a general setting.
+ *
+ * @param string $key The setting key.
+ * @param mixed  $default_value Value returned when the setting is missing.
+ *
+ * @since 2.0.0
+ * @return mixed
+ */
+function smsm_get_option( $key, $default_value = null ) {
+	$options  = get_option( 'smsm_settings', array() );
+	$options  = is_array( $options ) ? $options : array();
+	$defaults = smsm_get_default_options();
+
+	if ( array_key_exists( $key, $options ) ) {
+		return $options[ $key ];
+	}
+
+	return null === $default_value && array_key_exists( $key, $defaults ) ? $defaults[ $key ] : $default_value;
+}
+
+/**
+ * Update general settings.
+ *
+ * @param array $values Key => value pairs to merge into the saved settings.
+ *
+ * @since 2.0.0
+ * @return void
+ */
+function smsm_update_options( $values ) {
+	$options = get_option( 'smsm_settings', array() );
+	$options = is_array( $options ) ? $options : array();
+
+	update_option( 'smsm_settings', array_merge( smsm_get_default_options(), $options, $values ) );
+}
+
+/**
+ * Whether SMS sending is switched on.
+ *
+ * @since 2.0.0
+ * @return bool
+ */
+function smsm_is_enabled() {
+	return 'yes' === smsm_get_option( 'enabled' );
+}
+
+/**
+ * Whether test mode is on. In test mode messages are logged, never sent.
+ *
+ * @since 2.0.0
+ * @return bool
+ */
+function smsm_is_test_mode() {
+	return 'yes' === smsm_get_option( 'test_mode' );
+}
+
+/**
+ * The capability needed to manage SMS Manager.
+ *
+ * @since 2.0.0
+ * @return string
+ */
+function smsm_get_capability() {
+	/**
+	 * Filter the capability needed to manage SMS Manager.
+	 *
+	 * @param string $capability The capability. Default manage_options.
+	 *
+	 * @since 2.0.0
+	 */
+	return apply_filters( 'smsm_capability', 'manage_options' );
+}
+
+/**
+ * Get the saved settings of a gateway, with secrets decrypted.
+ *
+ * @param string $gateway_id The gateway ID.
+ *
+ * @since 2.0.0
+ * @return array
+ */
+function smsm_get_gateway_settings( $gateway_id ) {
+	$all = get_option( 'smsm_gateways', array() );
+
+	return is_array( $all ) && isset( $all[ $gateway_id ] ) && is_array( $all[ $gateway_id ] ) ? $all[ $gateway_id ] : array();
+}
+
+/**
+ * Get the gateway registry.
+ *
+ * @since 2.0.0
+ * @return Registry
+ */
+function smsm_gateways() {
+	return Registry::instance();
+}
+
+/**
+ * Get the notification settings.
+ *
+ * @since 2.0.0
+ * @return array
+ */
+function smsm_get_notification_settings() {
+	$settings = get_option( 'smsm_notifications', array() );
+
+	return is_array( $settings ) ? $settings : array();
+}
+
+/**
+ * Send an SMS.
+ *
+ * Messages are queued and sent in the background unless `immediate` is true. Every message is
+ * recorded in the SMS log.
+ *
+ * @param string $to      Phone number. Numbers without a leading + are formatted with `country`.
+ * @param string $message The message text.
+ * @param array  $args    {
+ *     Optional arguments.
+ *
+ *     @type string $country     Two-letter country code used to format a national number.
+ *     @type string $context     What triggered the message, for example `order_completed`.
+ *     @type string $object_type The related object type, for example `order`.
+ *     @type int    $object_id   The related object ID.
+ *     @type string $dedupe_key  Messages with the same key sent in the last 10 minutes are skipped.
+ *     @type bool   $immediate   Send now instead of in the background.
+ *     @type bool   $sensitive   Mask digits in the log (for codes). Implies immediate.
+ *     @type string $gateway     Send through this gateway instead of the active one.
+ * }
+ *
+ * @since 2.0.0
+ * @return int|\WP_Error The log ID, or an error.
+ */
+function smsm_send_sms( $to, $message, $args = array() ) {
+	return Sender::send( $to, $message, $args );
+}
+
+/**
+ * Format a phone number to E.164.
+ *
+ * @param string $phone   The phone number.
+ * @param string $country Two-letter country code.
+ *
+ * @since 2.0.0
+ * @return string
+ */
+function smsm_format_phone_number( $phone, $country = '' ) {
+	return Phone::format( $phone, $country );
+}
+
+/**
+ * Check whether a phone number is a valid E.164 number.
+ *
+ * @param string $phone The phone number.
+ *
+ * @since 2.0.0
+ * @return bool
+ */
+function smsm_is_valid_phone_number( $phone ) {
+	return Phone::is_valid( $phone );
+}
+
+/**
+ * Mask a phone number for display, keeping the country code and the last 3 digits.
+ *
+ * @param string $phone The phone number.
+ *
+ * @since 2.0.0
+ * @return string
+ */
+function smsm_mask_phone_number( $phone ) {
+	$phone = (string) $phone;
+	$len   = strlen( $phone );
+
+	if ( $len <= 6 ) {
+		return $phone;
+	}
+
+	return substr( $phone, 0, 3 ) . str_repeat( '•', $len - 6 ) . substr( $phone, -3 );
+}
+
+/**
+ * Count the SMS segments a message needs.
+ *
+ * GSM-7 messages hold 160 characters (153 per part when split), Unicode messages 70 (67 per part).
+ *
+ * @param string $text The message.
+ *
+ * @since 2.0.0
+ * @return array { encoding: gsm|unicode, characters: int, segments: int, per_segment: int }
+ */
+function smsm_count_segments( $text ) {
+	$text = (string) $text;
+
+	// GSM 03.38 basic set and the extension characters (which count as two).
+	$basic    = "@£\$¥èéùìòÇ\nØø\rÅåΔ_ΦΓΛΩΠΨΣΘΞÆæßÉ !\"#¤%&'()*+,-./0123456789:;<=>?¡ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÑÜ§¿abcdefghijklmnopqrstuvwxyzäöñüà";
+	$extended = '^{}\\[~]|€';
+	$chars    = function_exists( 'mb_str_split' ) ? mb_str_split( $text ) : preg_split( '//u', $text, -1, PREG_SPLIT_NO_EMPTY );
+	$chars    = is_array( $chars ) ? $chars : array();
+	$is_gsm   = true;
+	$length   = 0;
+
+	foreach ( $chars as $char ) {
+		if ( false !== mb_strpos( $extended, $char ) ) {
+			$length += 2;
+		} elseif ( false !== mb_strpos( $basic, $char ) ) {
+			++$length;
+		} else {
+			$is_gsm = false;
+			break;
+		}
+	}
+
+	if ( ! $is_gsm ) {
+		// UTF-16 code units: characters outside the BMP (emoji) count as two.
+		$length = (int) ( strlen( mb_convert_encoding( $text, 'UTF-16BE', 'UTF-8' ) ) / 2 );
+	}
+
+	$single = $is_gsm ? 160 : 70;
+	$multi  = $is_gsm ? 153 : 67;
+
+	if ( 0 === $length ) {
+		$segments = 0;
+	} elseif ( $length <= $single ) {
+		$segments = 1;
+	} else {
+		$segments = (int) ceil( $length / $multi );
+	}
+
+	return array(
+		'encoding'    => $is_gsm ? 'gsm' : 'unicode',
+		'characters'  => $length,
+		'segments'    => $segments,
+		'per_segment' => $segments > 1 ? $multi : $single,
+	);
+}
+
+/**
+ * Convert a string to plain SMS text.
+ *
+ * Strips markup and entities, and replaces non-breaking spaces that would otherwise force
+ * Unicode encoding and shorter segments.
+ *
+ * @param string $text The text.
+ *
+ * @since 2.0.0
+ * @return string
+ */
+function smsm_to_plain_text( $text ) {
+	$text = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES | ENT_HTML5, 'UTF-8' );
+
+	return trim( str_replace( array( "\xC2\xA0", "\xE2\x80\xAF" ), ' ', $text ) );
+}
+
+/**
  * Check whether WooCommerce is active.
  *
  * @since 1.4.0
@@ -54,6 +349,31 @@ function smsm_get_default_message() {
  */
 function smsm_is_woocommerce_active() {
 	return class_exists( 'WooCommerce' ) && function_exists( 'wc_get_order' );
+}
+
+/**
+ * Whether SMS Manager Pro is active.
+ *
+ * @since 2.0.0
+ * @return bool
+ */
+function smsm_is_pro_active() {
+	return defined( 'SMSM_PRO_VERSION' );
+}
+
+/**
+ * Get the URL of an SMS Manager admin page.
+ *
+ * @param string $page The page: dashboard, notifications, gateways, logs, settings or setup.
+ * @param array  $args Extra query arguments.
+ *
+ * @since 2.0.0
+ * @return string
+ */
+function smsm_admin_url( $page = 'dashboard', $args = array() ) {
+	$slug = 'dashboard' === $page ? 'sms-manager' : 'smsm-' . $page;
+
+	return add_query_arg( array_merge( array( 'page' => $slug ), $args ), admin_url( 'admin.php' ) );
 }
 
 /**
@@ -117,7 +437,7 @@ function smsm_encrypt( $value ) {
 		return $value;
 	}
 
-	return smsm_encryption_prefix() . base64_encode( $nonce . $cipher ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode
+	return smsm_encryption_prefix() . base64_encode( $nonce . $cipher ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Binary ciphertext stored as text.
 }
 
 /**
@@ -141,7 +461,7 @@ function smsm_decrypt( $value ) {
 		return '';
 	}
 
-	$decoded = base64_decode( substr( $value, strlen( smsm_encryption_prefix() ) ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode
+	$decoded = base64_decode( substr( $value, strlen( smsm_encryption_prefix() ) ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Binary ciphertext stored as text.
 	if ( false === $decoded || strlen( $decoded ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ) {
 		return '';
 	}

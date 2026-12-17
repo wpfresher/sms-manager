@@ -1,13 +1,12 @@
 <?xml version="1.0"?>
-<ruleset name="WpFresher Coding Standards">
-    <description>WpFresher PHPCS extended.</description>
+<ruleset name="SMS Manager Coding Standards">
+    <description>WordPress Coding Standards for SMS Manager.</description>
 
     <!-- Check all PHP files in directory tree by default. -->
     <file>.</file>
     <exclude-pattern>languages/</exclude-pattern>
     <exclude-pattern>assets/</exclude-pattern>
     <exclude-pattern>dist/</exclude-pattern>
-    <exclude-pattern>bin/</exclude-pattern>
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>*\.(css|js|xml)</exclude-pattern>
@@ -15,7 +14,44 @@
     <arg name="extensions" value="php"/>
 
     <!-- Rules -->
-    <rule ref="WpFresher-Default"/>
+    <rule ref="WordPress"/>
+
+    <!-- Classes are autoloaded with PSR-4, so they are not named class-*.php and carry
+         their documentation on the class rather than on the file. -->
+    <rule ref="WordPress.Files.FileName">
+        <exclude-pattern>includes/</exclude-pattern>
+    </rule>
+    <rule ref="Squiz.Commenting.FileComment">
+        <exclude-pattern>includes/*.php</exclude-pattern>
+        <exclude-pattern>includes/*/*.php</exclude-pattern>
+        <exclude-pattern>includes/*/*/*.php</exclude-pattern>
+    </rule>
+
+    <!-- Template files are WooCommerce template overrides: they are required to fire the
+         WooCommerce core hooks, which of course do not carry our prefix. -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <exclude-pattern>templates/</exclude-pattern>
+        <properties>
+            <property name="prefixes" type="array">
+                <element value="smsm"/>
+                <element value="SMSM"/>
+                <element value="SMSManager"/>
+                <element value="sms_manager"/><!-- The main-file function, named after the slug. -->
+            </property>
+        </properties>
+    </rule>
+
+    <!-- Capabilities registered by WooCommerce rather than by WordPress core. -->
+    <rule ref="WordPress.WP.Capabilities">
+        <properties>
+            <property name="custom_capabilities" type="array">
+                <element value="manage_woocommerce"/>
+                <element value="edit_product"/>
+                <element value="edit_shop_orders"/>
+                <element value="edit_shop_order"/>
+            </property>
+        </properties>
+    </rule>
 
     <!-- Check that the proper text domain(s) is used everywhere. -->
     <rule ref="WordPress.WP.I18n">
@@ -26,4 +62,5 @@
         </properties>
     </rule>
 
+    <config name="minimum_wp_version" value="6.5"/>
 </ruleset>

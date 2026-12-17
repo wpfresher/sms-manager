@@ -1,1 +1,752 @@
-// Admin styles for the SMS Manager plugin
+// SMS Manager admin styles.
+// Colours are the WordPress admin palette; the accent follows the user's admin colour scheme.
+$smsm-accent: var(--wp-admin-theme-color, #2271b1);
+$smsm-accent-darker: var(--wp-admin-theme-color-darker-10, #135e96);
+$smsm-text: #1d2327;
+$smsm-muted: #646970;
+$smsm-ok: #00a32a;
+$smsm-ok-text: #007017;
+$smsm-bad: #d63638;
+$smsm-warn: #dba617;
+$smsm-warn-text: #996800;
+$smsm-line: #dcdcde;
+$smsm-line-light: #f0f0f1;
+$smsm-bg: #f6f7f7;
+
+// Full-width screens: the shell starts at the edge of the admin menu.
+.smsm-admin-screen {
+	#wpcontent {
+		padding-left: 0;
+	}
+
+	#wpbody-content {
+		padding-bottom: 0;
+	}
+
+	#wpfooter {
+		display: none;
+	}
+}
+
+.smsm-admin {
+	min-height: calc(100vh - 32px);
+	background: $smsm-bg;
+	color: $smsm-text;
+
+	&__header {
+		display: flex;
+		align-items: center;
+		gap: 24px;
+		min-height: 60px;
+		padding: 0 24px;
+		background: #fff;
+		border-bottom: 1px solid $smsm-line;
+	}
+
+	&__brand {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 16px;
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	&__logo {
+		color: $smsm-accent;
+	}
+
+	&__version {
+		padding: 2px 6px;
+		font-size: 11px;
+		font-weight: 400;
+		color: $smsm-muted;
+		background: $smsm-line-light;
+		border-radius: 2px;
+	}
+
+	&__nav {
+		display: flex;
+		align-self: stretch;
+		gap: 4px;
+	}
+
+	&__tab {
+		display: flex;
+		align-items: center;
+		padding: 0 12px;
+		color: $smsm-text;
+		text-decoration: none;
+		border-bottom: 2px solid transparent;
+
+		&:hover,
+		&:focus {
+			color: $smsm-accent;
+			box-shadow: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $smsm-accent;
+			outline-offset: -2px;
+		}
+
+		&.is-active {
+			font-weight: 600;
+			border-bottom-color: $smsm-accent;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-left: auto;
+	}
+
+	&__support {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		color: $smsm-text;
+		text-decoration: none;
+
+		&:hover,
+		&:focus {
+			color: $smsm-accent;
+		}
+	}
+
+	.button.smsm-admin__get-pro {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		background: $smsm-ok;
+		border-color: $smsm-ok;
+
+		&:hover,
+		&:focus {
+			color: #fff;
+			background: #008a20;
+			border-color: #008a20;
+		}
+
+		.dashicons {
+			font-size: 16px;
+			width: 16px;
+			height: 16px;
+		}
+	}
+
+	&__main {
+		padding: 24px 24px 64px;
+
+		> .wrap {
+			margin: 0;
+		}
+
+		> #screen-meta {
+			margin: 0 0 16px;
+		}
+
+		> #screen-meta-links {
+			position: relative;
+			z-index: 1;
+			margin: 0;
+		}
+	}
+
+	&__page-header {
+		margin-bottom: 16px;
+	}
+
+	.wrap h1.smsm-admin__title {
+		margin: 0;
+		padding: 0;
+		font-size: 23px;
+		font-weight: 400;
+		line-height: 1.3;
+	}
+
+	&__subtitle {
+		max-width: 860px;
+		margin: 4px 0 0;
+		color: $smsm-muted;
+	}
+
+	.notice,
+	div.updated,
+	div.error {
+		margin: 0 0 16px;
+	}
+
+	&__layout {
+		&.has-sidebar {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 300px;
+			gap: 24px;
+			align-items: start;
+		}
+	}
+
+	&__content {
+		min-width: 0;
+	}
+
+	// Sidebar.
+	&__aside {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+		position: sticky;
+		top: 56px;
+	}
+
+	&__aside-card {
+		padding: 20px;
+		background: #fff;
+		border: 1px solid $smsm-line;
+		border-radius: 8px;
+
+		h3 {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			margin: 0 0 8px;
+			font-size: 14px;
+		}
+
+		p {
+			margin: 0 0 12px;
+			color: #50575e;
+		}
+
+		&--pro {
+			background: linear-gradient(160deg, #f0f6fc 0%, #fff 60%);
+			border-color: #c5d9ed;
+
+			h3 {
+				font-size: 16px;
+			}
+		}
+	}
+
+	&__aside-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		margin-bottom: 10px;
+		padding: 2px 8px;
+		font-size: 12px;
+		font-weight: 600;
+		color: $smsm-ok-text;
+		background: #edfaef;
+		border-radius: 999px;
+
+		.dashicons {
+			font-size: 14px;
+			width: 14px;
+			height: 14px;
+		}
+	}
+
+	&__aside-list {
+		margin: 0 0 16px;
+
+		li {
+			display: flex;
+			gap: 4px;
+			margin-bottom: 6px;
+		}
+
+		.dashicons {
+			flex: none;
+			color: $smsm-ok;
+		}
+	}
+
+	.button.smsm-admin__aside-button {
+		display: block;
+		width: 100%;
+		text-align: center;
+	}
+
+	&__aside-links {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+
+		a {
+			text-decoration: none;
+		}
+	}
+
+	&__aside-plugins {
+		margin: 0;
+
+		li {
+			margin: 0;
+			border-top: 1px solid $smsm-line-light;
+
+			&:first-child {
+				border-top: 0;
+			}
+		}
+
+		a {
+			display: flex;
+			flex-direction: column;
+			padding: 8px 0;
+			text-decoration: none;
+		}
+
+		span {
+			font-size: 12px;
+			color: $smsm-muted;
+		}
+	}
+
+	// Page tabs (Notifications, Settings).
+	.nav-tab-wrapper.smsm-tabs {
+		display: flex;
+		gap: 4px;
+		margin: 0 0 16px;
+		padding: 0 16px;
+		background: #fff;
+		border: 1px solid $smsm-line;
+		border-radius: 8px;
+
+		.nav-tab {
+			margin: 0;
+			padding: 14px 12px 12px;
+			font-size: 14px;
+			font-weight: 400;
+			line-height: 1.4;
+			color: $smsm-text;
+			background: none;
+			border: 0;
+			border-bottom: 2px solid transparent;
+
+			&:hover,
+			&:focus {
+				color: $smsm-accent;
+				box-shadow: none;
+			}
+
+			&.nav-tab-active {
+				font-weight: 600;
+				border-bottom-color: $smsm-accent;
+			}
+		}
+	}
+
+	// Settings tables sit on white cards.
+	.form-table {
+		margin: 0 0 16px;
+		background: #fff;
+		border: 1px solid $smsm-line;
+		border-radius: 8px;
+		border-collapse: separate;
+		border-spacing: 0;
+
+		th {
+			padding: 20px 10px 20px 24px;
+		}
+
+		td {
+			padding: 15px 24px 15px 10px;
+		}
+
+		tr + tr > * {
+			border-top: 1px solid $smsm-line-light;
+		}
+	}
+
+	p.submit {
+		margin: 0 0 24px;
+		padding: 0;
+	}
+
+	// List tables.
+	.subsubsub {
+		margin: 0 0 8px;
+	}
+
+	.wp-list-table {
+		border-color: $smsm-line;
+		border-radius: 8px;
+		overflow: hidden;
+	}
+}
+
+.smsm-card {
+	background: #fff;
+	border: 1px solid $smsm-line;
+	border-radius: 8px;
+	padding: 20px 24px;
+	margin: 0 0 16px;
+
+	h2 {
+		margin: 0 0 8px;
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.form-table {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+
+		th {
+			padding-left: 0;
+		}
+
+		td {
+			padding-right: 0;
+		}
+	}
+}
+
+.smsm-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+	gap: 16px;
+	margin-bottom: 16px;
+
+	.smsm-card {
+		margin: 0;
+	}
+}
+
+.smsm-stat {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: flex-end;
+	gap: 6px;
+	padding: 18px 20px;
+
+	&__num {
+		font-size: 28px;
+		font-weight: 600;
+		line-height: 1.1;
+		color: $smsm-text;
+
+		&--failed {
+			color: $smsm-bad;
+		}
+	}
+
+	&__label {
+		font-size: 12px;
+		color: $smsm-muted;
+	}
+}
+
+@media (max-width: 1100px) {
+	.smsm-admin__layout.has-sidebar {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.smsm-admin__aside {
+		position: static;
+	}
+}
+
+@media (max-width: 960px) {
+	.smsm-admin__header {
+		flex-wrap: wrap;
+		gap: 8px 24px;
+		padding: 8px 16px;
+	}
+
+	.smsm-admin__nav {
+		order: 3;
+		width: 100%;
+		min-height: 40px;
+		overflow-x: auto;
+	}
+}
+
+@media (max-width: 782px) {
+	.smsm-admin__main {
+		padding: 16px;
+	}
+
+	.smsm-admin .form-table th {
+		padding: 16px 24px 0;
+	}
+
+	.smsm-admin .form-table td {
+		padding: 8px 24px 16px;
+	}
+}
+
+.smsm-columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 0 16px;
+}
+
+.smsm-checklist {
+	margin: 0 0 12px;
+
+	li {
+		padding-left: 24px;
+		position: relative;
+		margin-bottom: 8px;
+
+		&::before {
+			position: absolute;
+			left: 0;
+			font-family: dashicons;
+			font-size: 18px;
+		}
+
+		&.is-ok::before {
+			content: "\f147";
+			color: $smsm-ok;
+		}
+
+		&.is-todo::before {
+			content: "\f534";
+			color: $smsm-warn-text;
+		}
+	}
+}
+
+.smsm-status {
+	display: inline-block;
+	padding: 1px 8px;
+	border-radius: 10px;
+	font-size: 12px;
+	font-weight: 600;
+	background: #f0f0f1;
+
+	&--sent,
+	&--delivered {
+		background: #edfaef;
+		color: $smsm-ok-text;
+	}
+
+	&--failed {
+		background: #fcf0f1;
+		color: $smsm-bad;
+	}
+
+	&--queued {
+		background: #f0f6fc;
+		color: $smsm-accent;
+	}
+
+	&--test {
+		background: #fcf9e8;
+		color: $smsm-warn-text;
+	}
+}
+
+.smsm-tags {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 16px 0;
+
+	&__label {
+		font-weight: 600;
+		margin-right: 4px;
+	}
+}
+
+.smsm-status-table {
+	.smsm-col-send {
+		width: 48px;
+		text-align: center;
+	}
+
+	.smsm-col-status {
+		width: 180px;
+	}
+
+	td {
+		vertical-align: top;
+	}
+}
+
+.smsm-counter {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	margin-top: 2px;
+
+	&.is-unicode {
+		color: $smsm-warn-text;
+	}
+}
+
+.smsm-preview {
+	margin: 4px 0 0;
+	padding: 6px 10px;
+	background: #f6f7f7;
+	border-left: 3px solid $smsm-accent;
+	white-space: pre-wrap;
+}
+
+.smsm-gateway-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+	gap: 10px;
+	margin: 16px 0;
+}
+
+.smsm-gateway-option {
+	position: relative;
+	display: grid;
+	gap: 2px;
+	padding: 12px 12px 12px 36px;
+	background: #fff;
+	border: 1px solid $smsm-line;
+	border-radius: 8px;
+	cursor: pointer;
+
+	input {
+		position: absolute;
+		left: 12px;
+		top: 14px;
+		margin: 0;
+	}
+
+	&.is-active {
+		border-color: $smsm-accent;
+		box-shadow: 0 0 0 1px $smsm-accent;
+	}
+
+	&__name {
+		font-weight: 600;
+	}
+
+	&__region {
+		color: #646970;
+		font-size: 12px;
+	}
+
+	&__ready {
+		color: $smsm-ok;
+		font-size: 12px;
+		font-weight: 600;
+	}
+}
+
+.smsm-required {
+	color: $smsm-bad;
+}
+
+.smsm-log-message {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+.smsm-log-meta {
+	color: #646970;
+	font-size: 12px;
+}
+
+.smsm-log-error {
+	margin: 4px 0 0;
+	color: $smsm-bad;
+}
+
+.smsm-upsell {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 16px 0;
+	padding: 12px 16px;
+	background: #f6fbf7;
+	border: 1px solid #b8dfc5;
+	border-radius: 8px;
+
+	p {
+		margin: 0;
+		flex: 1;
+	}
+
+	> .dashicons {
+		color: #39b54a;
+	}
+
+	&__dismiss {
+		color: #646970;
+		text-decoration: none;
+	}
+}
+
+.smsm-wizard {
+	max-width: 760px;
+	margin-left: auto;
+	margin-right: auto;
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-top: 20px;
+	}
+
+	&__choice {
+		display: inline-block;
+		margin: 6px 18px 6px 0;
+	}
+}
+
+.smsm-steps {
+	display: flex;
+	gap: 8px;
+	margin: 16px 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: smsm-step;
+
+	li {
+		flex: 1;
+		margin: 0;
+		padding: 8px 12px;
+		background: #fff;
+		border: 1px solid $smsm-line;
+		border-radius: 6px;
+		counter-increment: smsm-step;
+
+		&::before {
+			content: counter(smsm-step) ". ";
+			font-weight: 600;
+		}
+
+		&.is-current {
+			border-color: $smsm-accent;
+			color: $smsm-accent;
+			font-weight: 600;
+		}
+
+		&.is-done {
+			color: $smsm-ok;
+		}
+	}
+}
+
+.smsm-order-box {
+	&__result {
+		&.is-success {
+			color: $smsm-ok;
+		}
+
+		&.is-error {
+			color: $smsm-bad;
+		}
+	}
+
+	&__history {
+		margin: 0;
+
+		li {
+			margin-bottom: 8px;
+		}
+	}
+}
