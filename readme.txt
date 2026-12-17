@@ -12,7 +12,7 @@ Send SMS from WordPress and WooCommerce: order status texts, admin alerts and an
 
 == Description ==
 
-**SMS Manager** connects your WordPress site to the SMS provider you already use and keeps a record of every text it sends. On a WooCommerce store it texts your customers when their order changes status and texts you when a new order comes in. On any WordPress site it gives you a reliable way to send SMS, test your gateway and see exactly what was delivered and what failed.
+[**SMS Manager**](https://beautifulplugins.com/plugins/sms-manager-pro/) connects your WordPress site to the SMS provider you already use and keeps a record of every text it sends. On a WooCommerce store it texts your customers when their order changes status and texts you when a new order comes in. On any WordPress site it gives you a reliable way to send SMS, test your gateway and see exactly what was delivered and what failed.
 
 Messages go through your own account with Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any provider with an HTTP API. You pay your provider's normal rates. There are no SMS credits to buy, no extra fees per message, and nothing is sent anywhere except to the gateway you choose.
 
