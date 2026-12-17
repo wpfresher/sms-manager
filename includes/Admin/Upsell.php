@@ -192,7 +192,7 @@ class Upsell {
 	 * @return void
 	 */
 	public function logs() {
-		$this->render( 'logs', __( 'Pro keeps the log for up to forever, adds delivery reports by day, gateway and country, and exports the log to CSV.', 'sms-manager' ) );
+		$this->render( 'logs', __( 'Pro keeps the log for up to forever, adds SMS reports by day, gateway and country, and exports the log to CSV.', 'sms-manager' ) );
 	}
 
 	/**

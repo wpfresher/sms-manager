@@ -1,4 +1,4 @@
-Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-11-28)
+Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-11-28; the artifact still lists 1.4.0 as current and needs republishing after this release)
 
 The artifact is the source of truth: every release, item details (problem, impact, effort, files), the content tracker, competitors, risks and the shipped log. This file mirrors only the current release for Free and Pro.
 
@@ -15,78 +15,76 @@ For each release, one at a time:
 
 ---
 
-## Free 1.4.0 — Stabilize and document (branch `release/1.4.0`, PR #8)
+## Shipped since the last sync (move to the artifact's Shipped log)
 
-Code for F-001 to F-006 is done on the branch. The items stay open until their content updates are done and 1.4.0 is released.
+- Free 1.4.0 (F-001 to F-009) — PR #8 merged into master and tagged `v1.4.0` (confirm the SVN deploy on WordPress.org before moving it to the Shipped log). The 1.2.6–1.3.4 changelog backfill (F-007) and the `content/` folder (F-008) landed in the 2.0.0 branch instead, written for 2.0.0.
 
-- [ ] [F-001] Keep settings on reactivation — deactivate/reactivate keeps every saved value; the upgrade routine runs once per version. *(code done)*
-  - [x] readme: changelog 1.4.0
-  - [ ] docs: `content/docs/settings.md` — how settings are stored
-- [ ] [F-002] Encrypt the Twilio token — saved with the `smsm_enc:` prefix, blank field with "leave blank to keep", plain tokens encrypted on upgrade. *(code done)*
-  - [x] readme: FAQ "Is my Twilio Auth Token stored securely?"
-  - [ ] docs: `content/docs/getting-started.md` — Twilio setup
-  - [ ] landing: Plugin features — secure credentials
-- [ ] [F-003] E.164 phone formatting — separators stripped, `00` → `+`, trunk 0 dropped except IT/SM/VA. *(code done)*
-  - [x] readme: FAQ "Which phone number receives the SMS?"
-  - [ ] docs: `content/docs/notifications.md` — phone numbers
-- [ ] [F-004] Reliable order SMS content — 8 merge tags, GSM-safe plain text, Twilio errors in order notes and the manual-send notice. *(code done)*
-  - [x] readme: description placeholders
-  - [ ] docs: `content/docs/notifications.md` — merge tags
-  - [ ] landing: placeholders list (4 → 8)
-- [ ] [F-005] Plugin hygiene and opt-in uninstall — notifications load only with WooCommerce, notices clear, opt-in uninstall, Settings link. *(code done)*
-  - [x] readme: FAQ "What happens to my data when I delete the plugin?"
-  - [ ] docs: `content/docs/settings.md` — delete data on uninstall
-- [ ] [F-006] Pause the scheduled auto-release — workflow runs on manual dispatch only until 2.0.0 ships. *(code done; no content updates)*
-- [ ] [F-007] Accurate readme and changelog backfill — every claim matches the code; changelog has entries for 1.2.6 to 1.3.2.
-  - [x] readme: description and tags
-  - [ ] readme: changelog entries for 1.2.6–1.3.2
-- [ ] [F-008] Create `content/` docs and landing page — `content/front-page.md` plus docs index, getting-started, notifications, settings, faq and developers match 1.4.0 (Bidra structure).
-  - [ ] readme: link to the docs
-  - [ ] docs: all 1.4.0 pages
-  - [ ] landing: whole page; republish beautifulplugins.com/sms-manager from it
-- [ ] [F-009] Release 1.4.0 — PR #8 merged, v1.4.0 tagged and deployed (manual workflow run or tag), upgrade from 1.3.2 keeps settings and token.
-  - [x] readme: stable tag 1.4.0
-  - [ ] landing: version mention
+## Free 2.0.0 — Multi-gateway notification engine (branch `release/2.0.0`)
 
-## Pro 1.0.0 — Launch (branch `pro/release/1.0.0`, new repo `sms-manager-pro`)
+Code, readme and `content/` are done for every item below, PHPCS and Plugin Check pass (dev files only), 138 integration assertions pass (`tests/integration/*.php`), and every screen was checked in the browser. Items stay open until 2.0.0 is released.
 
-Depends on Free 2.0.0. Start the scaffold in parallel with Free 2.0.0; release after it.
+- [ ] [F-010] Pro extension points and `smsm_loaded` — gateway registry and chain, template, retention, settings tab, menu, nav and screen hooks. *(code done; used by Pro 1.0.0)*
+- [ ] [F-011] Settings migration from 1.x — Twilio credentials, message → Completed template, on/off switch; idempotent; tested from 1.3.2 and 1.4.0. *(code done)*
+- [ ] [F-012] Six gateways and a custom HTTP gateway — Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal; contract tests with recorded responses. *(code done)*
+  - [ ] Live test each gateway with a real or trial account (open decision: gateway test accounts).
+- [ ] [F-013] Test mode. *(code done)*
+- [ ] [F-014] SMS for every order status, admin SMS to several numbers, customer note SMS. *(code done)*
+- [ ] [F-015] Background sending queue — Action Scheduler / WP-Cron, 3 attempts, dedupe. *(code done)*
+- [ ] [F-016] SMS log with filters, resend, delete and retention purge. *(code done)*
+- [ ] [F-017] Phone validation — E.164 validation and invalid numbers flagged in the log. *(partly done)*
+  - [ ] Deferred to 2.1.0: intl-tel-input on checkout and libphonenumber-grade validation.
+- [ ] [F-018] SMS Manager menu, dashboard and screens; old Settings page redirects. *(code done)*
+- [ ] [F-019] First-run setup wizard. *(code done)*
+- [ ] [F-020] Compatibility and quality baseline — WP 6.5 / WC 8.9, HPOS, block checkout, PHPCS in CI. *(code done)*
+  - [ ] Deferred: PHPStan in CI.
+- [ ] [F-021] readme SEO and listing refresh. *(readme done)*
+  - [ ] New screenshots 1–6 in `.wordpress-org/` (listed in readme.txt).
+- [ ] [F-022] Template editor — merge tag buttons, segment counter with GSM-7/Unicode, live preview. *(code done)*
+- [ ] [F-023] Send SMS box on the order screen with templates and history. *(code done)*
+- [ ] [F-024] Contextual upsells — Go Pro link, Upgrade to Pro submenu, dismissible notes; hidden with Pro. *(code done; All Access Pass wording waits on the open decision)*
+  - [ ] Blocked: https://beautifulplugins.com/plugins/sms-manager-pro/ does not exist yet; every upsell links to it.
+- [ ] [F-025] Review request after 10 sent SMS and 7 days. *(code done)*
+- [ ] [F-026] Privacy exporter/eraser, policy text, opt-in uninstall cleanup. *(code done)*
+- [ ] [F-027] Restore the scheduled release — `biweekly-release.yml` with its schedule. *(code done)*
 
-- [ ] [P-001] Plugin scaffold and EDD licensing — Item ID, `Option Prefix: smsmp`, `Requires Plugins: sms-manager`; Bidra license/update flow; boots on `smsm_loaded` with a valid license and Free ≥ 2.0.0.
-  - [ ] readme: `changelog.txt`
-  - [ ] docs: `content/docs/pro-features.md` — licensing
-  - [ ] landing: Pricing
-- [ ] [P-002] Regional gateway pack (20) and unlimited custom gateways — BD, IN (DLT), MENA, Africa and global gateways, each with contract tests.
-  - [ ] docs: `pro-features.md` and `gateways.md`
-  - [ ] landing: Pro features — regional gateways
-- [ ] [P-003] Gateway failover and per-country routing — ordered fallback in the same queue job; delivering gateway in the log.
-  - [ ] docs: `pro-features.md` — failover
-  - [ ] landing: Pro features
-- [ ] [P-004] Conditional notification rules — templates per status by payment, shipping, product/category, total, role or first order; first match wins.
-  - [ ] docs: `pro-features.md` — rules
-  - [ ] landing: Pro features
+Content for 2.0.0 (all in `content/`):
+- [x] readme.txt: description, FAQ, screenshots list, changelog 2.0.0 and 1.2.6–1.3.4 backfill, upgrade notice
+- [x] `landing-page.md` (free, https://beautifulplugins.com/sms-manager/)
+- [x] docs: index, getting-started, gateways, notifications, logs, settings, developers, faq (Pro features marked inline, no separate Pro pages)
+- [ ] Republish https://beautifulplugins.com/sms-manager/ and create the docs pages from `content/`
+
+## Pro 1.0.0 — Launch (branch `pro/release/1.0.0`, repo `sms-manager-pro`)
+
+Code is done and committed for P-001 to P-005; 220 integration assertions pass (`tests/integration/*.php` in the Pro repo) and the Pro screens were checked in the browser. Release after Free 2.0.0.
+
+- [ ] [P-001] Plugin scaffold and EDD licensing — `Option Prefix: smsmp`, `Requires Plugins: woocommerce, sms-manager`, boots on `smsm_loaded` with a valid license and Free ≥ 2.0.0. *(code done)*
+  - [x] `changelog.txt`
+  - [ ] Blocked: `Item ID` is `0` until the EDD download exists. Set it before building the release ZIP.
+- [ ] [P-002] Regional gateway pack (20) — MessageBird, Sinch, Infobip, BulkSMS, ClickSend, Textmagic, SMS.to, GatewayAPI, SMSAPI, Africa's Talking, Termii, Arkesel, Unifonic, Msegat, Netgsm, Fast2SMS, Exotel, Alpha SMS, SSL Wireless, Semaphore; contract tests for each. *(code done)*
+  - [ ] Live test with real or trial accounts, at least one per region.
+  - [ ] Deferred to 1.1.0: several custom HTTP gateways ("unlimited custom gateways").
+- [ ] [P-003] Failover (3 backups) and routing by calling code; delivering gateway and earlier errors in the log. *(code done)*
+- [ ] [P-004] Template rules — payment method, shipping method, billing country, product category, total at least/below; first match wins; `smsmp_rule_conditions` / `smsmp_rule_matches` for more. *(code done)*
+  - [ ] Deferred: role and first-order conditions.
+- [ ] [P-005] Reports (day, gateway, country, SMS parts), retention 60/90/180/365 days or forever, CSV export. *(code done; delivery receipts from gateways are not included)*
 - [ ] [P-006] Store listing and All Access Pass — EDD download with 3 tiers, product page, Pass page updated if included.
-  - [ ] docs: `pro-features.md`
-  - [ ] landing: Pricing and Pro features sections
-- [ ] [P-005] Analytics, delivery reports and long retention — dashboard by day/gateway/country, retention 30 days to forever, CSV export.
-  - [ ] docs: `pro-features.md` — analytics
-  - [ ] landing: Pro features
+  - [x] `content/landing-page-pro.md` written (pricing left as a TODO until EDD has the prices)
+  - [ ] Create the EDD download and the page https://beautifulplugins.com/plugins/sms-manager-pro/
+  - [ ] Then point Free's Plugin URI and composer/package homepage to the Pro page
 
 ## Next up
 
-**Free 2.0.0 — Multi-gateway notification engine (`release/2.0.0`):** F-010 Pro extension points and `smsm_loaded` · F-011 Settings migration from 1.x · F-012 Six gateways and a custom HTTP gateway · F-013 Test mode · F-014 SMS for every order status and admin alerts · F-015 Background sending queue · F-016 SMS log with resend · F-017 Phone input and validation · F-018 SMS Manager menu and screens · F-019 First-run setup wizard · F-020 Compatibility and quality baseline · F-021 readme SEO and listing refresh · F-022 Template editor and segment counter · F-023 Send SMS box on the order screen · F-024 Contextual upsells (Pro and All Access Pass) · F-025 Review request after a success milestone · F-026 Privacy tools and uninstall cleanup · F-027 Restore the scheduled release
-
-**Pro 1.1.0 — Verified checkout and secure login (`pro/release/1.1.0`, needs Free 2.1.0):** P-007 COD order verification · P-008 Two-factor authentication · P-009 Login popup designer and role redirects · P-010 WhatsApp channel
+**Free 2.1.0 / Pro 1.1.0 — Verified checkout and secure login (`pro/release/1.1.0`, needs Free 2.1.0):** F-017 remainder (intl-tel-input, stronger validation) · P-007 COD order verification · P-008 Two-factor authentication · P-009 Login popup designer and role redirects · P-010 WhatsApp channel · P-002 remainder (several custom HTTP gateways) · P-004 remainder (role, first order)
 
 ---
 
 ## Notes that still apply
 
-**Pro conventions (from `bidra-auctions-pro`).** Namespace `SMSManagerPro`, PSR-4 to `includes/`. Prefix `smsmp_` / `_smsmp_`, constants `SMSM_PRO_*`, text domain `sms-manager-pro`, GPLv3. Classes: `Plugin` and `PremiumPlugin extends Plugin` (license options `smsmp_license_key` / `smsmp_license_status`, cache `smsmp_license_cache`), `Installer` with `get_default_options()`, `Scheduler` (group `sms-manager-pro`, hook `smsmp_run_tasks`), `compat/{plugin}/`, and `Admin/views/*.php`. `uninstall.php` runs only when the free plugin's `smsm_delete_data_on_uninstall` is `yes`. Repo files: `CLAUDE.md`, `changelog.txt`, `bin/build-zip.sh`, `ci.yml` + `build-on-release.yml`, and the zip uploaded to the EDD download. The Pro repo has no TODO; it is tracked here.
+**Pro conventions (from `bidra-auctions-pro` and the BeautifulPlugins standard).** Namespace `SMSManagerPro`, PSR-4 to `includes/`. Prefix `smsmp_`, constants `SMSM_PRO_*`, text domain `sms-manager-pro`, GPLv3. Classes: `Plugin` and `PremiumPlugin extends Plugin` (license options `smsmp_license_key` / `smsmp_license_status`, cache `smsmp_license_cache`), `Installer`, `Admin/Admin.php` with `Admin/views/*.php`. Pro schedules nothing of its own (the free queue sends everything), so it has no `Scheduler` and no `compat/` yet. `uninstall.php` runs only when the free plugin's `smsm_delete_data_on_uninstall` is `yes`. Repo files: `CLAUDE.md`, `changelog.txt`, `ci.yml` + `build-on-release.yml`; no `bin/`, no bump script. The Pro repo has no TODO and no `content/`; both are tracked here.
 
-**Content conventions (from the other BeautifulPlugins plugins).** `content/front-page.md` uses the Bidra section order (Hero → Pro Features → Plugin Features → What You Gain → Why Choose → How It Works → Pricing → Guarantee → Testimonials → FAQ → Final CTA) with SEO title and meta in the top comment. Each `content/docs/*.md` page starts with a comment holding Title, Slug, Permalink, SEO Title and Meta Description.
+**Content conventions.** `content/landing-page.md` (free) and `content/landing-page-pro.md` (Pro sales page) use the standard section order with SEO title and meta in the top comment. Each `content/docs/*.md` page starts with a comment holding Title, Slug, Permalink, SEO Title and Meta Description. Pro features are documented inside the matching docs page and marked **Pro** (decided 2026-12-17: no separate `pro-*.md` pages).
 
-**Decided (2026-11-28).** Free 2.0.0 (not 1.5.0) · minimum WP 6.5 / WC 8.9 from 2.0.0 · free gateways Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal + custom HTTP · PHP admin views · EDD Software Licensing · Pro $49 / $99 / $199 per year (1 / 5 / 50 sites).
+**Decided (2026-11-28).** Free 2.0.0 (not 1.5.0) · minimum WP 6.5 / WC 8.9 from 2.0.0 · free gateways Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal + custom HTTP · PHP admin views · EDD Software Licensing · Pro $49 / $99 / $199 per year (1 / 5 / 50 sites), not yet entered in EDD.
 
 **Rules for every release.** PHP 7.4–8.4, latest WP/WC tested-up-to, WPCS, nonces, capabilities, escaping, sanitization, i18n, accessibility, no performance regressions, migrations for existing settings and data. No license code or locked features in Free. No external calls without opt-in. Upsells only contextual and dismissible.
 

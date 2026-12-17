@@ -51,7 +51,7 @@ Messages go through your own SMS provider account, so you pay only the provider'
 * Compatible with WooCommerce High-Performance Order Storage (HPOS) and the block checkout.
 
 = SMS Manager Pro =
-[SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) adds 20 regional gateways, failover to a backup gateway, routing by country, conditional templates, delivery reports and a CSV export of the log.
+[SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) adds 20 regional gateways, failover to a backup gateway, routing by country, conditional templates, SMS reports and a CSV export of the log.
 
 == Installation ==
 1. Install and activate SMS Manager from Plugins > Add New, or upload the plugin folder to `/wp-content/plugins/`.
