@@ -6,7 +6,6 @@
  * Version:           1.4.0
  * Requires at least: 5.3
  * Requires PHP:      7.4
- * Tested up to:      7.1
  * Author:            BeautifulPlugins
  * Author URI:        https://beautifulplugins.com/
  * License:           GPLv2 or later
@@ -14,7 +13,7 @@
  * Text Domain:       sms-manager
  * Domain Path:       /languages
  * WC requires at least: 6.0
- * WC tested up to:   11.0
+ * WC tested up to:   11.3
  *
  * @package SMSManager
  */
