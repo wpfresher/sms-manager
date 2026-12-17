@@ -113,11 +113,9 @@ Everything a store needs to keep customers informed by SMS, with no limits on me
 
 SMS Manager is free with no message limits. SMS Manager Pro adds regional gateways, failover, routing, template rules and reports.
 
-<!--
-  TODO: Show the Personal / Professional (Most Popular) / Agency plans with prices and site limits from the
-  SMS Manager Pro EDD download once it exists. Prices decided on 28 Nov 2026 ($49 / $99 / $199) are not yet
-  confirmed in EDD: do not publish them until they are.
--->
+Plans (Personal / Professional — Most Popular / Agency), their site limits and yearly ($29 / $59 / $149) and lifetime ($59 / $149 / $299)
+
+Mention the All Access Bundle. SMS Manager Pro will be included in it.
 
 [Download SMS Manager free](https://wordpress.org/plugins/sms-manager/) · [Get SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/)
 

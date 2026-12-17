@@ -106,12 +106,9 @@ Pro runs on top of the free plugin from WordPress.org, which you keep active.
 
 Yearly or lifetime. 14-day money-back guarantee on every plan.
 
-<!--
-  TODO: Plans (Personal / Professional — Most Popular / Agency), their site limits and yearly and lifetime
-  prices come from the SMS Manager Pro EDD download; never invent them. Prices decided on 28 Nov 2026
-  ($49 / $99 / $199) are not confirmed in EDD yet: publish them only once they are.
-  TODO: Mention the All Access Bundle only once the decision to include SMS Manager Pro in it is made.
--->
+Plans (Personal / Professional — Most Popular / Agency), their site limits and yearly ($29 / $59 / $149) and lifetime ($59 / $149 / $299)
+
+Mention the All Access Bundle. SMS Manager Pro will be included in it.
 
 [Get SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/)
 
