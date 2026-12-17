@@ -42,13 +42,14 @@ Code, readme and `content/` are done for every item below, PHPCS and Plugin Chec
 - [ ] [F-022] Template editor — merge tag buttons, segment counter with GSM-7/Unicode, live preview. *(code done)*
 - [ ] [F-023] Send SMS box on the order screen with templates and history. *(code done)*
 - [ ] [F-024] Contextual upsells — Go Pro link, Upgrade to Pro submenu, dismissible notes; hidden with Pro. *(code done; All Access Pass wording waits on the open decision)*
-  - [ ] Blocked: https://beautifulplugins.com/plugins/sms-manager-pro/ does not exist yet; every upsell links to it.
+  - [x] https://beautifulplugins.com/plugins/sms-manager-pro/ is live (checked 2026-12-17); every upsell links to it.
 - [ ] [F-025] Review request after 10 sent SMS and 7 days. *(code done)*
 - [ ] [F-026] Privacy exporter/eraser, policy text, opt-in uninstall cleanup. *(code done)*
 - [ ] [F-027] Restore the scheduled release — `biweekly-release.yml` with its schedule. *(code done)*
 
 Content for 2.0.0 (all in `content/`):
-- [x] readme.txt: description, FAQ, screenshots list, changelog 2.0.0 and 1.2.6–1.3.4 backfill, upgrade notice
+- [x] readme.txt: rewritten 2026-12-17 for WordPress and WooCommerce (title, short description, description, FAQ, screenshots list), changelog 2.0.0 and 1.2.6–1.3.4 backfill, upgrade notice
+- [ ] Create the docs pages: https://beautifulplugins.com/docs/sms-manager/ returns 404, and the readme links to it
 - [x] `landing-page.md` (free, https://beautifulplugins.com/sms-manager/)
 - [x] docs: index, getting-started, gateways, notifications, logs, settings, developers, faq (Pro features marked inline, no separate Pro pages)
 - [ ] Republish https://beautifulplugins.com/sms-manager/ and create the docs pages from `content/`
@@ -69,8 +70,9 @@ Code is done and committed for P-001 to P-005; 220 integration assertions pass (
 - [ ] [P-005] Reports (day, gateway, country, SMS parts), retention 60/90/180/365 days or forever, CSV export. *(code done; delivery receipts from gateways are not included)*
 - [ ] [P-006] Store listing and All Access Pass — EDD download with 3 tiers, product page, Pass page updated if included.
   - [x] `content/landing-page-pro.md` written (pricing left as a TODO until EDD has the prices)
-  - [ ] Create the EDD download and the page https://beautifulplugins.com/plugins/sms-manager-pro/
-  - [ ] Then point Free's Plugin URI and composer/package homepage to the Pro page
+  - [x] Page https://beautifulplugins.com/plugins/sms-manager-pro/ is live (checked 2026-12-17)
+  - [ ] EDD download and Item ID, then check the page against `content/landing-page-pro.md`
+  - [x] Free's Plugin URI and readme link to the Pro page
 
 ## Next up
 

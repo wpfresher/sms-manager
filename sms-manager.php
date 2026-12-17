@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       SMS Manager
- * Plugin URI:        https://beautifulplugins.com/sms-manager/
- * Description:       Send WooCommerce order SMS notifications through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP gateway, with a delivery log and test mode.
+ * Plugin URI:        https://beautifulplugins.com/plugins/sms-manager-pro/
+ * Description:       SMS notifications for WordPress and WooCommerce: order status texts, admin alerts and an SMS log, through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP gateway.
  * Version:           2.0.0
  * Requires at least: 6.5
  * Requires PHP:      7.4

@@ -1,6 +1,6 @@
-=== SMS Manager - SMS Notifications for WooCommerce ===
+=== SMS Manager – SMS Notifications for WordPress & WooCommerce ===
 Contributors: beautifulplugins
-Tags: sms, woocommerce sms, order notifications, twilio, sms gateway
+Tags: sms, woocommerce sms, sms notifications, twilio, sms gateway
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,104 +8,172 @@ Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Text your WooCommerce customers and yourself on every order status, through Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP SMS API.
+Send SMS from WordPress and WooCommerce: order status texts, admin alerts and an SMS log, through Twilio, Vonage, Plivo or any SMS gateway.
 
 == Description ==
-SMS Manager sends an SMS to the customer when a WooCommerce order changes status, and an SMS to you or your team when a new order comes in. Every message is recorded in an SMS log with the gateway's response, so you can see what was sent, what failed and why.
 
-Messages go through your own SMS provider account, so you pay only the provider's rates. SMS Manager adds no fees and sends no data anywhere except to the gateway you choose.
+**SMS Manager** connects your WordPress site to the SMS provider you already use and keeps a record of every text it sends. On a WooCommerce store it texts your customers when their order changes status and texts you when a new order comes in. On any WordPress site it gives you a reliable way to send SMS, test your gateway and see exactly what was delivered and what failed.
 
-= Gateways =
-* Twilio (phone number or Messaging Service)
-* Vonage (Nexmo)
-* Plivo
-* Clickatell
-* Telnyx
-* Textlocal (India and UK)
-* Custom HTTP gateway: connect any SMS API that takes an HTTPS GET or POST request, with your own parameters and headers.
-* Test mode: try everything without a gateway account. Messages are written to the log instead of being sent.
+Messages go through your own account with Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any provider with an HTTP API. You pay your provider's normal rates. There are no SMS credits to buy, no extra fees per message, and nothing is sent anywhere except to the gateway you choose.
 
-= Customer SMS =
-* A separate message for every order status, including custom statuses added by other plugins.
-* An SMS when you add a note to the customer on the order.
-* 15 merge tags such as `{order_number}`, `{order_total}`, `{billing_first_name}`, `{payment_method}`, `{shipping_method}` and `{view_order_url}`.
-* A live character and SMS-part counter that shows when a message switches to Unicode, and a preview with sample order data.
-* A Send SMS box on the order screen to text the customer by hand, from a template or a free message.
+[Live demo](https://demo.beautifulplugins.com/sms-manager/) | [Documentation](https://beautifulplugins.com/docs/sms-manager/) | [Support](https://beautifulplugins.com/support/) | [SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/)
 
-= Admin SMS =
-* Get an SMS for new orders and any other status, on one or more phone numbers.
+= Why store owners use SMS Manager =
 
-= Reliable sending =
-* SMS are sent in the background with Action Scheduler (or WP-Cron), so checkout never waits for the gateway.
-* Failed messages are retried up to 3 times, and the same order SMS is never sent twice within 10 minutes.
-* Phone numbers are converted to international format with the billing country, and invalid numbers are flagged in the log instead of being sent.
+Email order updates get lost in promotions folders. A short text gets read. Customers know their order is confirmed, ready or shipped without hunting through their inbox, and you get fewer "where is my order?" messages.
+
+When an SMS does not arrive, most plugins leave you guessing. SMS Manager logs every message with the gateway's own response, so you can see the reason in plain words (a wrong number, an unverified sender, an empty balance) and resend it with one click.
+
+= Works with the SMS gateway you already have =
+
+* **Twilio**, with a phone number, an alphanumeric sender ID or a Messaging Service
+* **Vonage** (formerly Nexmo)
+* **Plivo**
+* **Clickatell**
+* **Telnyx**
+* **Textlocal**, for India and the UK
+* **Custom HTTP gateway**: connect any SMS API that accepts an HTTPS GET or POST request, with your own parameters, headers and success check
+* **Test mode**: set everything up without a gateway account. Messages go to the SMS log instead of a phone, and nothing is charged
+
+Need a local provider in Africa, the Middle East, India, Bangladesh or the Philippines? [SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) adds 20 regional gateways.
+
+= WooCommerce SMS notifications =
+
+* **A text for every order status.** Pending, processing, on hold, completed, cancelled, refunded, failed, and custom statuses added by other plugins. Each status has its own message and its own on/off switch.
+* **Admin SMS alerts.** Get a text on one or more numbers when a new order arrives, or when an order reaches any status you pick.
+* **Customer note SMS.** When you add a note to the customer on an order, it can go out by SMS too.
+* **Send an SMS from the order screen.** Text a customer by hand from a template or a free message, and see every SMS already sent for that order.
+* **15 merge tags** to personalise each message, including `{billing_first_name}`, `{order_number}`, `{order_total}`, `{order_status}`, `{payment_method}`, `{shipping_method}` and `{view_order_url}`.
+* **SMS counter and live preview.** See the character count, how many SMS parts a message uses and when emoji or non-Latin letters switch it to Unicode, before you save.
+* **Smart phone formatting.** Local numbers are converted to international format using the billing country, and numbers that still aren't valid are flagged instead of sent.
+* Compatible with **High-Performance Order Storage (HPOS)** and the **block checkout**.
+
+= SMS for any WordPress site =
+
+The gateways, test mode, the SMS log and the sending queue all work without WooCommerce. You can send a test SMS from the dashboard to check your gateway, and themes and plugins can send their own messages with one function:
+
+`smsm_send_sms( '+447700900123', 'Your appointment is confirmed for 3pm.' );`
+
+Every message sent this way gets the same retries, formatting and logging as order SMS. Developers can hook into each step: change a message before it is sent, react when an SMS is sent or fails, add merge tags or register a new gateway.
+
+= Reliable sending that doesn't slow your site =
+
+* SMS are sent in the background with Action Scheduler (or WP-Cron without WooCommerce), so checkout never waits for the gateway.
+* If the gateway is down, the message is retried up to 3 times before it is marked as failed.
+* The same order SMS is never sent twice within 10 minutes, even if an order is switched back and forth between statuses.
 
 = SMS log =
-* Every SMS with its date, number, message, status, gateway and the gateway's message ID or error.
-* Filter by status, gateway and date, search, resend or delete.
-* Kept for 7, 14 or 30 days, then cleaned up automatically.
+
+* Every SMS with its date, number, message, status, gateway, message ID and the gateway's error if it failed.
+* Filter by status, gateway and date, search by number or text, and resend or delete messages.
+* Old entries are cleaned up automatically after 7, 14 or 30 days.
+
+= Quick setup =
+
+A short setup wizard walks you through choosing a gateway (or test mode), sending yourself a test SMS and picking which order updates to send. It takes about five minutes.
 
 = Privacy and security =
-* Gateway passwords and tokens are stored encrypted and never shown again after saving.
-* The SMS log is included in WordPress's personal data export and erase tools.
-* Compatible with WooCommerce High-Performance Order Storage (HPOS) and the block checkout.
+
+* Gateway passwords, tokens and API keys are stored encrypted and never shown again after you save them.
+* The SMS log is included in WordPress's **Export Personal Data** and **Erase Personal Data** tools, which helps you answer data requests.
+* No tracking and no calls home. The only outside requests are the ones to your SMS gateway.
 
 = SMS Manager Pro =
-[SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) adds 20 regional gateways, failover to a backup gateway, routing by country, conditional templates, SMS reports and a CSV export of the log.
+
+[SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) is for stores that send to many countries or can't afford a missed message:
+
+* 20 regional gateways, including MessageBird, Sinch, Infobip, ClickSend, Africa's Talking, Termii, Unifonic, Netgsm, Fast2SMS, Alpha SMS and Semaphore
+* Failover to up to three backup gateways when the main one returns an error
+* Routing by country code, so each country goes through the gateway that serves it best
+* Template rules: a different message for cash on delivery, local pickup, a country, a product category or a large order
+* SMS reports by day, gateway and country, with the SMS parts you were billed for
+* CSV export of the SMS log, and log history for up to a year or forever
 
 == Installation ==
-1. Install and activate SMS Manager from Plugins > Add New, or upload the plugin folder to `/wp-content/plugins/`.
-2. The setup wizard opens. Choose your gateway and paste the credentials from its console, or choose Test mode.
-3. Send yourself a test SMS.
-4. Choose which order statuses send an SMS, and turn sending on.
 
-You can change everything later under SMS Manager in the admin menu.
+1. In your WordPress dashboard, go to **Plugins > Add New**, search for "SMS Manager" and click **Install Now**, then **Activate**.
+2. The setup wizard opens. Choose your SMS gateway and paste the credentials from its console, or choose **Test mode** to try it first.
+3. Send yourself a test SMS to check the connection.
+4. Pick the order statuses that should send an SMS and click **Finish setup**.
+
+You can change everything later under **SMS Manager** in the admin menu: Notifications for the messages, Gateways for your provider, Logs for the history and Settings for sending and data options.
 
 == Frequently Asked Questions ==
-= Which SMS gateways are supported? =
-Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal, plus any provider with an HTTP API through the Custom HTTP gateway. SMS Manager Pro adds 20 regional gateways.
 
-= Do I have to pay for SMS? =
-Your SMS provider charges you for each message at its own rates. SMS Manager itself is free.
+= Which SMS gateways does SMS Manager support? =
+
+Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal are built in. Any other provider with an HTTPS API can be connected through the Custom HTTP gateway. SMS Manager Pro adds 20 regional gateways.
+
+= Is SMS Manager free? Do I pay per SMS? =
+
+The plugin is free, with no limit on messages. Your SMS provider bills you for each message at its own rates, and SMS Manager adds nothing on top.
 
 = Can I try it without a gateway account? =
-Yes. Turn on Test mode under SMS Manager > Gateways. Every SMS is written to the log and not sent, and nothing is charged.
 
-= When is an SMS sent? =
-When an order changes to a status you turned on under SMS Manager > Notifications, when you add a note to the customer, and when you send one by hand from the order screen.
-
-= Which phone number receives the customer SMS? =
-The billing phone number, or the shipping phone number when the billing phone is empty. Numbers without a + get the calling code of the billing country.
-
-= Why was an SMS not sent? =
-Open SMS Manager > Logs. Each entry shows the status and the error returned by the gateway. Failed SMS are also noted on the order.
-
-= Why does my message count as 2 SMS? =
-A single SMS holds 160 GSM-7 characters, or 70 characters when the message contains emoji or non-Latin letters. Longer messages are split into parts of 153 or 67 characters. The counter under each template shows the count before you save.
-
-= Are my gateway credentials stored securely? =
-Passwords and tokens are encrypted before they are saved and are never printed back into the page. For extra protection you can define your own key in wp-config.php: `define( 'SMSM_ENCRYPTION_KEY', 'a-long-random-string' );`. Re-enter your credentials after adding or changing the key.
-
-= I upgraded from 1.x. Do I need to set anything up again? =
-No. Your Twilio account, your message and the on/off setting are moved over automatically. Your message becomes the Completed template.
+Yes. Turn on **Test mode** in the setup wizard or under **SMS Manager > Gateways**. Every SMS is written to the log instead of being sent, so you can set up and preview your messages for free.
 
 = Does it work without WooCommerce? =
-The gateways, the test SMS and the log work without WooCommerce, and developers can send SMS with `smsm_send_sms()`. Order SMS need WooCommerce.
+
+Yes. The gateways, test mode, the SMS log and the `smsm_send_sms()` function work on any WordPress site. The order notifications need WooCommerce 8.9 or later.
+
+= Can I send SMS from my own theme or plugin? =
+
+Yes. Call `smsm_send_sms( $phone, $message )`. It returns the log entry ID or a `WP_Error`, and the message is queued, retried and logged like any other. The [developer docs](https://beautifulplugins.com/docs/sms-manager/developers/) list every argument, action and filter.
+
+= When does a customer get an SMS? =
+
+When their order moves to a status you turned on under **SMS Manager > Notifications**, when you add a note to the customer (if that option is on), and when you send one by hand from the order screen.
+
+= Which phone number receives the customer SMS? =
+
+The billing phone, or the shipping phone when the billing phone is empty. Numbers without a leading + get the calling code of the billing country.
+
+= Why wasn't an SMS sent? =
+
+Open **SMS Manager > Logs**. Every attempt is listed with its status and the gateway's error message, such as an invalid number, an unapproved sender ID or a trial account that can only text verified numbers. Failed order SMS are also noted on the order.
+
+= Why does my message count as two SMS? =
+
+One SMS holds 160 standard characters, or 70 when it contains emoji or non-Latin letters such as Arabic or Bengali. Longer messages are split into parts, and most gateways bill each part. The counter under every message shows the count before you save.
+
+= Can I send messages in my own language? =
+
+Yes. Messages can use any language and alphabet, and the counter tells you when a message switches to Unicode so you know what it will cost.
+
+= Will it slow down checkout? =
+
+No. Order SMS are sent in the background a moment after the order is placed, so the customer never waits for the gateway.
+
+= Are my gateway credentials stored securely? =
+
+Passwords, tokens and keys are encrypted before they are saved and are never printed back into the page. For extra protection you can set your own key in wp-config.php with `define( 'SMSM_ENCRYPTION_KEY', 'a-long-random-string' );`, then enter your credentials again.
+
+= Is it compatible with HPOS and the block checkout? =
+
+Yes. SMS Manager supports WooCommerce High-Performance Order Storage and works with both the block checkout and the classic checkout.
+
+= I'm upgrading from version 1.x. Do I need to set anything up again? =
+
+No. Your Twilio account, your message and your on/off setting move over automatically, and your message becomes the Completed status template. Customers keep getting the same SMS until you turn on more statuses.
 
 = What happens to my data when I delete the plugin? =
-Settings and the SMS log are kept unless you tick "Remove data on uninstall" under SMS Manager > Settings before deleting the plugin.
 
-= Minimum requirements =
-* WordPress 6.5 or greater
-* PHP 7.4 or greater
-* WooCommerce 8.9 or greater for order SMS
+Your settings and the SMS log are kept, in case you reinstall. To remove everything, tick **Remove data on uninstall** under **SMS Manager > Settings** before deleting the plugin.
+
+= What are the minimum requirements? =
+
+* WordPress 6.5 or later
+* PHP 7.4 or later
+* WooCommerce 8.9 or later, for order SMS
+* An account with a supported SMS gateway, or test mode
 
 == Screenshots ==
+
 1. Dashboard with SMS statistics, setup status and a test SMS form.
 2. Customer SMS templates with merge tags, the SMS counter and a live preview.
-3. Gateways: pick a provider or test mode.
+3. Gateways screen: pick an SMS provider or test mode.
 4. SMS log with filters, gateway responses and resend.
-5. Setup wizard.
+5. Setup wizard: gateway, test SMS and notifications in three steps.
 6. Send SMS box on the WooCommerce order screen.
 
 == Changelog ==
@@ -125,7 +193,7 @@ Settings and the SMS log are kept unless you tick "Remove data on uninstall" und
 * New: Invalid phone numbers are flagged in the log instead of being sent.
 * New: Personal data export and erase for the SMS log.
 * New: `smsm_send_sms()` function and hooks for developers.
-* Tweak: SMS Manager now has its own admin menu. The old Settings > SMS Manager page redirects there.
+* Tweak: SMS Manager now has its own admin menu with full-width screens. The old Settings > SMS Manager page redirects there.
 * Tweak: Requires WordPress 6.5 and WooCommerce 8.9.
 * Update: Your 1.x Twilio settings and message are moved over automatically.
 
