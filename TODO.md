@@ -1,4 +1,4 @@
-Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-11-28; the artifact still lists 1.4.0 as current and needs republishing after this release)
+Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-12-17: 2.0.0 and Pro 1.0.0 shown as in progress, code done; React admin planned as F-046 and P-026)
 
 The artifact is the source of truth: every release, item details (problem, impact, effort, files), the content tracker, competitors, risks and the shipped log. This file mirrors only the current release for Free and Pro.
 
@@ -53,7 +53,7 @@ Content for 2.0.0 (all in `content/`):
 - [x] docs: index, getting-started, gateways, notifications, logs, settings, developers, faq (Pro features marked inline, no separate Pro pages)
 - [ ] Republish https://beautifulplugins.com/sms-manager/ and create the docs pages from `content/`
 
-## Pro 1.0.0 — Launch (branch `pro/release/1.0.0`, repo `sms-manager-pro`)
+## Pro 1.0.0 — Launch (branch `release/1.0.0`, repo `sms-manager-pro`)
 
 Code is done and committed for P-001 to P-005; 220 integration assertions pass (`tests/integration/*.php` in the Pro repo) and the Pro screens were checked in the browser. Release after Free 2.0.0.
 
@@ -74,7 +74,11 @@ Code is done and committed for P-001 to P-005; 220 integration assertions pass (
 
 ## Next up
 
-**Free 2.1.0 / Pro 1.1.0 — Verified checkout and secure login (`pro/release/1.1.0`, needs Free 2.1.0):** F-017 remainder (intl-tel-input, stronger validation) · P-007 COD order verification · P-008 Two-factor authentication · P-009 Login popup designer and role redirects · P-010 WhatsApp channel · P-002 remainder (several custom HTTP gateways) · P-004 remainder (role, first order)
+**Free 2.1.0 — Phone login and OTP (`release/2.1.0`):** F-028 to F-034 (see the artifact)
+
+**Pro 1.1.0 — Verified checkout and secure login (`release/1.1.0` in `sms-manager-pro`, needs Free 2.1.0):** P-007 COD order verification · P-008 Two-factor authentication · P-009 Login popup designer and role redirects · P-010 WhatsApp channel · P-002 remainder (several custom HTTP gateways) · P-004 remainder (role, first order). F-017 remainder (intl-tel-input, stronger validation) goes into Free 2.1.0 with the checkout work.
+
+**Later, React admin:** F-046 React admin app in Free 2.3.0, after the REST API (F-038) in 2.2.0; P-026 moves the Pro screens to React in Pro 2.0.0. Until then the PHP views use the full-width shell from 2.0.0 (`Admin::header()` / `Admin::footer()`).
 
 ---
 
@@ -84,7 +88,7 @@ Code is done and committed for P-001 to P-005; 220 integration assertions pass (
 
 **Content conventions.** `content/landing-page.md` (free) and `content/landing-page-pro.md` (Pro sales page) use the standard section order with SEO title and meta in the top comment. Each `content/docs/*.md` page starts with a comment holding Title, Slug, Permalink, SEO Title and Meta Description. Pro features are documented inside the matching docs page and marked **Pro** (decided 2026-12-17: no separate `pro-*.md` pages).
 
-**Decided (2026-11-28).** Free 2.0.0 (not 1.5.0) · minimum WP 6.5 / WC 8.9 from 2.0.0 · free gateways Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal + custom HTTP · PHP admin views · EDD Software Licensing · Pro $49 / $99 / $199 per year (1 / 5 / 50 sites), not yet entered in EDD.
+**Decided (2026-11-28).** Free 2.0.0 (not 1.5.0) · minimum WP 6.5 / WC 8.9 from 2.0.0 · free gateways Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal + custom HTTP · PHP admin views for 2.0.0 (React admin planned for 2.3.0, decided 2026-12-17) · EDD Software Licensing · Pro $49 / $99 / $199 per year (1 / 5 / 50 sites), not yet entered in EDD.
 
 **Rules for every release.** PHP 7.4–8.4, latest WP/WC tested-up-to, WPCS, nonces, capabilities, escaping, sanitization, i18n, accessibility, no performance regressions, migrations for existing settings and data. No license code or locked features in Free. No external calls without opt-in. Upsells only contextual and dismissible.
 
