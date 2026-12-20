@@ -4,7 +4,7 @@ Tags: sms, woocommerce sms, sms notifications, twilio, sms gateway
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,9 @@ Your settings and the SMS log are kept, in case you reinstall. To remove everyth
 6. Send SMS box on the WooCommerce order screen.
 
 == Changelog ==
+= 2.0.1 =
+* Maintenance and compatibility improvements.
+
 = 2.0.0 =
 * New: Vonage, Plivo, Clickatell, Telnyx and Textlocal gateways.
 * New: Custom HTTP gateway for any SMS API.
