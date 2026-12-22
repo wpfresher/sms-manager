@@ -34,8 +34,7 @@ Code, readme and `content/` are done; 215 integration assertions pass (`tests/in
 - [ ] [F-031] Checkout SMS opt-in and phone check, block and classic. *(code done)*
 - [ ] [F-032] OTP autofill and accessibility. *(code done)*
 - [ ] [F-033] Login in the wizard and dashboard. *(code done)*
-- [ ] [F-034] Listing update for login. *(description, tag and FAQ done)*
-  - [ ] Decide the readme title. Recommended: "SMS Manager – SMS Notifications & OTP Login for WooCommerce". Plugin Check also warns about "& WooCommerce" in the current title.
+- [ ] [F-034] Listing update for login. *(title, description, tag and FAQ done)*
   - [ ] Screenshot of the login form.
 - [ ] [F-017] Phone validation against each country's numbering plan, with bundled data instead of libphonenumber and intl-tel-input. *(code done)*
 
@@ -74,6 +73,8 @@ Code and `content/` are done; 327 integration assertions pass. In review, not re
 
 **Decided (2026-11-28).** Free 2.0.0 (not 1.5.0) · minimum WP 6.5 / WC 8.9 from 2.0.0 · free gateways Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal + custom HTTP · PHP admin views for 2.0.0 (React admin planned for 2.3.0, decided 2026-12-17) · EDD Software Licensing · Pro prices: see `content/landing-page-pro.md`.
 
+**Decided (2026-12-23).** Listing title from 2.1.0: "SMS Manager – SMS Notifications & OTP Login for WooCommerce".
+
 **Rules for every release.** PHP 7.4–8.4, latest WP/WC tested-up-to, WPCS, nonces, capabilities, escaping, sanitization, i18n, accessibility, no performance regressions, migrations for existing settings and data. No license code or locked features in Free. No external calls without opt-in. Upsells only contextual and dismissible.
 
-**Open decisions.** See "Risks and open decisions" in the artifact: All Access Pass inclusion, "OTP Login" in the 2.1.0 title, gateway test accounts.
+**Open decisions.** See "Risks and open decisions" in the artifact: All Access Pass inclusion, gateway test accounts.

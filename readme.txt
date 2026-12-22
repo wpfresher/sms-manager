@@ -1,4 +1,4 @@
-=== SMS Manager – SMS Notifications for WordPress & WooCommerce ===
+=== SMS Manager – SMS Notifications & OTP Login for WooCommerce ===
 Contributors: beautifulplugins
 Tags: sms, woocommerce sms, sms notifications, otp login, twilio
 Requires at least: 6.5
