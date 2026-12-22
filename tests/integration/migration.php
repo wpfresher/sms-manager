@@ -43,7 +43,7 @@ foreach ( array( '1.3.2' => 'PLAINTOKEN123', '1.4.0' => smsm_encrypt( 'ENCTOKEN4
 	$stored         = get_option( 'smsm_gateways' );
 	$notifications  = get_option( 'smsm_notifications' );
 
-	smsm_t_equals( '2.0.0', get_option( 'smsm_version' ), 'version stored' );
+	smsm_t_equals( SMSM_VERSION, get_option( 'smsm_version' ), 'version stored' );
 	smsm_t_equals( 'yes', smsm_get_option( 'enabled' ), 'sending stays on' );
 	smsm_t_equals( 'twilio', smsm_get_option( 'gateway' ), 'Twilio is the active gateway' );
 	smsm_t_equals( 'AC123', $twilio->get_setting( 'account_sid' ), 'SID carried over' );

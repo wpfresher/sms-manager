@@ -1,0 +1,118 @@
+// Phone and code form. Colours come from the theme.
+// Override the custom properties to restyle it.
+.smsm-login {
+	--smsm-gap: 12px;
+	--smsm-error: #b32d2e;
+	--smsm-success: #007017;
+
+	max-width: 420px;
+	margin: 0 0 24px;
+	text-align: start;
+
+	[hidden] {
+		display: none !important;
+	}
+
+	&[aria-busy="true"] {
+		cursor: progress;
+
+		.smsm-login__button {
+			opacity: 0.6;
+		}
+	}
+
+	&__field,
+	&__actions,
+	&__links,
+	&__description {
+		margin: 0 0 var(--smsm-gap) !important;
+	}
+
+	&__field label {
+		display: block;
+		margin: 0 0 4px;
+	}
+
+	&__field input,
+	&__field select {
+		display: block;
+		box-sizing: border-box;
+		float: none;
+		width: 100%;
+		max-width: 100%;
+		min-height: 44px;
+		margin: 0;
+		padding: 8px 12px;
+		font-size: 16px;
+	}
+
+	&__field input[aria-invalid="true"] {
+		border-color: var(--smsm-error);
+	}
+
+	&__field input.smsm-login__code {
+		font-size: 20px;
+		letter-spacing: 0.3em;
+	}
+
+	button.smsm-login__button {
+		float: none;
+		min-height: 44px;
+	}
+
+	&__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+	}
+
+	button.smsm-login__link {
+		min-height: 24px;
+		padding: 0;
+		font: inherit;
+		font-size: 14px;
+		color: inherit;
+		text-decoration: underline;
+		cursor: pointer;
+		background: none;
+		border: 0;
+		box-shadow: none;
+
+		&:disabled {
+			text-decoration: none;
+			cursor: default;
+			opacity: 0.75;
+		}
+	}
+
+	&__message {
+		margin: 0 !important;
+
+		&:empty {
+			display: none;
+		}
+
+		&.is-error {
+			color: var(--smsm-error);
+		}
+
+		&.is-success {
+			color: var(--smsm-success);
+		}
+	}
+
+	&__turnstile {
+		margin: 0 0 var(--smsm-gap);
+	}
+}
+
+.smsm-login-toggle {
+	clear: both;
+	margin: 0 0 16px;
+
+	> summary {
+		padding: 8px 0;
+		text-decoration: underline;
+		cursor: pointer;
+	}
+}

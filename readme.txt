@@ -1,20 +1,20 @@
 === SMS Manager – SMS Notifications for WordPress & WooCommerce ===
 Contributors: beautifulplugins
-Tags: sms, woocommerce sms, sms notifications, twilio, sms gateway
+Tags: sms, woocommerce sms, sms notifications, otp login, twilio
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Send SMS from WordPress and WooCommerce: order status texts, admin alerts and an SMS log, through Twilio, Vonage, Plivo or any SMS gateway.
+WooCommerce SMS notifications and OTP login: order texts, admin alerts and login codes, through Twilio, Vonage, Plivo or any SMS gateway.
 
 == Description ==
 
-[**SMS Manager**](https://beautifulplugins.com/plugins/sms-manager-pro/) connects your WordPress site to the SMS provider you already use and keeps a record of every text it sends. On a WooCommerce store it texts your customers when their order changes status and texts you when a new order comes in. On any WordPress site it gives you a reliable way to send SMS, test your gateway and see exactly what was delivered and what failed.
+[**SMS Manager**](https://beautifulplugins.com/plugins/sms-manager-pro/) connects your WordPress site to the SMS provider you already use and keeps a record of every text it sends. On a WooCommerce store it texts your customers when their order changes status and texts you when a new order comes in. On any WordPress site it lets people log in with a code sent to their phone, and gives you a reliable way to send SMS, test your gateway and see exactly what was delivered and what failed.
 
-Messages go through your own account with Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any provider with an HTTP API. You pay your provider's normal rates. There are no SMS credits to buy, no extra fees per message, and nothing is sent anywhere except to the gateway you choose.
+Messages go through your own account with Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any provider with an HTTP API. You pay your provider's normal rates. There are no SMS credits to buy, no extra fees per message, and your messages go only to the gateway you choose.
 
 [Live demo](https://demo.beautifulplugins.com/sms-manager/) | [Documentation](https://beautifulplugins.com/docs/sms-manager/) | [Support](https://beautifulplugins.com/support/) | [SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/)
 
@@ -46,7 +46,20 @@ Need a local provider in Africa, the Middle East, India, Bangladesh or the Phili
 * **15 merge tags** to personalise each message, including `{billing_first_name}`, `{order_number}`, `{order_total}`, `{order_status}`, `{payment_method}`, `{shipping_method}` and `{view_order_url}`.
 * **SMS counter and live preview.** See the character count, how many SMS parts a message uses and when emoji or non-Latin letters switch it to Unicode, before you save.
 * **Smart phone formatting.** Local numbers are converted to international format using the billing country, and numbers that still aren't valid are flagged instead of sent.
+* **SMS consent at checkout.** Ask customers if they want text updates, on the block and the classic checkout. Those who say no get none.
+* **Phone check at checkout.** Stop orders with a phone number that cannot exist in the billing country.
 * Compatible with **High-Performance Order Storage (HPOS)** and the **block checkout**.
+
+= Phone login with SMS codes (OTP) =
+
+Let people log in with a one-time code sent to their phone, through your own SMS gateway. It is off until you turn it on.
+
+* On the WordPress login screen, WooCommerce My Account, and any page with the **SMS Login** block or the `[smsm_login]` shortcode.
+* Log in with a phone number and password, and reset a password with an SMS code.
+* Create an account from a verified number, or require a verified number on the registration forms.
+* **Protection against SMS pumping from the start:** allowed countries, a wait between codes, and limits per number, per IP address and per hour for the whole site, with an email alert. Cloudflare Turnstile is optional.
+* Administrators, shop managers and editors need their password unless you decide otherwise.
+* Codes are stored hashed, work once and are masked in the SMS log.
 
 = SMS for any WordPress site =
 
@@ -76,16 +89,20 @@ A short setup wizard walks you through choosing a gateway (or test mode), sendin
 
 * Gateway passwords, tokens and API keys are stored encrypted and never shown again after you save them.
 * The SMS log is included in WordPress's **Export Personal Data** and **Erase Personal Data** tools, which helps you answer data requests.
-* No tracking and no calls home. The only outside requests are the ones to your SMS gateway.
+* No tracking and no calls home. The only outside requests are the ones to your SMS gateway and, if you add your own keys, to Cloudflare Turnstile.
 
 = SMS Manager Pro =
 
-[SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) is for stores that send to many countries or can't afford a missed message:
+[SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) is for stores that send to many countries, take cash on delivery or can't afford a missed message:
 
 * 20 regional gateways, including MessageBird, Sinch, Infobip, ClickSend, Africa's Talking, Termii, Unifonic, Netgsm, Fast2SMS, Alpha SMS and Semaphore
+* WhatsApp messages through the WhatsApp Cloud API, with SMS as the fallback
+* Order verification: cash on delivery orders wait until the customer confirms them by SMS
+* Two-factor login by SMS for the roles you choose, with backup codes
+* A login popup, your own colours and redirects by role
 * Failover to up to three backup gateways when the main one returns an error
 * Routing by country code, so each country goes through the gateway that serves it best
-* Template rules: a different message for cash on delivery, local pickup, a country, a product category or a large order
+* Template rules: a different message for cash on delivery, local pickup, a country, a product category, a first order or a large order
 * SMS reports by day, gateway and country, with the SMS parts you were billed for
 * CSV export of the SMS log, and log history for up to a year or forever
 
@@ -115,6 +132,22 @@ Yes. Turn on **Test mode** in the setup wizard or under **SMS Manager > Gateways
 = Does it work without WooCommerce? =
 
 Yes. The gateways, test mode, the SMS log and the `smsm_send_sms()` function work on any WordPress site. The order notifications need WooCommerce 8.9 or later.
+
+= Can customers log in with their phone number? =
+
+Yes. Turn it on under **SMS Manager > Settings > Login & OTP**. Users log in with a code sent by SMS, or with their phone number and password. It also works without WooCommerce.
+
+= How is the login form protected against bots and SMS pumping? =
+
+Codes go only to numbers in the countries you allow, which is your own country until you add more. There is a wait between codes, and there are limits per number, per IP address and per hour for the whole site. You get an email when the site limit is reached. You can add Cloudflare Turnstile with your own free keys.
+
+= Can customers say no to order SMS? =
+
+Yes. Turn on the checkbox under **SMS Manager > Settings > Checkout**. Customers who leave it empty get no automatic order SMS.
+
+= Does the plugin use other external services? =
+
+Your messages and the phone numbers they go to are sent to the SMS gateway you set up. If you enter Cloudflare Turnstile keys, the login form loads a script from challenges.cloudflare.com, and your site sends Cloudflare the visitor's answer to check it. Turnstile is off by default. See Cloudflare's [terms](https://www.cloudflare.com/website-terms/) and [privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 = Can I send SMS from my own theme or plugin? =
 
@@ -177,6 +210,18 @@ Your settings and the SMS log are kept, in case you reinstall. To remove everyth
 6. Send SMS box on the WooCommerce order screen.
 
 == Changelog ==
+= 2.1.0 =
+* New - Log in with a code sent by SMS, on the WordPress login, My Account, any page with the SMS Login block, or the `[smsm_login]` shortcode.
+* New - Log in with a phone number and password.
+* New - Reset a password with an SMS code.
+* New - Create an account from a verified number, and require a verified number on the registration forms.
+* New - Protection against SMS pumping: allowed countries, limits per number, per IP address and per hour, and optional Cloudflare Turnstile.
+* New - Ask customers at checkout if they want SMS updates, on the block and the classic checkout.
+* New - Check that the phone number exists in the billing country before an order is placed.
+* Improvement - Phone numbers are checked against the numbering plan of every country.
+* Improvement - The setup wizard, the dashboard and the privacy tools cover phone login.
+* Fix - 10-digit numbers in countries that share the +1 code, such as Jamaica, are formatted correctly.
+
 = 2.0.1 =
 * Maintenance and compatibility improvements.
 

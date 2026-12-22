@@ -10,8 +10,10 @@ defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 $smsm_pro_features = array(
 	__( '20 regional gateways for Africa, the Middle East, India, Bangladesh and more', 'sms-manager' ),
+	__( 'Cash on delivery verification, so fake orders never ship', 'sms-manager' ),
+	__( 'Two-factor login by SMS and a login popup', 'sms-manager' ),
+	__( 'WhatsApp messages and codes, with SMS as the fallback', 'sms-manager' ),
 	__( 'Failover to backup gateways when one returns an error', 'sms-manager' ),
-	__( 'Routing by country through the gateway that serves it best', 'sms-manager' ),
 	__( 'Template rules by payment method, shipping, country, category or total', 'sms-manager' ),
 	__( 'SMS reports, CSV export and a log kept up to forever', 'sms-manager' ),
 );

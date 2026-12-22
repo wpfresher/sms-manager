@@ -13,13 +13,13 @@ Common questions about SMS Manager and SMS Manager Pro, grouped by topic, follow
 ## General
 
 **Is SMS Manager free?**
-Yes. SMS Manager is free on WordPress.org with no limits on messages. You pay your SMS provider for each SMS at its own rates. [SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) adds regional gateways, failover, routing, template rules and reports.
+Yes. SMS Manager is free on WordPress.org with no limits on messages. You pay your SMS provider for each SMS at its own rates. [SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) adds regional gateways, WhatsApp, failover, routing, template rules, order verification, two-factor login and reports.
 
 **Does SMS Manager send my data anywhere?**
-Only to the SMS gateway you choose, to deliver your messages. There is no tracking. **Pro** also contacts beautifulplugins.com to check your licence and offer updates.
+Only to the SMS gateway you choose, to deliver your messages. If you add Cloudflare Turnstile keys, the login form also loads Cloudflare's bot check. There is no tracking. **Pro** sends messages to Meta if you turn on WhatsApp, and also contacts beautifulplugins.com to check your licence and offer updates.
 
 **Does it work without WooCommerce?**
-The gateways, test SMS, the SMS log and `smsm_send_sms()` work without WooCommerce. Order SMS need WooCommerce 8.9 or later.
+The gateways, test SMS, phone login, the SMS log and `smsm_send_sms()` work without WooCommerce. Order SMS need WooCommerce 8.9 or later.
 
 **Is it compatible with HPOS and the block checkout?**
 Yes, both.
@@ -47,10 +47,24 @@ When an order reaches a status you turned on under **SMS Manager → Notificatio
 Yes, with **Pro** [template rules](https://beautifulplugins.com/docs/sms-manager/notifications/#template-rules). In the free plugin, each status has one message.
 
 **Can customers opt out?**
-SMS Manager texts the number on the order. Collect consent at checkout as your local rules require, and ask your gateway about its opt-out handling (many handle STOP replies for you). Developers can skip numbers with the [`smsm_before_send` filter](https://beautifulplugins.com/docs/sms-manager/developers/#filters).
+Customers can say no at checkout: turn on the [consent checkbox](https://beautifulplugins.com/docs/sms-manager/notifications/#asking-for-consent-at-checkout), and only those who tick it get order SMS. Ask your gateway about replies such as STOP, which many handle for you. Developers can skip numbers with the [`smsm_before_send` filter](https://beautifulplugins.com/docs/sms-manager/developers/#filters).
 
 **I upgraded from 1.x. What changed?**
 Your Twilio settings and message moved over automatically. SMS Manager now has its own menu, and you can turn on SMS for other statuses. See [Upgrading from SMS Manager 1.x](https://beautifulplugins.com/docs/sms-manager/getting-started/#upgrading-from-sms-manager-1-x).
+
+**Can I stop fake cash on delivery orders?**
+Yes, with **Pro** [order verification](https://beautifulplugins.com/docs/sms-manager/notifications/#order-verification). The order waits until the customer confirms it from the phone.
+
+## Phone login
+
+**Do customers still need a password?**
+No, but they can keep using it. A customer with a [login number](https://beautifulplugins.com/docs/sms-manager/login-otp/#who-can-log-in-with-a-code) can use the password, or a code sent by SMS.
+
+**Can bots run up my SMS bill?**
+Limits are on from the start: allowed countries, a wait between codes, and caps per number, per IP address and per hour for the whole site. See [Protection against abuse](https://beautifulplugins.com/docs/sms-manager/login-otp/#protection-against-abuse).
+
+**Why can't I log in with a code as an administrator?**
+Administrators, shop managers and editors need their password by default, because SMS can be intercepted. **Pro** adds a code after the password with [two-factor login](https://beautifulplugins.com/docs/sms-manager/login-otp/#two-factor-login).
 
 ## SMS log and data
 
@@ -66,7 +80,7 @@ It is kept, unless you tick **Remove data on uninstall** under **SMS Manager →
 ## SMS Manager Pro
 
 **What does Pro need?**
-The free SMS Manager 2.0.0 or later, active, and an active licence. See [Installing SMS Manager Pro](https://beautifulplugins.com/docs/sms-manager/getting-started/#installing-sms-manager-pro).
+Pro 1.1 needs the free SMS Manager 2.1.0 or later, active, and an active licence. See [Installing SMS Manager Pro](https://beautifulplugins.com/docs/sms-manager/getting-started/#installing-sms-manager-pro).
 
 **What happens when my licence expires?**
 The Pro features stop and the free plugin keeps sending through its own gateways. Your Pro settings are kept and work again when you renew.
@@ -88,11 +102,17 @@ The number could not be turned into an international number. Make sure customers
 **The customer got the SMS in several parts, or it cost more than expected.**
 Long messages are split, and one emoji or non-Latin letter halves the length of each part. Check the counter under the message on **SMS Manager → Notifications**. **Pro** reports show the SMS parts billed per gateway.
 
+**A login code never arrives.**
+Check that the number's country is allowed under **SMS Manager → Settings → Login & OTP**, that test mode is off, and that the number belongs to an account: when registration is off, the form gives the same answer for unknown numbers but sends nothing. Then look for the code in **SMS Manager → Logs**.
+
+**Two-factor login locks me out.** (**Pro**)
+Use a backup code, or add `define( 'SMSM_PRO_DISABLE_2FA', true );` to `wp-config.php`, log in and remove the line again.
+
 **I added SMSM_ENCRYPTION_KEY and now the gateway fails.**
 Secrets saved with the old key can no longer be read. Enter your gateway credentials again under **SMS Manager → Gateways**.
 
 **The Pro gateways or tabs don't appear.**
-Check that the free SMS Manager is version 2.0.0 or later and active, and that your licence is active under **Plugins → SMS Manager Pro → License**.
+Check that the free SMS Manager is version 2.1.0 or later and active, and that your licence is active under **Plugins → SMS Manager Pro → License**.
 
 ## Still stuck?
 

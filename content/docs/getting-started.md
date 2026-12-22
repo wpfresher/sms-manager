@@ -18,9 +18,9 @@ This page takes you from installing SMS Manager to your first order SMS in about
 | PHP | 7.4 |
 | WooCommerce | 8.9, for order SMS |
 | SMS gateway | An account with a [supported gateway](https://beautifulplugins.com/docs/sms-manager/gateways/), or test mode |
-| SMS Manager Pro (**Pro**) | SMS Manager 2.0.0 or later |
+| SMS Manager Pro 1.1 (**Pro**) | SMS Manager 2.1.0 or later |
 
-The gateways, the test SMS and the SMS log work without WooCommerce. Order SMS need it.
+The gateways, the test SMS, phone login and the SMS log work without WooCommerce. Order SMS need it.
 
 ## Installing SMS Manager
 
@@ -45,12 +45,13 @@ Click **Save and continue**.
 
 Enter your own number in international format, for example `+447700900123`, and click **Send test SMS**. In test mode the message appears in the log. With a gateway it arrives on your phone, or the notice shows the gateway's error.
 
-### 3. Notifications
+### 3. Features
 
 1. Tick the order statuses that send the customer an SMS. **Completed** is ticked by default.
 2. Optionally enter your number under **Text me about new orders** to get an SMS for each new order.
-3. Keep **Turn SMS sending on** ticked.
-4. Click **Finish setup**.
+3. Optionally tick **Let customers log in with an SMS code** to turn on [phone login](https://beautifulplugins.com/docs/sms-manager/login-otp/). Codes go only to numbers in your own country until you allow more.
+4. Keep **Turn SMS sending on** ticked.
+5. Click **Finish setup**.
 
 Each status starts with a ready-made message. Edit them under **SMS Manager → Notifications**.
 
@@ -69,15 +70,19 @@ When your messages look right in test mode:
 
 ## Installing SMS Manager Pro
 
-**Pro.** SMS Manager Pro needs the free SMS Manager 2.0.0 or later, active.
+**Pro.** SMS Manager Pro 1.1 needs the free SMS Manager 2.1.0 or later, active. Update the free plugin first.
 
 1. Download `sms-manager-pro.zip` from your account on beautifulplugins.com.
 2. Go to **Plugins → Add New → Upload Plugin**, choose the ZIP and click **Install Now**, then **Activate**.
 3. On the **Plugins** screen, click **License** under SMS Manager Pro, enter your licence key and activate it.
 
-The Pro features appear once the licence is active: the 20 Pro gateways under **SMS Manager → Gateways**, the **Failover & routing** and **Template rules** tabs under **SMS Manager → Settings**, **SMS Manager → Reports**, and **Export CSV** under the log.
+The Pro features appear once the licence is active: the 20 Pro gateways under **SMS Manager → Gateways**, the **Failover & routing**, **Template rules**, **Order verification**, **2FA & login popup** and **WhatsApp** tabs under **SMS Manager → Settings**, **SMS Manager → Reports**, and **Export CSV** under the log.
 
 > **Note:** While the licence is inactive or expired, the free plugin keeps working and your Pro settings are kept.
+
+## Updating to 2.1.0
+
+Nothing changes until you turn it on: phone login, consent at checkout and the phone check are off after the update. Phone numbers are now checked against the numbering plan of each country, so a number that cannot exist is marked **Failed** in the log instead of being sent.
 
 ## Upgrading from SMS Manager 1.x
 
@@ -91,6 +96,7 @@ No other statuses are turned on, so your customers get the same SMS as before. T
 
 ## Related
 
+- [Phone Login & OTP](https://beautifulplugins.com/docs/sms-manager/login-otp/)
 - [Gateways](https://beautifulplugins.com/docs/sms-manager/gateways/)
 - [Notifications](https://beautifulplugins.com/docs/sms-manager/notifications/)
 - [FAQ](https://beautifulplugins.com/docs/sms-manager/faq/)

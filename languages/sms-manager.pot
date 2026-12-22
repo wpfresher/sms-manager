@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMS Manager 2.0.0\n"
+"Project-Id-Version: SMS Manager 2.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sms-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-17T10:29:23+00:00\n"
+"POT-Creation-Date: 2026-12-22T17:12:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sms-manager\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: includes/Admin/Admin.php:93
 #: includes/Admin/views/header.php:38
 #: includes/Admin/views/header.php:41
-#: includes/Privacy.php:198
+#: includes/Privacy.php:231
 msgid "SMS Manager"
 msgstr ""
 
@@ -54,7 +54,6 @@ msgstr ""
 #: includes/Admin/views/dashboard.php:59
 #: includes/Admin/views/header.php:19
 #: includes/Admin/views/notifications.php:27
-#: includes/Admin/Wizard.php:98
 msgid "Notifications"
 msgstr ""
 
@@ -80,6 +79,7 @@ msgstr ""
 #: includes/Admin/views/dashboard.php:41
 #: includes/Admin/views/header.php:22
 #: includes/Admin/views/settings.php:20
+#: assets/js/block-login.js:1
 msgid "Settings"
 msgstr ""
 
@@ -172,6 +172,7 @@ msgstr ""
 
 #: includes/Admin/Admin.php:526
 #: includes/Admin/Admin.php:813
+#: includes/Admin/LoginSettings.php:106
 #: includes/Admin/ReviewNotice.php:100
 #: includes/Admin/Upsell.php:220
 #: includes/Admin/Wizard.php:132
@@ -179,6 +180,7 @@ msgid "You do not have permission to perform this action."
 msgstr ""
 
 #: includes/Admin/Admin.php:583
+#: includes/Admin/LoginSettings.php:121
 msgid "Settings saved."
 msgstr ""
 
@@ -251,29 +253,30 @@ msgid "Choose an action."
 msgstr ""
 
 #: includes/Admin/ListTables/LogsTable.php:58
-#: includes/Admin/views/dashboard.php:78
-#: includes/Privacy.php:137
+#: includes/Admin/views/dashboard.php:95
+#: includes/Privacy.php:155
 msgid "Date"
 msgstr ""
 
 #: includes/Admin/ListTables/LogsTable.php:59
-#: includes/Admin/views/dashboard.php:78
+#: includes/Admin/views/dashboard.php:95
 msgid "To"
 msgstr ""
 
 #: includes/Admin/ListTables/LogsTable.php:60
 #: includes/Admin/OrderMetabox.php:107
-#: includes/Admin/views/dashboard.php:78
+#: includes/Admin/views/dashboard.php:95
 #: includes/Admin/views/notifications.php:67
 #: includes/Admin/views/notifications.php:96
-#: includes/Privacy.php:145
+#: includes/Admin/views/settings-login.php:116
+#: includes/Privacy.php:163
 msgid "Message"
 msgstr ""
 
 #: includes/Admin/ListTables/LogsTable.php:61
 #: includes/Admin/views/dashboard.php:37
-#: includes/Admin/views/dashboard.php:78
-#: includes/Privacy.php:149
+#: includes/Admin/views/dashboard.php:95
+#: includes/Privacy.php:167
 msgid "Status"
 msgstr ""
 
@@ -363,34 +366,103 @@ msgid "%d attempts"
 msgstr ""
 
 #. translators: %s: order number
-#: includes/Admin/ListTables/LogsTable.php:338
+#: includes/Admin/ListTables/LogsTable.php:348
 #, php-format
 msgid "Order #%s"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:355
+#: includes/Admin/ListTables/LogsTable.php:365
 #: includes/Admin/Wizard.php:97
 msgid "Test SMS"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:356
+#: includes/Admin/ListTables/LogsTable.php:366
 msgid "Sent by hand"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:357
+#: includes/Admin/ListTables/LogsTable.php:367
 msgid "Order note"
 msgstr ""
 
-#. translators: %s: order status
+#: includes/Admin/ListTables/LogsTable.php:368
+msgid "Login code"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:369
+msgid "Password reset code"
+msgstr ""
+
 #: includes/Admin/ListTables/LogsTable.php:370
+msgid "Registration code"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:371
+msgid "Phone number check"
+msgstr ""
+
+#. translators: %s: order status
+#: includes/Admin/ListTables/LogsTable.php:384
 #, php-format
 msgid "Admin: %s"
 msgstr ""
 
 #. translators: %s: order status
-#: includes/Admin/ListTables/LogsTable.php:372
+#: includes/Admin/ListTables/LogsTable.php:386
 #, php-format
 msgid "Order: %s"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:39
+#: includes/Admin/views/dashboard.php:77
+msgid "Login & OTP"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:42
+msgid "Checkout"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:86
+msgid "Digits in a code"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:87
+msgid "Code expires after (minutes)"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:88
+msgid "Wrong codes allowed"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:88
+msgid "After that, the visitor needs a new code."
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:89
+msgid "Wait before a new code (seconds)"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:90
+msgid "Codes per number and hour"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:90
+msgid "A number can get twice as many in a day."
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:91
+msgid "Codes per IP address and hour"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:91
+msgid "Raise it when many customers share one address, such as an office."
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:92
+msgid "Codes per hour for the whole site"
+msgstr ""
+
+#: includes/Admin/LoginSettings.php:92
+msgid "Codes stop and you get an email when the site reaches it. 0 turns the cap off."
 msgstr ""
 
 #: includes/Admin/OrderMetabox.php:57
@@ -463,13 +535,13 @@ msgid "Don't ask again"
 msgstr ""
 
 #: includes/Admin/Upsell.php:79
-#: includes/Admin/views/sidebar.php:52
+#: includes/Admin/views/sidebar.php:54
 msgid "Go Pro"
 msgstr ""
 
 #: includes/Admin/Upsell.php:94
 #: includes/Admin/Upsell.php:95
-#: includes/Admin/views/sidebar.php:61
+#: includes/Admin/views/sidebar.php:63
 msgid "Upgrade to Pro"
 msgstr ""
 
@@ -549,24 +621,34 @@ msgstr ""
 msgid "WooCommerce is not active, so order SMS are not sent."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:63
+#. translators: 1: codes sent, 2: codes entered correctly, 3: requests blocked
+#: includes/Admin/views/dashboard.php:68
+#, php-format
+msgid "Login codes in the last 30 days: %1$s sent, %2$s used, %3$s requests blocked."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:74
+msgid "Login with an SMS code is off."
+msgstr ""
+
+#: includes/Admin/views/dashboard.php:80
 msgid "Run the setup wizard"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:67
+#: includes/Admin/views/dashboard.php:84
 #: includes/Admin/views/gateways.php:82
 msgid "Send a test SMS"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:73
+#: includes/Admin/views/dashboard.php:90
 msgid "Latest messages"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:75
+#: includes/Admin/views/dashboard.php:92
 msgid "No SMS yet. Send a test SMS to see it here."
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:90
+#: includes/Admin/views/dashboard.php:107
 msgid "View the full log"
 msgstr ""
 
@@ -697,6 +779,196 @@ msgstr ""
 msgid "Save notifications"
 msgstr ""
 
+#: includes/Admin/views/settings-checkout.php:18
+msgid "SMS consent"
+msgstr ""
+
+#: includes/Admin/views/settings-checkout.php:20
+msgid "Ask customers at checkout if they want SMS updates"
+msgstr ""
+
+#: includes/Admin/views/settings-checkout.php:21
+msgid "Adds an unticked checkbox to the checkout. Customers who leave it empty get no automatic order SMS. The answer is saved on the order."
+msgstr ""
+
+#: includes/Admin/views/settings-checkout.php:25
+msgid "Checkbox text"
+msgstr ""
+
+#: includes/Admin/views/settings-checkout.php:29
+msgid "Phone check"
+msgstr ""
+
+#: includes/Admin/views/settings-checkout.php:31
+msgid "Stop orders with a phone number that does not exist in the billing country"
+msgstr ""
+
+#: includes/Admin/views/settings-checkout.php:32
+msgid "Checks the length and the first digits. No SMS is sent. An empty phone is allowed unless WooCommerce requires it."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:35
+msgid "Codes from test mode"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:37
+msgid "In test mode no SMS is sent. Ask for a code on your login form and it appears here until it expires."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:40
+msgid "Phone"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:40
+msgid "For"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:40
+msgid "Code"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:59
+#: includes/Login/Login.php:226
+msgid "Phone login"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:62
+msgid "Login by SMS"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:64
+msgid "Let users log in with a code sent to their phone"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:64
+msgid "Codes are always sent right away, also when automatic SMS are off."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:68
+msgid "Show it on"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:71
+msgid "The WordPress login screen"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:73
+msgid "My Account and the checkout login"
+msgstr ""
+
+#. translators: %s: shortcode
+#: includes/Admin/views/settings-login.php:79
+#, php-format
+msgid "On any other page, use the SMS Login block or the %s shortcode."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:85
+msgid "Also allow"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:88
+msgid "Phone number and password, in the normal login form"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:89
+msgid "Resetting the password with a code"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:90
+msgid "Logging in with the billing phone"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:90
+msgid "For customers who have not verified a number yet. Billing phones were never checked, so a typo or a recycled number can open the account to someone else."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:91
+msgid "SMS login for administrators, shop managers and editors"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:91
+msgid "Off is safer: SMS can be intercepted, and these accounts control the site."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:96
+msgid "Registration"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:99
+msgid "Create an account when a new number logs in"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:99
+msgid "Asks for an email address after the code. Works even when registration is off elsewhere."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:100
+msgid "Require a verified number on the registration forms"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:105
+#: assets/js/block-login.js:1
+msgid "Page after login"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:108
+msgid "A page of this site. Leave empty for My Account, or the dashboard for staff."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:113
+msgid "The code"
+msgstr ""
+
+#. translators: %s: merge tags
+#: includes/Admin/views/settings-login.php:122
+#, php-format
+msgid "Use %s. Codes are never written to the SMS log."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:125
+msgid "Add the line that lets phones fill the code in"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:125
+msgid "Adds your domain and the code at the end, which can make the message longer. Check first that your gateway accepts it."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:143
+msgid "Protection against abuse"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:144
+msgid "Bots request codes for expensive numbers to earn a share of the SMS price. These limits keep your bill under control."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:147
+msgid "Countries"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:154
+msgid "Codes go only to numbers in these countries. Hold Ctrl or Cmd to choose several."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:155
+msgid "Allow every country (not recommended)"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:172
+msgid "Cloudflare Turnstile site key"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:175
+msgid "Optional. A free check that keeps bots out. When both keys are set, the form loads a script from Cloudflare."
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:179
+msgid "Cloudflare Turnstile secret key"
+msgstr ""
+
+#: includes/Admin/views/settings-login.php:182
+msgid "Stored encrypted. Leave blank to keep the saved key."
+msgstr ""
+
 #: includes/Admin/views/settings.php:21
 msgid "Options for sending, the SMS log and your data."
 msgstr ""
@@ -758,95 +1030,103 @@ msgid "20 regional gateways for Africa, the Middle East, India, Bangladesh and m
 msgstr ""
 
 #: includes/Admin/views/sidebar.php:13
-msgid "Failover to backup gateways when one returns an error"
+msgid "Cash on delivery verification, so fake orders never ship"
 msgstr ""
 
 #: includes/Admin/views/sidebar.php:14
-msgid "Routing by country through the gateway that serves it best"
+msgid "Two-factor login by SMS and a login popup"
 msgstr ""
 
 #: includes/Admin/views/sidebar.php:15
-msgid "Template rules by payment method, shipping, country, category or total"
+msgid "WhatsApp messages and codes, with SMS as the fallback"
 msgstr ""
 
 #: includes/Admin/views/sidebar.php:16
+msgid "Failover to backup gateways when one returns an error"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:17
+msgid "Template rules by payment method, shipping, country, category or total"
+msgstr ""
+
+#: includes/Admin/views/sidebar.php:18
 msgid "SMS reports, CSV export and a log kept up to forever"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:21
+#: includes/Admin/views/sidebar.php:23
 msgid "Bloqra Blocks"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:22
+#: includes/Admin/views/sidebar.php:24
 msgid "Gutenberg Blocks & Page Builder for Block Editor"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:26
+#: includes/Admin/views/sidebar.php:28
 msgid "Send Emails"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:27
+#: includes/Admin/views/sidebar.php:29
 msgid "Newsletters, Automation & Email Marketing for WordPress"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:31
+#: includes/Admin/views/sidebar.php:33
 msgid "UTM Manager"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:32
+#: includes/Admin/views/sidebar.php:34
 msgid "Track UTM Parameters & Lead Sources"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:36
+#: includes/Admin/views/sidebar.php:38
 msgid "AI Content Writer"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:37
+#: includes/Admin/views/sidebar.php:39
 msgid "Automatic Content Generator and Auto Poster"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:41
+#: includes/Admin/views/sidebar.php:43
 msgid "Sokket – MCP Server"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:42
+#: includes/Admin/views/sidebar.php:44
 msgid "Connect Claude, ChatGPT, Cursor & Any AI Agent to WordPress"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:54
+#: includes/Admin/views/sidebar.php:56
 msgid "Reach every country, and never miss an SMS"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:55
+#: includes/Admin/views/sidebar.php:57
 msgid "SMS Manager Pro adds local gateways, a backup when one fails, and reports that show what you sent."
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:66
+#: includes/Admin/views/sidebar.php:68
 msgid "Support & Documentation"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:67
+#: includes/Admin/views/sidebar.php:69
 msgid "Have a question or run into an issue? Browse the docs or reach out. We are happy to help."
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:69
+#: includes/Admin/views/sidebar.php:71
 msgid "Read the docs"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:70
+#: includes/Admin/views/sidebar.php:72
 msgid "Get support"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:71
+#: includes/Admin/views/sidebar.php:73
 msgid "Leave a review"
 msgstr ""
 
-#: includes/Admin/views/sidebar.php:76
+#: includes/Admin/views/sidebar.php:78
 msgid "Popular plugins you may like"
 msgstr ""
 
 #: includes/Admin/views/test-form.php:20
-#: includes/Privacy.php:141
+#: includes/Privacy.php:159
 msgid "Phone number"
 msgstr ""
 
@@ -927,14 +1207,22 @@ msgid "Each message uses a ready-made template you can edit later under Notifica
 msgstr ""
 
 #: includes/Admin/views/wizard.php:122
-msgid "Turn SMS sending on"
+msgid "Let customers log in with an SMS code"
+msgstr ""
+
+#: includes/Admin/views/wizard.php:123
+msgid "Adds a login by SMS to the WordPress and My Account login forms. Codes go only to numbers in your own country until you allow more under Settings → Login & OTP."
 msgstr ""
 
 #: includes/Admin/views/wizard.php:125
+msgid "Turn SMS sending on"
+msgstr ""
+
+#: includes/Admin/views/wizard.php:128
 msgid "Finish setup"
 msgstr ""
 
-#: includes/Admin/views/wizard.php:126
+#: includes/Admin/views/wizard.php:129
 msgid "Skip and go to the dashboard"
 msgstr ""
 
@@ -946,8 +1234,32 @@ msgstr ""
 msgid "Setup"
 msgstr ""
 
-#: includes/Admin/Wizard.php:167
+#: includes/Admin/Wizard.php:98
+msgid "Features"
+msgstr ""
+
+#: includes/Admin/Wizard.php:168
 msgid "SMS Manager is set up. You can change everything later on these screens."
+msgstr ""
+
+#: includes/Checkout.php:79
+msgid "Text me updates about this order"
+msgstr ""
+
+#: includes/Checkout.php:174
+msgid "SMS updates:"
+msgstr ""
+
+#: includes/Checkout.php:174
+msgid "agreed at checkout"
+msgstr ""
+
+#: includes/Checkout.php:174
+msgid "not agreed at checkout"
+msgstr ""
+
+#: includes/Checkout.php:192
+msgid "The phone number is not valid for the billing country. Check it, or enter it with the country code, for example +15005550006."
 msgstr ""
 
 #: includes/functions.php:61
@@ -1188,6 +1500,228 @@ msgstr ""
 msgid "A Vonage virtual number or an alphanumeric sender ID (up to 11 characters, where allowed)."
 msgstr ""
 
+#: includes/Login/Form.php:141
+msgid "Enter your mobile number."
+msgstr ""
+
+#: includes/Login/Form.php:142
+msgid "Enter the code from the SMS."
+msgstr ""
+
+#: includes/Login/Form.php:143
+msgid "Enter your email address."
+msgstr ""
+
+#: includes/Login/Form.php:144
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/Login/Form.php:145
+#: templates/login/form.php:72
+msgid "Send a new code"
+msgstr ""
+
+#. translators: %d: number of seconds
+#: includes/Login/Form.php:147
+#, php-format
+msgid "Send a new code in %d s"
+msgstr ""
+
+#: includes/Login/Handler.php:92
+msgid "The page has expired. Please try again."
+msgstr ""
+
+#: includes/Login/Handler.php:110
+msgid "This is not available right now. Reload the page and try again."
+msgstr ""
+
+#: includes/Login/Handler.php:151
+#: includes/Login/Otp.php:129
+#: includes/Login/Users.php:152
+msgid "Enter a valid mobile number."
+msgstr ""
+
+#. translators: %s: phone number
+#: includes/Login/Handler.php:178
+#, php-format
+msgid "If an account uses %s, we have sent it a code by SMS."
+msgstr ""
+
+#. translators: %s: phone number
+#: includes/Login/Handler.php:181
+#, php-format
+msgid "We have sent a code to %s."
+msgstr ""
+
+#: includes/Login/Handler.php:225
+msgid "The password of this account can't be reset by SMS."
+msgstr ""
+
+#. translators: %s: phone number
+#: includes/Login/Handler.php:246
+#, php-format
+msgid "%s is now your login number."
+msgstr ""
+
+#. translators: %s: phone number
+#: includes/Login/Handler.php:257
+#: templates/login/form.php:103
+#, php-format
+msgid "%s is verified."
+msgstr ""
+
+#: includes/Login/Handler.php:278
+#: includes/Login/Handler.php:291
+msgid "Your number has to be checked again. Go back and ask for a new code."
+msgstr ""
+
+#: includes/Login/Handler.php:282
+msgid "Enter a valid email address."
+msgstr ""
+
+#: includes/Login/Handler.php:286
+msgid "An account already uses this email address. Log in with your password, then add your number to your account."
+msgstr ""
+
+#: includes/Login/Handler.php:363
+msgid "This account can't log in with an SMS code. Use your password."
+msgstr ""
+
+#: includes/Login/Handler.php:453
+msgid "The security check failed. Please try again."
+msgstr ""
+
+#: includes/Login/Login.php:85
+msgid "<strong>Error:</strong> The phone number or the password is incorrect."
+msgstr ""
+
+#: includes/Login/Login.php:129
+#: includes/Login/Login.php:155
+msgid "Log in with an SMS code"
+msgstr ""
+
+#: includes/Login/Login.php:140
+#: includes/Login/Login.php:166
+msgid "Reset it with an SMS code"
+msgstr ""
+
+#: includes/Login/Login.php:182
+msgid "Add your mobile number to get login codes by SMS."
+msgstr ""
+
+#. translators: %s: phone number
+#: includes/Login/Login.php:184
+#, php-format
+msgid "Your login number is %s. Verify a new number to change it."
+msgstr ""
+
+#: includes/Login/Login.php:201
+#: includes/Login/Login.php:229
+#: includes/Privacy.php:141
+msgid "Login number"
+msgstr ""
+
+#: includes/Login/Login.php:245
+msgid "In international format. Only enter a number you know belongs to this user: it can be used to log in."
+msgstr ""
+
+#: includes/Login/Login.php:309
+msgid "SMS Login"
+msgstr ""
+
+#: includes/Login/Login.php:310
+msgid "Let visitors log in with a code sent to their phone."
+msgstr ""
+
+#. translators: %s: link to the settings
+#: includes/Login/Login.php:374
+#, php-format
+msgid "Only you can see this: turn on phone login under %s to show the form here."
+msgstr ""
+
+#: includes/Login/Login.php:375
+msgid "SMS Manager → Settings → Login & OTP"
+msgstr ""
+
+#. translators: 1: user name, 2: log out link
+#: includes/Login/Login.php:385
+#, php-format
+msgid "You are logged in as %1$s. %2$s"
+msgstr ""
+
+#: includes/Login/Login.php:387
+msgid "Log out"
+msgstr ""
+
+#: includes/Login/Login.php:398
+msgid "Log in with a password instead"
+msgstr ""
+
+#: includes/Login/Otp.php:231
+msgid "We could not send the code. Please try again later or use another way to log in."
+msgstr ""
+
+#: includes/Login/Otp.php:293
+msgid "{code} is your {site_name} code. It expires in {minutes} minutes. Never share it."
+msgstr ""
+
+#: includes/Login/Otp.php:312
+msgid "That code is wrong or has expired. Check it, or ask for a new one."
+msgstr ""
+
+#: includes/Login/Otp.php:326
+msgid "Too many wrong codes. Ask for a new one."
+msgstr ""
+
+#: includes/Login/RateLimiter.php:113
+msgid "The site is busy. Please try again in a moment."
+msgstr ""
+
+#: includes/Login/RateLimiter.php:126
+msgid "The code could not be created. Please try again."
+msgstr ""
+
+#: includes/Login/RateLimiter.php:141
+msgid "We can't send codes to numbers in this country."
+msgstr ""
+
+#. translators: %d: number of seconds
+#: includes/Login/RateLimiter.php:150
+#, php-format
+msgid "Wait %d second before you ask for a new code."
+msgid_plural "Wait %d seconds before you ask for a new code."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Login/RateLimiter.php:156
+msgid "Too many codes were requested. Please try again later."
+msgstr ""
+
+#. translators: %s: site name
+#: includes/Login/RateLimiter.php:283
+#, php-format
+msgid "[%s] The hourly limit of login codes was reached"
+msgstr ""
+
+#. translators: 1: number of codes, 2: settings URL
+#: includes/Login/RateLimiter.php:288
+#, php-format
+msgid ""
+"Your site sent %1$d login codes in the last hour, which is the limit you set. New codes are paused until the number drops.\n"
+"\n"
+"If you did not expect this many logins, someone may be abusing the form. Check the allowed countries and the limits here:\n"
+"%2$s"
+msgstr ""
+
+#: includes/Login/Registration.php:83
+msgid "Verify your mobile number with the code we send by SMS."
+msgstr ""
+
+#: includes/Login/Registration.php:85
+#: includes/Login/Users.php:157
+msgid "This number is already linked to another account."
+msgstr ""
+
 #: includes/Logs.php:25
 msgid "Queued"
 msgstr ""
@@ -1304,38 +1838,38 @@ msgstr ""
 msgid "Store URL"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:377
+#: includes/Notifications/WooCommerce.php:386
 msgid "The order has no billing phone number."
 msgstr ""
 
 #. translators: %s: error message
-#: includes/Notifications/WooCommerce.php:402
+#: includes/Notifications/WooCommerce.php:411
 #, php-format
 msgid "SMS not sent: %s"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:420
+#: includes/Notifications/WooCommerce.php:429
 msgid "Send order SMS to customer"
 msgstr ""
 
 #. translators: %s: error message
-#: includes/Notifications/WooCommerce.php:440
+#: includes/Notifications/WooCommerce.php:449
 #, php-format
 msgid "SMS was not sent: %s"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:446
+#: includes/Notifications/WooCommerce.php:455
 msgid "SMS sent to the customer."
 msgstr ""
 
 #. translators: 1: phone number, 2: gateway name
-#: includes/Notifications/WooCommerce.php:467
+#: includes/Notifications/WooCommerce.php:476
 #, php-format
 msgid "SMS sent to %1$s via %2$s."
 msgstr ""
 
 #. translators: 1: phone number, 2: error message
-#: includes/Notifications/WooCommerce.php:492
+#: includes/Notifications/WooCommerce.php:501
 #, php-format
 msgid "SMS to %1$s failed: %2$s"
 msgstr ""
@@ -1345,58 +1879,132 @@ msgstr ""
 msgid "SMS Manager log"
 msgstr ""
 
-#: includes/Privacy.php:133
+#: includes/Privacy.php:137
+msgid "User"
+msgstr ""
+
+#: includes/Privacy.php:151
 msgid "SMS messages"
 msgstr ""
 
-#: includes/Privacy.php:196
+#: includes/Privacy.php:221
 msgid "When we send you a text message about your order, your phone number and the message are passed to our SMS provider so they can deliver it. We keep a log of the messages we send, with the phone number, the message and the delivery status, for a limited time to resolve delivery problems."
 msgstr ""
 
-#: includes/Sender.php:53
+#: includes/Privacy.php:224
+msgid "When you log in or register with your phone number, we send you a one-time code by SMS and store your verified number with your account. To prevent abuse we keep a record of code requests for 30 days, in which your phone number and IP address are stored only as hashes."
+msgstr ""
+
+#: includes/Privacy.php:228
+msgid "The form that sends codes is protected by Cloudflare Turnstile, which processes your IP address and browser details to tell people and bots apart."
+msgstr ""
+
+#: includes/Sender.php:54
 msgid "SMS sending is turned off in SMS Manager → Settings."
 msgstr ""
 
-#: includes/Sender.php:58
+#: includes/Sender.php:59
 msgid "The SMS message is empty."
 msgstr ""
 
-#: includes/Sender.php:64
+#: includes/Sender.php:65
 msgid "The same SMS was already sent a moment ago."
 msgstr ""
 
 #. translators: %s: phone number
-#: includes/Sender.php:122
+#: includes/Sender.php:123
 #, php-format
 msgid "%s is not a valid international phone number."
 msgstr ""
 
-#: includes/Sender.php:123
+#: includes/Sender.php:124
 msgid "The phone number"
 msgstr ""
 
-#: includes/Sender.php:142
+#: includes/Sender.php:143
 msgid "The SMS could not be saved to the log."
 msgstr ""
 
-#: includes/Sender.php:172
+#: includes/Sender.php:174
 msgid "This SMS is not waiting to be sent."
 msgstr ""
 
-#: includes/Sender.php:188
+#: includes/Sender.php:191
 msgid "No SMS gateway is set up. Choose one in SMS Manager → Gateways, or turn on test mode."
 msgstr ""
 
 #. translators: %s: gateway name
-#: includes/Sender.php:195
+#: includes/Sender.php:198
 #, php-format
 msgid "%s is missing required settings."
 msgstr ""
 
-#: includes/Sender.php:288
+#: includes/Sender.php:291
 msgid "The SMS was not found."
 msgstr ""
 
-#: includes/Sender.php:292
+#: includes/Sender.php:295
 msgid "Messages with a code cannot be sent again."
+msgstr ""
+
+#: templates/login/form.php:34
+msgid "SMS code"
+msgstr ""
+
+#: templates/login/form.php:44
+msgid "Country"
+msgstr ""
+
+#: templates/login/form.php:52
+#: assets/js/block-login.js:1
+msgid "Mobile number"
+msgstr ""
+
+#: templates/login/form.php:59
+#: assets/js/block-login.js:1
+msgid "Send code"
+msgstr ""
+
+#: templates/login/form.php:65
+msgid "Code from the SMS"
+msgstr ""
+
+#: templates/login/form.php:69
+msgid "Log in"
+msgstr ""
+
+#: templates/login/form.php:69
+msgid "Verify"
+msgstr ""
+
+#: templates/login/form.php:73
+msgid "Change the number"
+msgstr ""
+
+#: templates/login/form.php:79
+msgid "Your number is new here. Enter your email address to create an account."
+msgstr ""
+
+#: templates/login/form.php:81
+msgid "First name (optional)"
+msgstr ""
+
+#: templates/login/form.php:85
+msgid "Email address"
+msgstr ""
+
+#: templates/login/form.php:89
+msgid "Create account"
+msgstr ""
+
+#: templates/login/form.php:107
+msgid "Turn on JavaScript to use SMS codes."
+msgstr ""
+
+#: assets/js/block-login.js:1
+msgid "Title"
+msgstr ""
+
+#: assets/js/block-login.js:1
+msgid "Leave empty to use the page from the Login & OTP settings. Only pages of this site work."
 msgstr ""

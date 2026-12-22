@@ -46,6 +46,7 @@ class Sender {
 				'sensitive'   => false,
 				'gateway'     => '',
 				'force'       => false,
+				'data'        => array(),
 			)
 		);
 
@@ -145,7 +146,7 @@ class Sender {
 		$immediate = $args['immediate'] || $args['sensitive'] || 'yes' !== smsm_get_option( 'send_in_background' );
 
 		if ( $immediate ) {
-			$result = self::process( $log_id, $message, false );
+			$result = self::process( $log_id, $message, false, (array) $args['data'] );
 
 			return is_wp_error( $result ) ? $result : $log_id;
 		}
@@ -161,11 +162,12 @@ class Sender {
 	 * @param int         $log_id     The log row ID.
 	 * @param string|null $message    The real message, when the log holds a masked copy.
 	 * @param bool        $background Whether this runs from the queue (failed attempts are retried).
+	 * @param array       $data       Values passed to the gateways and never stored, such as a one-time code.
 	 *
 	 * @since 2.0.0
 	 * @return true|\WP_Error
 	 */
-	public static function process( $log_id, $message = null, $background = true ) {
+	public static function process( $log_id, $message = null, $background = true, $data = array() ) {
 		$row = Logs::get( $log_id );
 
 		if ( ! $row || 'queued' !== $row->status ) {
@@ -179,6 +181,7 @@ class Sender {
 			'object_type' => $row->object_type,
 			'object_id'   => $row->object_id,
 			'gateway'     => isset( $row->meta['gateway'] ) ? $row->meta['gateway'] : '',
+			'data'        => $data,
 		);
 		$chain    = smsm_gateways()->get_chain( $row->recipient, $args );
 		$attempts = $row->attempts + 1;

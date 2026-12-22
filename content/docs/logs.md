@@ -19,7 +19,7 @@ Every SMS that SMS Manager sends, or tries to send, is recorded under **SMS Mana
 | **Message** | The text sent, its number of SMS parts and, for failed SMS, the gateway's response. |
 | **Status** | See below. |
 | **Gateway** | The gateway that sent it, and the gateway's message ID. |
-| **Source** | What triggered it: an order status, an admin SMS, an order note, a test SMS or an SMS sent by hand. Order SMS link to the order. |
+| **Source** | What triggered it: an order status, an admin SMS, an order note, a login code, a test SMS or an SMS sent by hand. Order SMS link to the order. |
 
 ## Statuses
 
@@ -27,7 +27,7 @@ Every SMS that SMS Manager sends, or tries to send, is recorded under **SMS Mana
 |---|---|
 | **Queued** | Waiting to be sent in the background, or waiting for a retry. |
 | **Sent** | The gateway accepted the message. |
-| **Delivered** | The gateway confirmed delivery to the phone. Used by add-ons and integrations that receive delivery reports; SMS Manager itself marks accepted messages as **Sent**. |
+| **Delivered** | The gateway confirmed delivery to the phone. Used for [WhatsApp](https://beautifulplugins.com/docs/sms-manager/gateways/#whatsapp) messages (**Pro**) and by integrations that receive delivery reports; accepted SMS stay **Sent**. |
 | **Failed** | The gateway refused it after every attempt, or the number was invalid. The error is shown under the message. |
 | **Test** | Written by test mode, not sent. |
 | **Skipped** | Stopped before sending, for example by a developer filter. |
@@ -45,7 +45,7 @@ Choose how many entries a page shows under **Screen Options**.
 
 Hover over an entry and click **Resend** to send the same message to the same number again through the active gateway. The resend is a new entry, so the original stays as it was. Click **Delete** to remove an entry, or tick several and use **Bulk actions**.
 
-> **Note:** Messages marked sensitive by a developer, such as one-time codes, are masked in the log and cannot be resent.
+> **Note:** Codes are masked in the log, so a login code can't be read or resent. The same goes for messages a developer marks as sensitive.
 
 ## Background sending and retries
 

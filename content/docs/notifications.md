@@ -3,7 +3,7 @@ Title: Notifications
 Slug: notifications
 Permalink: https://beautifulplugins.com/docs/sms-manager/notifications/
 SEO Title: WooCommerce Order SMS Templates & Merge Tags | SMS Manager
-Meta Description: Set up customer and admin SMS for every WooCommerce order status, use merge tags, count SMS parts, send SMS from the order screen and add Pro template rules.
+Meta Description: Set up customer and admin SMS for every WooCommerce order status, use merge tags, ask for consent at checkout, and add Pro rules and order verification.
 -->
 
 # Notifications
@@ -41,6 +41,14 @@ New installs start with **Processing** and **Completed** turned on.
 The order's billing phone, or the shipping phone when the billing phone is empty. A number without a leading + gets the calling code of the billing country, and a national 0 is dropped where the country uses one (`07700 900123` in the UK becomes `+447700900123`).
 
 A number that is still not a valid international number is not sent. The SMS log shows it as **Failed** with the reason, and a note is added to the order.
+
+To catch wrong numbers earlier, go to **SMS Manager → Settings → Checkout** and tick **Stop orders with a phone number that does not exist in the billing country**. It checks the length and the first digits and sends no SMS. An empty phone is allowed unless WooCommerce requires it.
+
+### Asking for consent at checkout
+
+Tick **Ask customers at checkout if they want SMS updates** under **SMS Manager → Settings → Checkout** to add a checkbox to the block and the classic checkout. It is never ticked in advance. You can change its text; the default is: Text me updates about this order
+
+Customers who leave it empty get no automatic order SMS. The answer is saved on the order. Orders placed before you turned it on, and orders you create by hand, have no answer and still get their SMS. Admin SMS, SMS sent by hand and codes are not affected.
 
 ### Duplicate protection
 
@@ -133,6 +141,8 @@ You can also choose **Send order SMS to customer** in the **Order actions** list
 | **Order has a product in category** | Category slugs | `gift-cards` |
 | **Order total is at least** | An amount | `100` |
 | **Order total is below** | An amount | `20` |
+| **Customer role is** | Role IDs, or `guest` without an account | `wholesale`, `guest` |
+| **First order of the customer (yes or no)** | `yes` or `no` | `yes` |
 
 Separate several values with commas. Rules are checked from top to bottom and the first match replaces the message. The status must still be turned on under **SMS Manager → Notifications**: rules change what is sent, not whether it is sent.
 
@@ -142,8 +152,29 @@ Example: for **Customer SMS · Processing** with **Payment method is** `cod`:
 Hi {billing_first_name}, order #{order_number} is confirmed. Please have {order_total} ready for the courier.
 ```
 
+## Order verification
+
+**Pro.** Fake and mistyped cash on delivery orders cost you the delivery. Order verification keeps new orders on hold until the customer confirms them from the phone number on the order.
+
+1. Go to **SMS Manager → Settings → Order verification**.
+2. Tick **Ask customers to confirm their order by SMS**.
+3. Choose the **Payment methods**: cash on delivery, bank transfer or check.
+4. Set **Cancel after**. The default is 24 hours, and 0 never cancels.
+5. Click **Save Changes**.
+
+The checkout itself does not change. After placing the order, the customer gets an SMS with a code and a link. They enter the code on the thank-you page, or open the link and press the button there. The order then moves to the status it would normally have, and the usual order SMS go out.
+
+| Good to know | |
+|---|---|
+| Known numbers | Logged-in customers who already [verified this number](https://beautifulplugins.com/docs/sms-manager/login-otp/#who-can-log-in-with-a-code) are not asked. You can turn this off. |
+| Orders without a valid number | They are not held. |
+| Customers who call you | Choose **Confirm the order without a code** in the **Order actions** list. |
+| Your gateway is down | An order is never cancelled when no code could be sent. A note on the order tells you to check it. |
+| Test mode | Customers get no code, and orders wait until you confirm them. The codes are listed under **Settings → Login & OTP**. |
+
 ## Related
 
+- [Phone Login & OTP](https://beautifulplugins.com/docs/sms-manager/login-otp/)
 - [SMS Log](https://beautifulplugins.com/docs/sms-manager/logs/)
 - [Settings](https://beautifulplugins.com/docs/sms-manager/settings/)
 - [Changing messages with filters](https://beautifulplugins.com/docs/sms-manager/developers/#filters)
