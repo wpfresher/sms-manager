@@ -288,6 +288,10 @@ class WooCommerce {
 			return;
 		}
 
+		if ( \SMSManager\Checkout::has_declined( $order ) ) {
+			return;
+		}
+
 		$template = ! empty( $note['template'] ) ? $note['template'] : self::get_default_note_template();
 		$message  = self::render( $template, $order, array( '{customer_note}' => isset( $args['customer_note'] ) ? smsm_to_plain_text( $args['customer_note'] ) : '' ) );
 
@@ -309,6 +313,11 @@ class WooCommerce {
 		$notification = self::get_notification( $recipient, $status );
 
 		if ( ! $force && 'yes' !== $notification['enabled'] ) {
+			return null;
+		}
+
+		// The customer did not agree to SMS at checkout. SMS sent by hand still work.
+		if ( ! $force && 'customer' === $recipient && \SMSManager\Checkout::has_declined( $order ) ) {
 			return null;
 		}
 

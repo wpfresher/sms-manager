@@ -83,6 +83,9 @@ function smsm_get_default_options() {
 			'test_mode'          => 'no',
 			'log_retention'      => 30,
 			'send_in_background' => 'yes',
+			'checkout_optin'     => 'no',
+			'checkout_label'     => '',
+			'checkout_validate'  => 'no',
 		)
 	);
 }
@@ -141,6 +144,137 @@ function smsm_is_enabled() {
  */
 function smsm_is_test_mode() {
 	return 'yes' === smsm_get_option( 'test_mode' );
+}
+
+/**
+ * Get the default Login & OTP settings.
+ *
+ * @since 2.1.0
+ * @return array
+ */
+function smsm_get_default_login_options() {
+	/**
+	 * Filter the default Login & OTP settings.
+	 *
+	 * @param array $defaults The default settings.
+	 *
+	 * @since 2.1.0
+	 */
+	return apply_filters(
+		'smsm_default_login_options',
+		array(
+			'enabled'          => 'no',
+			'wp_login'         => 'yes',
+			'my_account'       => 'yes',
+			'password_login'   => 'yes',
+			'reset'            => 'yes',
+			'registration'     => 'no',
+			'register_phone'   => 'no',
+			'billing_phone'    => 'no',
+			'privileged'       => 'no',
+			'redirect'         => '',
+			'message'          => '',
+			'webotp'           => 'no',
+			'countries'        => array(),
+			'code_length'      => 6,
+			'expiry'           => 5,
+			'max_attempts'     => 5,
+			'resend'           => 60,
+			'phone_limit'      => 5,
+			'ip_limit'         => 20,
+			'hourly_cap'       => 100,
+			'turnstile_site'   => '',
+			'turnstile_secret' => '',
+		)
+	);
+}
+
+/**
+ * Get a Login & OTP setting.
+ *
+ * @param string $key The setting key.
+ *
+ * @since 2.1.0
+ * @return mixed
+ */
+function smsm_get_login_option( $key ) {
+	$options  = get_option( 'smsm_login', array() );
+	$defaults = smsm_get_default_login_options();
+
+	if ( is_array( $options ) && array_key_exists( $key, $options ) ) {
+		return $options[ $key ];
+	}
+
+	return isset( $defaults[ $key ] ) ? $defaults[ $key ] : null;
+}
+
+/**
+ * Save Login & OTP settings. Keys that are not passed keep their value.
+ *
+ * @param array $values The settings.
+ *
+ * @since 2.1.0
+ * @return void
+ */
+function smsm_update_login_options( $values ) {
+	$options = get_option( 'smsm_login', array() );
+
+	update_option( 'smsm_login', array_merge( is_array( $options ) ? $options : array(), $values ) );
+}
+
+/**
+ * Whether phone login is switched on.
+ *
+ * @since 2.1.0
+ * @return bool
+ */
+function smsm_is_login_enabled() {
+	return 'yes' === smsm_get_login_option( 'enabled' );
+}
+
+/**
+ * Whether users can add and verify a phone number in their profile.
+ *
+ * @since 2.1.0
+ * @return bool
+ */
+function smsm_is_phone_linking_enabled() {
+	/**
+	 * Filter whether users can verify a phone number. Pro turns it on for two-factor login.
+	 *
+	 * @param bool $enabled Whether it is on. Default: when phone login is on.
+	 *
+	 * @since 2.1.0
+	 */
+	return (bool) apply_filters( 'smsm_phone_linking_enabled', smsm_is_login_enabled() );
+}
+
+/**
+ * Print a template. Themes can override it in `sms-manager/` in the theme folder.
+ *
+ * @param string $name The template path, for example `login/form.php`.
+ * @param array  $args Variables for the template, available as `$args`.
+ *
+ * @since 2.1.0
+ * @return void
+ */
+function smsm_get_template( $name, $args = array() ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Used by the template.
+	$file = locate_template( 'sms-manager/' . $name );
+	$file = $file ? $file : SMSM_PATH . 'templates/' . $name;
+
+	/**
+	 * Filter the path of a template.
+	 *
+	 * @param string $file The full path.
+	 * @param string $name The template name.
+	 *
+	 * @since 2.1.0
+	 */
+	$file = (string) apply_filters( 'smsm_locate_template', $file, $name );
+
+	if ( is_readable( $file ) ) {
+		include $file;
+	}
 }
 
 /**
@@ -215,6 +349,7 @@ function smsm_get_notification_settings() {
  *     @type bool   $immediate   Send now instead of in the background.
  *     @type bool   $sensitive   Mask digits in the log (for codes). Implies immediate.
  *     @type string $gateway     Send through this gateway instead of the active one.
+ *     @type array  $data        Values for the gateways that are never stored. Immediate messages only.
  * }
  *
  * @since 2.0.0

@@ -3,7 +3,7 @@ Title: Settings
 Slug: settings
 Permalink: https://beautifulplugins.com/docs/sms-manager/settings/
 SEO Title: Settings Reference — SMS Manager for WooCommerce
-Meta Description: Every SMS Manager setting with its default: the sending switch, background sending, log retention, data removal, permissions and the Pro settings tabs.
+Meta Description: Every SMS Manager setting with its default: sending, log retention, phone login, checkout consent, data removal, permissions and the Pro tabs.
 -->
 
 # Settings
@@ -38,6 +38,20 @@ This page lists every setting of SMS Manager with its default. General settings 
 | Admin SMS per status | Off | See [Admin SMS](https://beautifulplugins.com/docs/sms-manager/notifications/#admin-sms). |
 | Customer note SMS | Off | See [Order notes](https://beautifulplugins.com/docs/sms-manager/notifications/#order-notes). |
 
+## Login & OTP
+
+Under **SMS Manager → Settings → Login & OTP**. Off by default. Every setting and its default is on the [Phone Login & OTP](https://beautifulplugins.com/docs/sms-manager/login-otp/) page.
+
+## Checkout
+
+Under **SMS Manager → Settings → Checkout**.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **SMS consent** → **Ask customers at checkout if they want SMS updates** | Off | See [Asking for consent at checkout](https://beautifulplugins.com/docs/sms-manager/notifications/#asking-for-consent-at-checkout). |
+| **Checkbox text** | Text me updates about this order | The text next to the checkbox. |
+| **Phone check** → **Stop orders with a phone number that does not exist in the billing country** | Off | The customer has to correct the number before placing the order. |
+
 ## Failover & routing
 
 **Pro.** Under **SMS Manager → Settings → Failover & routing**.
@@ -45,11 +59,24 @@ This page lists every setting of SMS Manager with its default. General settings 
 | Setting | Default | What it does |
 |---|---|---|
 | **Backup 1**, **Backup 2**, **Backup 3** | None | Gateways tried in order when the one before fails. See [Failover](https://beautifulplugins.com/docs/sms-manager/gateways/#failover). |
+| **More custom HTTP gateways** | None | See [More custom gateways](https://beautifulplugins.com/docs/sms-manager/gateways/#more-custom-gateways). |
 | **Routing by country** | No routes | Calling code → gateway. See [Routing by country](https://beautifulplugins.com/docs/sms-manager/gateways/#routing-by-country). |
 
 ## Template rules
 
 **Pro.** Under **SMS Manager → Settings → Template rules**. No rules by default. See [Template rules](https://beautifulplugins.com/docs/sms-manager/notifications/#template-rules).
+
+## Order verification
+
+**Pro.** Under **SMS Manager → Settings → Order verification**. Off by default. See [Order verification](https://beautifulplugins.com/docs/sms-manager/notifications/#order-verification).
+
+## 2FA & login popup
+
+**Pro.** Under **SMS Manager → Settings → 2FA & login popup**. Both are off by default. See [Two-factor login](https://beautifulplugins.com/docs/sms-manager/login-otp/#two-factor-login) and [Login popup](https://beautifulplugins.com/docs/sms-manager/login-otp/#login-popup).
+
+## WhatsApp
+
+**Pro.** Under **SMS Manager → Settings → WhatsApp**. Off by default. See [WhatsApp](https://beautifulplugins.com/docs/sms-manager/gateways/#whatsapp).
 
 ## Who can manage SMS Manager
 
@@ -67,9 +94,9 @@ define( 'SMSM_ENCRYPTION_KEY', 'a-long-random-string' );
 
 ## What is removed on uninstall
 
-When **Remove data on uninstall** is on and you delete SMS Manager from **Plugins**, it removes its settings, gateway credentials, the SMS log table, its scheduled tasks and the per-user preferences it stores (test phone number, dismissed notices). When it is off, everything is kept for a reinstall.
+When **Remove data on uninstall** is on and you delete SMS Manager from **Plugins**, it removes its settings, gateway credentials, the SMS log and login code tables, its scheduled tasks and what it stores per user (login number, test phone number, dismissed notices). When it is off, everything is kept for a reinstall.
 
-**Pro.** Deleting SMS Manager Pro with the same option on also removes the Pro settings and the licence data. The SMS log belongs to the free plugin.
+**Pro.** Deleting SMS Manager Pro with the same option on also removes the Pro settings, the licence data, and the backup codes and trusted devices of your users. The SMS log belongs to the free plugin.
 
 ## Related
 

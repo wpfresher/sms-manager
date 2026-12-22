@@ -119,6 +119,9 @@ $smsm_next  = isset( $smsm_keys[ $smsm_index + 1 ] ) ? smsm_admin_url( 'setup', 
 					<p class="description"><?php esc_html_e( 'Each message uses a ready-made template you can edit later under Notifications.', 'sms-manager' ); ?></p>
 				<?php endif; ?>
 
+				<p><label><input type="checkbox" name="login" value="yes" <?php checked( smsm_is_login_enabled() ); ?>> <?php esc_html_e( 'Let customers log in with an SMS code', 'sms-manager' ); ?></label></p>
+				<p class="description"><?php esc_html_e( 'Adds a login by SMS to the WordPress and My Account login forms. Codes go only to numbers in your own country until you allow more under Settings → Login & OTP.', 'sms-manager' ); ?></p>
+
 				<p><label><input type="checkbox" name="enabled" value="yes" checked> <?php esc_html_e( 'Turn SMS sending on', 'sms-manager' ); ?></label></p>
 
 				<p class="smsm-wizard__actions">

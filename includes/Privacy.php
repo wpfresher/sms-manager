@@ -85,6 +85,8 @@ class Privacy {
 			if ( $phone ) {
 				$phones[] = smsm_format_phone_number( $phone, get_user_meta( $user->ID, 'billing_country', true ) );
 			}
+
+			$phones[] = Login\Users::get_phone( $user->ID );
 		}
 
 		if ( smsm_is_woocommerce_active() ) {
@@ -126,6 +128,22 @@ class Privacy {
 	public function export( $email, $page = 1 ) {
 		$rows  = Logs::get_by_recipients( self::get_phones( $email ), self::BATCH, $page );
 		$items = array();
+		$user  = get_user_by( 'email', $email );
+		$phone = $user ? Login\Users::get_phone( $user->ID ) : '';
+
+		if ( '' !== $phone && 1 === (int) $page ) {
+			$items[] = array(
+				'group_id'    => 'user',
+				'group_label' => __( 'User', 'sms-manager' ),
+				'item_id'     => 'user-' . $user->ID,
+				'data'        => array(
+					array(
+						'name'  => __( 'Login number', 'sms-manager' ),
+						'value' => $phone,
+					),
+				),
+			);
+		}
 
 		foreach ( $rows as $row ) {
 			$items[] = array(
@@ -173,12 +191,19 @@ class Privacy {
 	public function erase( $email, $page = 1 ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Required by the eraser API.
 		$rows    = Logs::get_by_recipients( self::get_phones( $email ), self::BATCH, 1 );
 		$deleted = Logs::delete( wp_list_pluck( $rows, 'id' ) );
+		$done    = count( $rows ) < self::BATCH;
+		$user    = get_user_by( 'email', $email );
+
+		// Last, because the number is needed to find the log rows.
+		if ( $done && $user && delete_user_meta( $user->ID, Login\Users::META_KEY ) ) {
+			++$deleted;
+		}
 
 		return array(
 			'items_removed'  => $deleted,
 			'items_retained' => false,
 			'messages'       => array(),
-			'done'           => count( $rows ) < self::BATCH,
+			'done'           => $done,
 		);
 	}
 
@@ -194,6 +219,14 @@ class Privacy {
 		}
 
 		$content = '<p>' . esc_html__( 'When we send you a text message about your order, your phone number and the message are passed to our SMS provider so they can deliver it. We keep a log of the messages we send, with the phone number, the message and the delivery status, for a limited time to resolve delivery problems.', 'sms-manager' ) . '</p>';
+
+		if ( smsm_is_login_enabled() ) {
+			$content .= '<p>' . esc_html__( 'When you log in or register with your phone number, we send you a one-time code by SMS and store your verified number with your account. To prevent abuse we keep a record of code requests for 30 days, in which your phone number and IP address are stored only as hashes.', 'sms-manager' ) . '</p>';
+		}
+
+		if ( Login\Handler::is_turnstile_enabled() ) {
+			$content .= '<p>' . esc_html__( 'The form that sends codes is protected by Cloudflare Turnstile, which processes your IP address and browser details to tell people and bots apart.', 'sms-manager' ) . '</p>';
+		}
 
 		wp_add_privacy_policy_content( __( 'SMS Manager', 'sms-manager' ), wp_kses_post( wpautop( $content, false ) ) );
 	}

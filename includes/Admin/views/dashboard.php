@@ -59,6 +59,23 @@ $smsm_redirect = smsm_admin_url();
 						<a href="<?php echo esc_url( smsm_admin_url( 'notifications' ) ); ?>"><?php esc_html_e( 'Notifications', 'sms-manager' ); ?></a>
 					<?php endif; ?>
 				</li>
+				<li class="<?php echo smsm_is_login_enabled() ? 'is-ok' : 'is-todo'; ?>">
+					<?php
+					if ( smsm_is_login_enabled() ) {
+						$smsm_codes = \SMSManager\Login\Otp::get_stats( 30 );
+						printf(
+							/* translators: 1: codes sent, 2: codes entered correctly, 3: requests blocked */
+							esc_html__( 'Login codes in the last 30 days: %1$s sent, %2$s used, %3$s requests blocked.', 'sms-manager' ),
+							esc_html( number_format_i18n( $smsm_codes['sent'] ) ),
+							esc_html( number_format_i18n( $smsm_codes['verified'] ) ),
+							esc_html( number_format_i18n( $smsm_codes['blocked'] ) )
+						);
+					} else {
+						esc_html_e( 'Login with an SMS code is off.', 'sms-manager' );
+					}
+					?>
+					<a href="<?php echo esc_url( smsm_admin_url( 'settings', array( 'tab' => 'login' ) ) ); ?>"><?php esc_html_e( 'Login & OTP', 'sms-manager' ); ?></a>
+				</li>
 			</ul>
 			<p><a href="<?php echo esc_url( smsm_admin_url( 'setup' ) ); ?>" class="button"><?php esc_html_e( 'Run the setup wizard', 'sms-manager' ); ?></a></p>
 		</div>

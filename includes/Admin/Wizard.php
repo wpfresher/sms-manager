@@ -95,7 +95,7 @@ class Wizard {
 		return array(
 			'gateway'  => __( 'Gateway', 'sms-manager' ),
 			'test'     => __( 'Test SMS', 'sms-manager' ),
-			'features' => __( 'Notifications', 'sms-manager' ),
+			'features' => __( 'Features', 'sms-manager' ),
 		);
 	}
 
@@ -162,6 +162,7 @@ class Wizard {
 
 		update_option( 'smsm_notifications', $settings );
 		smsm_update_options( array( 'enabled' => isset( $_POST['enabled'] ) ? 'yes' : 'no' ) );
+		smsm_update_login_options( array( 'enabled' => isset( $_POST['login'] ) ? 'yes' : 'no' ) );
 		update_option( 'smsm_setup_done', 'yes', false );
 
 		sms_manager()->flash_notice( __( 'SMS Manager is set up. You can change everything later on these screens.', 'sms-manager' ) );

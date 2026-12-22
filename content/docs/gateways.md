@@ -3,12 +3,12 @@ Title: Gateways
 Slug: gateways
 Permalink: https://beautifulplugins.com/docs/sms-manager/gateways/
 SEO Title: SMS Gateways — Twilio, Vonage, Plivo & More | SMS Manager
-Meta Description: Connect Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP SMS API to SMS Manager, use test mode, and set up Pro failover and routing.
+Meta Description: Connect Twilio, Vonage, Plivo, Clickatell, Telnyx, Textlocal or any HTTP SMS API to SMS Manager, use test mode, and set up Pro failover, routing and WhatsApp.
 -->
 
 # Gateways
 
-A gateway is the SMS provider that delivers your messages. This page lists every gateway, the credentials each needs, test mode, the custom HTTP gateway, and the Pro gateways, failover and routing.
+A gateway is the SMS provider that delivers your messages. This page lists every gateway, the credentials each needs, test mode, the custom HTTP gateway, and the Pro gateways, failover, routing and WhatsApp.
 
 SMS go through your own account with the provider, so you pay its rates and nothing else. Gateway passwords, tokens and keys are encrypted when you save them and are never shown again. Leave a saved secret blank to keep it.
 
@@ -105,6 +105,17 @@ Success text: "status":"ok"
 
 > **Tip:** With Africa's Talking, enter `sandbox` as the username and a sandbox API key to test without sending real SMS.
 
+## More custom gateways
+
+**Pro.** The free plugin has one custom HTTP gateway. With Pro you can add several, for example one for each local provider.
+
+1. Go to **SMS Manager → Settings → Failover & routing**.
+2. Under **More custom HTTP gateways**, enter a **Gateway name** and click **Add gateway** for more.
+3. Click **Save custom gateways**.
+4. Open **SMS Manager → Gateways**. Each one is in the list with the same fields as the [custom HTTP gateway](#custom-http-gateway).
+
+They can be your active gateway, a backup or a route.
+
 ## Failover
 
 **Pro.** When the active gateway returns an error, for example an outage or an empty balance, SMS Manager Pro tries the same message right away with your backup gateways, in order.
@@ -134,6 +145,28 @@ If every gateway fails, the normal [retries](https://beautifulplugins.com/docs/s
 | Test mode and test SMS are not routed. | Test mode always writes to the log. |
 
 Codes can have up to 6 digits, so you can route by mobile network prefix where numbers allow it.
+
+## WhatsApp
+
+**Pro.** Send messages through the WhatsApp Cloud API from Meta, and by SMS when WhatsApp cannot deliver them. You need a Meta business account, a phone number for WhatsApp and approved message templates. Meta charges you for the messages at its own rates.
+
+1. Go to **SMS Manager → Settings → WhatsApp** and tick **Send messages through WhatsApp**.
+2. Enter the **Phone number ID** and the **Access token** from your app on developers.facebook.com. Use a permanent token of a system user, because the token shown under API Setup expires.
+3. Enter the **App secret** and click **Save Changes**.
+4. In your Meta app, open **WhatsApp → Configuration**, enter the **Callback URL** and the **Verify token** shown on the tab, and subscribe to the field `messages`.
+5. Under **Templates**, choose a **Message**, enter the **Template name** and **Language code** as they appear in WhatsApp Manager, and write the value of each variable on its own line, in order.
+6. Save, then use **Send a test**. It sends a real WhatsApp message, also in test mode.
+
+Variables can use the [merge tags](https://beautifulplugins.com/docs/sms-manager/notifications/#merge-tags) of order SMS, `{message}` for the whole SMS text and `{code}` for codes. Messages with a code need a template of the category **Authentication** with `{code}` as its only variable.
+
+| What happens | Result |
+|---|---|
+| The message has no template | It goes out by SMS as usual. |
+| WhatsApp refuses the message | The SMS is sent right away. |
+| WhatsApp accepts it but cannot deliver it | The SMS is sent when Meta reports the failure. This needs the webhook from step 4. |
+| The customer gets or reads it | The [SMS log](https://beautifulplugins.com/docs/sms-manager/logs/) shows **Delivered**, or **WhatsApp (read)** as the gateway. |
+
+> **Important:** Customers must have agreed to get WhatsApp messages from you.
 
 ## Related
 

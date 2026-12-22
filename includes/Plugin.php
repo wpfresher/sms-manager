@@ -220,15 +220,18 @@ class Plugin {
 
 		new Queue();
 		new Privacy();
+		new Login\Login();
 
 		// Load the WooCommerce notifications only when WooCommerce is active.
 		if ( smsm_is_woocommerce_active() ) {
 			new Notifications\WooCommerce();
+			new Checkout();
 		}
 
 		if ( is_admin() ) {
 			new Admin\Admin();
 			new Admin\Wizard();
+			new Admin\LoginSettings();
 			new Admin\Upsell();
 			new Admin\ReviewNotice();
 

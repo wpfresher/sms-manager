@@ -311,7 +311,17 @@ class LogsTable extends \WP_List_Table {
 		}
 
 		$gateway = smsm_gateways()->get( $item->gateway );
-		$html    = esc_html( $gateway ? $gateway->get_name() : $item->gateway );
+		$name    = $gateway ? $gateway->get_name() : $item->gateway;
+
+		/**
+		 * Filter the gateway name shown in the log.
+		 *
+		 * @param string $name The name.
+		 * @param object $item The log row.
+		 *
+		 * @since 2.1.0
+		 */
+		$html = esc_html( (string) apply_filters( 'smsm_log_gateway_name', $name, $item ) );
 
 		if ( '' !== $item->gateway_message_id ) {
 			$html .= '<br><code class="smsm-log-meta">' . esc_html( $item->gateway_message_id ) . '</code>';
@@ -352,9 +362,13 @@ class LogsTable extends \WP_List_Table {
 	 */
 	public static function get_context_label( $context ) {
 		$labels = array(
-			'test'       => __( 'Test SMS', 'sms-manager' ),
-			'manual'     => __( 'Sent by hand', 'sms-manager' ),
-			'order_note' => __( 'Order note', 'sms-manager' ),
+			'test'         => __( 'Test SMS', 'sms-manager' ),
+			'manual'       => __( 'Sent by hand', 'sms-manager' ),
+			'order_note'   => __( 'Order note', 'sms-manager' ),
+			'otp_login'    => __( 'Login code', 'sms-manager' ),
+			'otp_reset'    => __( 'Password reset code', 'sms-manager' ),
+			'otp_register' => __( 'Registration code', 'sms-manager' ),
+			'otp_link'     => __( 'Phone number check', 'sms-manager' ),
 		);
 
 		if ( isset( $labels[ $context ] ) ) {

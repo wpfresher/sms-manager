@@ -6,10 +6,11 @@
   How It Works → Pricing → Guarantee → Testimonials → FAQ → Final CTA → Requirements
   Icon names use the Lucide icon set (swap for Dashicons if the theme uses them).
 
-  SEO Title: SMS Manager Pro — Regional SMS Gateways, Failover & Reports for WooCommerce
-  Meta Description: Adds 20 regional SMS gateways, failover, routing by country, conditional templates, SMS reports and CSV export to SMS Manager for WooCommerce.
+  SEO Title: SMS Manager Pro — COD Verification, WhatsApp, 2FA & SMS Gateways
+  Meta Description: Adds 20 regional gateways, WhatsApp, cash on delivery verification, two-factor login, failover, template rules and reports to SMS Manager for WooCommerce.
 
-  TODO: Publish this page only when SMS Manager Pro 1.0.0 is released and its EDD download exists.
+  TODO: Update the live page with this version when SMS Manager Pro 1.1.0 is released.
+  TODO: Add the live demo link to the hero once a Pro demo exists.
 -->
 
 # Hero
@@ -18,9 +19,9 @@
 
 ## SMS Manager Pro
 
-### Reach every country with the right gateway, and keep sending when one fails
+### Confirm orders by SMS, reach every country, and keep sending when a gateway fails
 
-SMS Manager Pro adds 20 regional SMS gateways to the free SMS Manager, a backup gateway that takes over when your main one returns an error, and routing that sends each country through the provider that serves it best. Reports and a CSV export show exactly what went out and what it cost.
+SMS Manager Pro holds cash on delivery orders until the customer confirms them from their phone, protects your staff accounts with two-factor login, and sends through WhatsApp or 20 regional SMS gateways. A backup gateway takes over when your main one returns an error, and reports show exactly what went out.
 
 [Get SMS Manager Pro](#pricing) · [Read the Docs](https://beautifulplugins.com/docs/sms-manager/)
 
@@ -32,14 +33,19 @@ SMS Manager Pro adds 20 regional SMS gateways to the free SMS Manager, a backup 
 
 **Everything SMS Manager Pro adds**
 
-The free plugin sends order SMS through six global gateways or any HTTP API. Pro adds the local providers many stores need, keeps messages flowing when a gateway has a bad day, and turns the SMS log into reports.
+The free plugin sends order SMS through six global gateways or any HTTP API. Pro adds the local providers many stores need, keeps messages flowing when a gateway has a bad day, checks orders and logins by SMS, and turns the SMS log into reports.
 
 | Icon | Feature | Description |
 |---|---|---|
 | `globe` | 20 regional gateways | MessageBird, Sinch, Infobip, BulkSMS, ClickSend, Textmagic, SMS.to, GatewayAPI and SMSAPI for global and European sending; Africa's Talking, Termii and Arkesel for Africa; Unifonic, Msegat and Netgsm for the Middle East and Turkey; Fast2SMS and Exotel for India; Alpha SMS and SSL Wireless for Bangladesh; Semaphore for the Philippines. |
+| `badge-check` | Order verification | Cash on delivery, bank transfer and check orders wait on hold until the customer confirms them with a code or a link sent by SMS. Unconfirmed orders can be cancelled automatically, but never when no code could be sent. |
+| `message-circle` | WhatsApp | Send order messages and codes through the WhatsApp Cloud API with your approved templates. When WhatsApp refuses or cannot deliver a message, the SMS goes out instead. |
+| `key-round` | Two-factor login | Ask for a code from the phone after the password, for the roles you choose, with trusted devices and backup codes. |
+| `log-in` | Login popup and redirects | Open the SMS login on any page in a popup or side panel with your own colours, send each role to its own page, and ask visitors to log in before checkout if you like. |
+| `cable` | Several custom gateways | Connect more than one provider that has an HTTP API, and use each as main gateway, backup or route. |
 | `life-buoy` | Failover | Choose up to three backup gateways. When the main gateway returns an error, the same message is tried right away with the next one. The log shows which gateway delivered it and every error on the way. |
 | `route` | Routing by country | Numbers that start with a calling code go through the gateway you pick. The longest matching code wins, so +880 and +8801 can use different providers. |
-| `git-branch` | Template rules | Replace the message of a status when the order matches a payment method, shipping method, billing country, product category or order total. Rules work for customer and admin SMS. |
+| `git-branch` | Template rules | Replace the message of a status when the order matches a payment method, shipping method, billing country, product category, order total, customer role or a first order. Rules work for customer and admin SMS. |
 | `bar-chart-3` | SMS reports | Sent, failed, success rate and SMS parts billed for the last 7, 30, 90 or 365 days, with a daily chart and tables per gateway and per country. |
 | `download` | CSV export | Download the SMS log with the filters you set on the log screen, ready for a spreadsheet. |
 | `history` | Longer log history | Keep the SMS log for 60, 90, 180 or 365 days, or forever. |
@@ -54,6 +60,8 @@ Pro runs on top of the free plugin from WordPress.org, which you keep active.
 
 - **Six gateways, a custom HTTP gateway and test mode**: Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal.
 - **A message for every order status**, admin SMS to several numbers and customer note SMS.
+- **Phone login with SMS codes**, registration and password reset, with protection against SMS pumping.
+- **SMS consent and a phone check at checkout**.
 - **15 merge tags**, an SMS counter with Unicode detection and a live preview.
 - **Send SMS from the order screen** with templates and history.
 - **SMS log** with filters, search, resend and automatic cleanup.
@@ -68,6 +76,8 @@ Pro runs on top of the free plugin from WordPress.org, which you keep active.
 
 | Icon | Benefit |
 |---|---|
+| `package-check` | Fewer fake orders: you ship cash on delivery orders that someone confirmed from the phone on the order. |
+| `user-check` | Safer staff accounts: a stolen password alone is not enough to log in. |
 | `badge-dollar-sign` | Lower SMS costs: send each country through a local provider instead of paying international rates. |
 | `shield-check` | No silent gaps: a gateway outage or an empty balance no longer means customers stop hearing from you. |
 | `map-pin` | Better delivery in countries with sender-ID and DND rules, through providers that handle them. |
@@ -87,16 +97,16 @@ Pro runs on top of the free plugin from WordPress.org, which you keep active.
 | `lock` | Gateway credentials are encrypted, the same as in the free plugin. |
 | `test-tube` | Every Pro gateway has a contract test for its request, success response and error response. |
 | `refresh-cw` | Updates arrive in the WordPress dashboard while your licence is active. |
-| `eye-off` | Pro contacts beautifulplugins.com only to check your licence and offer updates. |
+| `eye-off` | Besides your gateways, and Meta if you turn on WhatsApp, Pro contacts only beautifulplugins.com, to check your licence and offer updates. |
 
 ---
 
 # HOW IT WORKS
 
-1. **Install the free plugin**: SMS Manager from WordPress.org, version 2.0.0 or later.
+1. **Install the free plugin**: SMS Manager from WordPress.org, version 2.1.0 or later.
 2. **Install SMS Manager Pro**: upload the ZIP from your account under **Plugins → Add New → Upload Plugin**, then enter your licence key on the Plugins screen.
 3. **Add your gateways**: the 20 Pro gateways appear under **SMS Manager → Gateways**.
-4. **Set up failover, routing and rules** under **SMS Manager → Settings**, and watch the results under **SMS Manager → Reports**.
+4. **Set up order verification, two-factor login, WhatsApp, failover and rules** under **SMS Manager → Settings**, and watch the results under **SMS Manager → Reports**.
 
 ---
 
@@ -137,10 +147,19 @@ We don't expect you'll want one, but if you ask within **14 days** of purchase w
 Yes. SMS Manager is free on WordPress.org, and Pro needs it to be active.
 
 **Does Pro send data to other services?**
-Pro contacts beautifulplugins.com only to check your licence and offer updates. Your messages go only to the gateways you set up.
+Pro contacts beautifulplugins.com only to check your licence and offer updates. Your messages go only to the gateways you set up, and to Meta if you turn on WhatsApp.
 
 **Do I need an account with every gateway?**
 No. Set up only the gateways you use. Failover and routing need at least two.
+
+**How does order verification work?**
+The checkout does not change. The order waits on hold, and the customer gets an SMS with a code and a link. When they confirm, the order continues as usual. You can also confirm an order yourself.
+
+**What do I need for WhatsApp?**
+A Meta business account, a phone number for WhatsApp and message templates approved by Meta. Meta charges you for the messages at its own rates.
+
+**Can two-factor login lock me out?**
+You get backup codes, and two-factor login pauses when no gateway is set up or test mode is on. A line in wp-config.php turns it off in an emergency.
 
 **What happens when my licence expires?**
 The Pro features stop and the free plugin keeps sending through its own gateways. Your Pro settings are kept, and they work again when you renew.
@@ -149,7 +168,7 @@ The Pro features stop and the free plugin keeps sending through its own gateways
 A backup is tried only when the gateway before it returns an error, so the customer gets the message once.
 
 **Which conditions can template rules check?**
-Payment method, shipping method, billing country, product category, and order total at least or below an amount. The first matching rule wins.
+Payment method, shipping method, billing country, product category, order total at least or below an amount, customer role, and whether it is the customer's first order. The first matching rule wins.
 
 **How far back do reports go?**
 As far as your SMS log does. Pro lets you keep the log for up to 365 days, or forever.
@@ -158,7 +177,7 @@ As far as your SMS log does. Pro lets you keep the log for up to 365 days, or fo
 
 # Send to every customer, wherever they are
 
-Add the local gateways your customers need, a backup for when one fails, and reports that show it all working.
+Confirm orders before you ship them, use the gateways your customers need, and see it all working in the reports.
 
 [Get SMS Manager Pro](#pricing) · [Read the Docs](https://beautifulplugins.com/docs/sms-manager/)
 
@@ -166,7 +185,7 @@ Add the local gateways your customers need, a backup for when one fails, and rep
 
 # Requirements
 
-- SMS Manager 2.0.0 or later (free, from WordPress.org)
+- [SMS Manager](https://wordpress.org/plugins/sms-manager/) 2.1.0 or later (free, from WordPress.org)
 - WordPress 6.5 or later
 - WooCommerce 8.9 or later
 - PHP 7.4 or later

@@ -43,6 +43,9 @@ class Phone {
 
 			if ( empty( $country_code ) ) {
 				$formatted = $digits;
+			} elseif ( 4 === strlen( $country_code ) && '1' === $country_code[0] && 10 === strlen( $digits ) ) {
+				// North American numbers written with their area code, for example 809 555 0100 in the Dominican Republic.
+				$formatted = '+1' . $digits;
 			} elseif ( 0 === strpos( $digits, $country_code ) && strlen( $digits ) > 10 && '0' !== $digits[0] ) {
 				// The number already starts with the calling code, just without the +.
 				$formatted = '+' . $digits;
@@ -66,9 +69,10 @@ class Phone {
 	}
 
 	/**
-	 * Check whether a number is a plausible E.164 number.
+	 * Check whether a number is a valid E.164 number.
 	 *
-	 * The number must start with +, have 8 to 15 digits, and begin with a known country calling code.
+	 * The number must start with +, have 8 to 15 digits, begin with a known country calling code and,
+	 * since 2.1.0, fit the numbering plan of a country that uses that code.
 	 *
 	 * @param string $phone The phone number.
 	 *
@@ -88,6 +92,10 @@ class Phone {
 					break;
 				}
 			}
+
+			if ( $valid && self::has_plan( $phone ) ) {
+				$valid = ! empty( self::get_countries( $phone ) );
+			}
 		}
 
 		/**
@@ -99,6 +107,154 @@ class Phone {
 		 * @since 2.0.0
 		 */
 		return (bool) apply_filters( 'smsm_is_valid_phone_number', $valid, $phone );
+	}
+
+	/**
+	 * Get the national number patterns, keyed by two-letter country code.
+	 *
+	 * @since 2.1.0
+	 * @return array Country => array( calling code, pattern, leading digits ).
+	 */
+	protected static function get_plans() {
+		static $plans = null;
+
+		if ( null === $plans ) {
+			$plans = require __DIR__ . '/phone-data.php';
+		}
+
+		return $plans;
+	}
+
+	/**
+	 * Whether the calling code of a number belongs to a country with a known numbering plan.
+	 *
+	 * @param string $phone E.164 phone number.
+	 *
+	 * @since 2.1.0
+	 * @return bool
+	 */
+	protected static function has_plan( $phone ) {
+		foreach ( self::get_plans() as $plan ) {
+			if ( 0 === strpos( $phone, '+' . $plan[0] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Get the countries a number can belong to.
+	 *
+	 * Countries that share a calling code are told apart by their leading digits where possible, so
+	 * +1 876 is Jamaica and not the United States. +1 212 returns both US and CA.
+	 *
+	 * @param string $phone E.164 phone number.
+	 *
+	 * @since 2.1.0
+	 * @return string[] Two-letter country codes. Empty when the number fits no numbering plan.
+	 */
+	public static function get_countries( $phone ) {
+		$phone    = (string) $phone;
+		$specific = array();
+		$general  = array();
+
+		foreach ( self::get_plans() as $country => $plan ) {
+			list( $code, $pattern, $leading ) = $plan;
+
+			if ( 0 !== strpos( $phone, '+' . $code ) ) {
+				continue;
+			}
+
+			$national = substr( $phone, strlen( $code ) + 1 );
+			if ( ! preg_match( '/^(?:' . $pattern . ')$/', $national ) ) {
+				continue;
+			}
+
+			if ( '' === $leading ) {
+				$general[] = $country;
+			} elseif ( preg_match( '/^(?:' . $leading . ')/', $national ) ) {
+				$specific[] = $country;
+			}
+		}
+
+		return empty( $specific ) ? $general : $specific;
+	}
+
+	/**
+	 * Get the name of a country.
+	 *
+	 * @param string $country Two-letter country code.
+	 *
+	 * @since 2.1.0
+	 * @return string
+	 */
+	public static function get_country_name( $country ) {
+		if ( smsm_is_woocommerce_active() && WC()->countries ) {
+			$names = WC()->countries->get_countries();
+			if ( isset( $names[ $country ] ) ) {
+				return html_entity_decode( $names[ $country ], ENT_QUOTES, 'UTF-8' );
+			}
+		}
+
+		if ( class_exists( 'Locale' ) ) {
+			$name = \Locale::getDisplayRegion( '-' . $country, get_locale() );
+			if ( $name && $name !== $country ) {
+				return $name;
+			}
+		}
+
+		return $country;
+	}
+
+	/**
+	 * Get every country with a known numbering plan, sorted by name.
+	 *
+	 * @since 2.1.0
+	 * @return array Country => { name: string, code: string }.
+	 */
+	public static function get_country_list() {
+		$list = array();
+		foreach ( self::get_plans() as $country => $plan ) {
+			$list[ $country ] = array(
+				'name' => self::get_country_name( $country ),
+				'code' => $plan[0],
+			);
+		}
+
+		uasort(
+			$list,
+			function ( $a, $b ) {
+				return strcasecmp( remove_accents( $a['name'] ), remove_accents( $b['name'] ) );
+			}
+		);
+
+		return $list;
+	}
+
+	/**
+	 * Get the country used when a visitor has not chosen one: the store's country, or the region of
+	 * the site language.
+	 *
+	 * @since 2.1.0
+	 * @return string Two-letter country code.
+	 */
+	public static function get_default_country() {
+		$country = smsm_is_woocommerce_active() && WC()->countries ? WC()->countries->get_base_country() : '';
+
+		if ( '' === $country ) {
+			$parts   = explode( '_', get_locale() );
+			$country = isset( $parts[1] ) && 2 === strlen( $parts[1] ) ? strtoupper( $parts[1] ) : 'US';
+		}
+
+		/**
+		 * Filter the default country of phone fields.
+		 *
+		 * @param string $country Two-letter country code.
+		 *
+		 * @since 2.1.0
+		 */
+		return (string) apply_filters( 'smsm_default_country', $country );
 	}
 
 	/**

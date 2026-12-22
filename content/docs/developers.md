@@ -32,6 +32,7 @@ if ( is_wp_error( $log_id ) ) {
 | `sensitive` | bool | Mask digits in the log, for one-time codes. Implies `immediate`, and the SMS cannot be resent. |
 | `gateway` | string | Send through this gateway ID instead of the active one. |
 | `force` | bool | Send even when automatic SMS are off. |
+| `data` | array | Extra values for the gateway, for example `code`. They are not logged, and are passed on only when the SMS is sent immediately. |
 
 A complete example, a one-time code:
 
@@ -57,6 +58,8 @@ $result = smsm_send_sms(
 | `smsm_count_segments( $message )` | `encoding` (`gsm` or `unicode`), `characters`, `segments` and `per_segment`. |
 | `smsm_gateways()` | The gateway registry: `get_all()`, `get( $id )`, `get_active()`. |
 | `smsm_is_enabled()`, `smsm_is_test_mode()` | The main switch and test mode. |
+| `smsm_is_login_enabled()` | Whether phone login is on. |
+| `smsm_get_login_option( $key )` | A **Login & OTP** setting, for example `countries`. |
 | `smsm_get_option( $key )` | A general setting: `enabled`, `gateway`, `test_mode`, `log_retention`, `send_in_background`. |
 
 ## Actions
@@ -97,6 +100,7 @@ add_action( 'smsm_message_failed', function ( $log_id, $error ) {
 | `smsm_log_retention_options` | `$days` | The choices of **Keep the SMS log for** (0 = Forever). |
 | `smsm_log_retention_days` | `$days` | Override the retention period. 0 keeps entries forever. |
 | `smsm_log_context_label` | `$label`, `$context` | The text shown in the log's **Source** column. |
+| `smsm_log_gateway_name` | `$name`, `$item` | The gateway name shown in the log. |
 | `smsm_capability` | `$capability` | Who can manage SMS Manager (default `manage_options`). |
 | `smsm_privacy_phones` | `$phones`, `$email` | Numbers to include in personal data exports and erasures. |
 | `smsm_admin_sidebar` | `$sidebar`, `$title` | Show or hide the sidebar on a screen (shown on Notifications, Gateways and Settings). |
@@ -132,6 +136,44 @@ add_filter( 'smsmp_rule_matches', function ( $match, $order, $condition, $value 
 	return $match;
 }, 10, 4 );
 ```
+
+## Phone login hooks
+
+| Hook | Type | Arguments | Use it to |
+|---|---|---|---|
+| `smsm_phone_verified` | Action | `$user_id`, `$phone` | React when a verified number is linked to a user. |
+| `smsm_otp_message` | Filter | `$message`, `$code`, `$purpose` | Change the SMS that carries a code. |
+| `smsm_otp_allowed` | Filter | `$allowed`, `$phone`, `$purpose` | Refuse a code by returning a `WP_Error`. |
+| `smsm_user_can_use_otp` | Filter | `$allowed`, `$user` | Choose who can log in or reset the password with a code. |
+| `smsm_login_redirect` | Filter | `$url`, `$user`, `$requested` | Change the page after an SMS login. |
+| `smsm_login_form_args` | Filter | `$args` | Change the arguments of the form. |
+| `smsm_client_ip` | Filter | `$ip` | Return the visitor's address behind a proxy or CDN. |
+| `smsm_otp_purposes` | Filter | `$purposes` | Let your own form verify a number. |
+| `smsm_phone_linking_enabled` | Filter | `$enabled` | Let users add a login number while phone login is off. |
+| `smsm_default_login_options` | Filter | `$defaults` | Change the default settings. |
+| `smsm_locate_template` | Filter | `$file`, `$name` | Load a template from another place. |
+
+The purposes are `login`, `register`, `reset` and `link`. **Pro** adds `cod` and `2fa`.
+
+To change the markup of the form, copy `templates/login/form.php` to `sms-manager/login/form.php` in your theme. **Pro** templates go to `sms-manager-pro/` in your theme.
+
+Example: use the visitor's address from Cloudflare. Do this only when all traffic comes through Cloudflare, because anyone else can send this header.
+
+```php
+add_filter( 'smsm_client_ip', function ( $ip ) {
+	return isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : $ip;
+} );
+```
+
+### Pro hooks
+
+**Pro.**
+
+| Hook | Type | Arguments | Use it to |
+|---|---|---|---|
+| `smsmp_order_verification_required` | Filter | `$required`, `$order` | Choose which orders the customer has to confirm. |
+| `smsmp_order_confirmed` | Action | `$order`, `$how` (`verified` or `manual`) | React when an order is confirmed. |
+| `smsmp_two_factor_active` | Filter | `$active` | Pause two-factor login. |
 
 ## Adding a gateway
 
@@ -185,9 +227,10 @@ Field types are `text`, `password` (stored encrypted), `url`, `textarea` and `se
 
 ## Database
 
-The SMS log is the `{prefix}smsm_logs` table, read and written through `\SMSManager\Logs` (`insert()`, `update()`, `get()`, `query()`, `delete()`). Settings are the options `smsm_settings`, `smsm_gateways` and `smsm_notifications`. **Pro** settings are in `smsmp_settings`.
+The SMS log is the `{prefix}smsm_logs` table, read and written through `\SMSManager\Logs` (`insert()`, `update()`, `get()`, `query()`, `delete()`). Codes are hashed in `{prefix}smsm_otp`. Settings are the options `smsm_settings`, `smsm_gateways`, `smsm_notifications` and `smsm_login`. **Pro** settings are in `smsmp_settings`.
 
 ## Related
 
+- [Phone Login & OTP](https://beautifulplugins.com/docs/sms-manager/login-otp/)
 - [Gateways](https://beautifulplugins.com/docs/sms-manager/gateways/)
 - [Notifications](https://beautifulplugins.com/docs/sms-manager/notifications/)

@@ -61,6 +61,7 @@ class Installer {
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		dbDelta( Logs::get_schema() );
+		dbDelta( Login\Otp::get_schema() );
 	}
 
 	/**

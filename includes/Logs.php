@@ -77,7 +77,8 @@ class Logs {
   KEY status_created (status,created_at),
   KEY recipient (recipient),
   KEY object (object_type,object_id),
-  KEY dedupe_key (dedupe_key)
+  KEY dedupe_key (dedupe_key),
+  KEY gateway_message_id (gateway_message_id)
 ) {$collate};";
 	}
 
@@ -308,6 +309,28 @@ class Logs {
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table, no WP API.
 		return (int) $wpdb->get_var( $wpdb->prepare( "SELECT id FROM %i WHERE dedupe_key = %s AND created_at >= %s AND status NOT IN ('failed','skipped') ORDER BY id DESC LIMIT 1", self::table(), $key, $since ) );
+	}
+
+	/**
+	 * Find a row by the message ID its gateway returned.
+	 *
+	 * @param string $gateway    The gateway ID.
+	 * @param string $message_id The gateway's message ID.
+	 *
+	 * @since 2.1.0
+	 * @return object|null
+	 */
+	public static function find_by_message_id( $gateway, $message_id ) {
+		global $wpdb;
+
+		if ( '' === (string) $message_id ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table, no WP API.
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM %i WHERE gateway_message_id = %s AND gateway = %s ORDER BY id DESC LIMIT 1', self::table(), $message_id, $gateway ) );
+
+		return $row ? self::hydrate( $row ) : null;
 	}
 
 	/**

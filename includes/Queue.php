@@ -116,6 +116,7 @@ class Queue {
 		$days = (int) apply_filters( 'smsm_log_retention_days', absint( smsm_get_option( 'log_retention' ) ) );
 
 		Logs::purge( $days );
+		Login\Otp::purge();
 	}
 
 	/**
