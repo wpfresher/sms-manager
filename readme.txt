@@ -4,7 +4,7 @@ Tags: sms, woocommerce sms, sms notifications, otp login, twilio
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,9 @@ Your settings and the SMS log are kept, in case you reinstall. To remove everyth
 6. Send SMS box on the WooCommerce order screen.
 
 == Changelog ==
+= 2.1.1 =
+* New - Christmas & New Year Sale notice: 60% OFF every BeautifulPlugins Pro plugin with code XMAS60, until January 3, 2027. Only administrators see it, on the SMS Manager screens and the Plugins screen. It can be snoozed or dismissed, and it is hidden while SMS Manager Pro is active.
+
 = 2.1.0 =
 * New - Log in with a code sent by SMS, on the WordPress login, My Account, any page with the SMS Login block, or the `[smsm_login]` shortcode.
 * New - Log in with a phone number and password.
