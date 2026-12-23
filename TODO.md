@@ -24,6 +24,11 @@ Free 1.4.0, 2.0.0 and 2.0.1 are live on WordPress.org and Pro 1.0.0 was released
 - [ ] [F-012, P-002] Live test the gateways with real or trial accounts (open decision: gateway test accounts).
 - [ ] [P-006] Add SMS Manager Pro to the All Access Pass page, if that is the decision.
 
+## Free 2.1.1 — Christmas & New Year Sale notice (branch `release/2.1.1`)
+
+- [ ] Merge the pull request and tag `v2.1.1` before the sale ends on 2027-01-03. *(code and readme done)*
+- [ ] After the sale: remove `includes/Admin/SaleNotice.php` or point it at the next sale with a new ID and end date.
+
 ## Free 2.1.0 — Phone login and OTP (branch `release/2.1.0`)
 
 Code, readme and `content/` are done; 215 integration assertions pass (`tests/integration/*.php`). In review, not released yet.

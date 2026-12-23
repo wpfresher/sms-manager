@@ -45,7 +45,7 @@ delete_transient( 'smsm_setup_redirect' );
 delete_transient( 'smsm_otp_alert' );
 delete_transient( 'smsm_test_codes' );
 
-foreach ( array( 'smsm_test_phone', 'smsm_dismissed_upsells', 'smsm_review_notice', 'smsm_logs_per_page', 'smsm_phone' ) as $smsm_meta_key ) {
+foreach ( array( 'smsm_test_phone', 'smsm_dismissed_upsells', 'smsm_review_notice', 'smsm_sale_notice', 'smsm_logs_per_page', 'smsm_phone' ) as $smsm_meta_key ) {
 	delete_metadata( 'user', 0, $smsm_meta_key, '', true );
 }
 

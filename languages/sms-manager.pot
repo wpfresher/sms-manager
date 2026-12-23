@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMS Manager 2.1.0\n"
+"Project-Id-Version: SMS Manager 2.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sms-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T17:12:22+00:00\n"
+"POT-Creation-Date: 2026-12-23T19:43:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sms-manager\n"
@@ -173,7 +173,8 @@ msgstr ""
 #: includes/Admin/Admin.php:526
 #: includes/Admin/Admin.php:813
 #: includes/Admin/LoginSettings.php:106
-#: includes/Admin/ReviewNotice.php:100
+#: includes/Admin/ReviewNotice.php:105
+#: includes/Admin/SaleNotice.php:157
 #: includes/Admin/Upsell.php:220
 #: includes/Admin/Wizard.php:132
 msgid "You do not have permission to perform this action."
@@ -517,21 +518,47 @@ msgid "SMS sent."
 msgstr ""
 
 #. translators: %s: number of SMS sent
-#: includes/Admin/ReviewNotice.php:78
+#: includes/Admin/ReviewNotice.php:83
 #, php-format
 msgid "SMS Manager has sent %s SMS for your store. If it helps, a short review on WordPress.org helps other store owners find it."
 msgstr ""
 
-#: includes/Admin/ReviewNotice.php:84
+#: includes/Admin/ReviewNotice.php:89
 msgid "Rate SMS Manager"
 msgstr ""
 
-#: includes/Admin/ReviewNotice.php:85
+#: includes/Admin/ReviewNotice.php:90
 msgid "Maybe later"
 msgstr ""
 
-#: includes/Admin/ReviewNotice.php:86
+#: includes/Admin/ReviewNotice.php:91
 msgid "Don't ask again"
+msgstr ""
+
+#: includes/Admin/SaleNotice.php:138
+msgid "🎄 Christmas & New Year Sale: 60% OFF every Pro plugin with code XMAS60, until January 3"
+msgstr ""
+
+#: includes/Admin/SaleNotice.php:139
+msgid "SMS Manager Pro adds 20 regional gateways, a backup gateway when one fails, conditional templates and SMS reports."
+msgstr ""
+
+#: includes/Admin/SaleNotice.php:141
+msgid "Upgrade to Pro at 60% OFF"
+msgstr ""
+
+#: includes/Admin/SaleNotice.php:141
+#: includes/Admin/Upsell.php:172
+#: includes/Admin/views/gateways.php:56
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: includes/Admin/SaleNotice.php:142
+msgid "Remind me later"
+msgstr ""
+
+#: includes/Admin/SaleNotice.php:143
+msgid "Don't show this again"
 msgstr ""
 
 #: includes/Admin/Upsell.php:79
@@ -547,11 +574,6 @@ msgstr ""
 
 #: includes/Admin/Upsell.php:172
 msgid "See SMS Manager Pro"
-msgstr ""
-
-#: includes/Admin/Upsell.php:172
-#: includes/Admin/views/gateways.php:56
-msgid "(opens in a new tab)"
 msgstr ""
 
 #: includes/Admin/Upsell.php:173

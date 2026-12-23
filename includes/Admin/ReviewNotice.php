@@ -36,6 +36,11 @@ class ReviewNotice {
 			return false;
 		}
 
+		// Never ask for a review next to an offer.
+		if ( SaleNotice::should_show() ) {
+			return false;
+		}
+
 		$state = get_user_meta( get_current_user_id(), 'smsm_review_notice', true );
 		if ( 'never' === $state || ( is_numeric( $state ) && time() < (int) $state ) ) {
 			return false;

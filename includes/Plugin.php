@@ -233,6 +233,7 @@ class Plugin {
 			new Admin\Wizard();
 			new Admin\LoginSettings();
 			new Admin\Upsell();
+			new Admin\SaleNotice();
 			new Admin\ReviewNotice();
 
 			if ( smsm_is_woocommerce_active() ) {
