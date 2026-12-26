@@ -8,7 +8,7 @@ Meta Description: Set up customer and admin SMS for every WooCommerce order stat
 
 # Notifications
 
-This page covers which SMS are sent for WooCommerce orders, how to write them, and how to send an SMS by hand from an order. Messages are set up under **SMS Manager → Notifications**, in three tabs: **Customer SMS**, **Admin SMS** and **Order notes**.
+This page covers which SMS are sent, how to write them, and how to send an SMS by hand from an order. Messages are set up under **SMS Manager → Notifications**, in five tabs: **Customer SMS**, **Admin SMS**, **Order notes**, **Stock** and **WordPress**. Without WooCommerce, only the **WordPress** tab is shown. Contact Form 7 messages are set up in the form itself.
 
 > **Important:** Automatic SMS go out only while **Send automatic SMS** is on under **SMS Manager → Settings**. A notice reminds you when it is off.
 
@@ -76,9 +76,54 @@ When you add a note to an order and choose **Note to customer**, SMS Manager can
 
 Private notes are never sent.
 
+## Stock alerts
+
+Get an SMS when a product runs low or sells out. Both alerts are off until you turn them on.
+
+1. Go to **SMS Manager → Notifications → Stock**.
+2. Tick **Low stock**, **Out of stock**, or both.
+3. Under **Send to**, enter the numbers for this alert. Leave it empty to use the **Admin phone numbers**.
+4. Edit the messages and click **Save notifications**.
+
+| Alert | Sent when | Default message |
+|---|---|---|
+| **Low stock** | An order takes a product down to its low stock threshold | Low stock: {product_name} has {stock_quantity} left. |
+| **Out of stock** | An order takes the last of a product | Out of stock: {product_name}. |
+
+The thresholds are the ones of WooCommerce, under **WooCommerce → Settings → Products → Inventory** or on the product. The product needs **Track stock quantity for this product**. Each product sends each alert once a day at most, even when more orders come in.
+
+## WordPress alerts
+
+These work with and without WooCommerce, and are off until you turn them on.
+
+1. Go to **SMS Manager → Notifications → WordPress**.
+2. Tick the alerts you want.
+3. For **New user, to the admins**, enter the numbers under **Send to**, or leave it empty to use the **Admin phone numbers**.
+4. Edit the messages and click **Save notifications**.
+
+| Alert | Who gets it | Default message |
+|---|---|---|
+| **New user, to the admins** | Your numbers, when someone registers or an account is created | New user on {site_name}: {display_name} ({user_email}). |
+| **Welcome SMS, to the new user** | The new user, a minute after the account is created | Hi {first_name}, welcome to {site_name}! |
+
+The welcome SMS goes to the user's [login number](https://beautifulplugins.com/docs/sms-manager/login-otp/#who-can-log-in-with-a-code), or the billing phone when there is none. Users without either get no SMS. Accounts created by the WordPress importer send no SMS.
+
+## Contact Form 7
+
+With the free [Contact Form 7](https://wordpress.org/plugins/contact-form-7/) plugin active, each form has an **SMS** tab.
+
+1. Go to **Contact → Contact Forms**, open a form and click the **SMS** tab.
+2. To text yourself, tick **Text me when someone sends this form**, and write the **Message to you**. Leave **Your phone numbers** empty to use the **Admin phone numbers**.
+3. To text the visitor, tick **Text the person who sent this form**, choose the **Phone field** and write the **Message to the visitor**.
+4. Click **Save**.
+
+The messages take the form's own mail tags, for example `[your-name]`. SMS go out after a valid submission that is not spam, also when the email could not be sent. Messages are cut at 459 characters, which is three SMS.
+
+> **Important:** Anyone can type any phone number in a form. To protect your balance, a form texts up to 30 visitors per hour, each number gets one SMS in 10 minutes, and links typed by the visitor are removed from the **Message to the visitor**. Use a spam protection such as Contact Form 7's Turnstile integration as well, and don't put the visitor's free text in that message.
+
 ## Merge tags
 
-Click a tag above the messages to insert it where your cursor is.
+Click a tag above the messages to insert it where your cursor is. These tags work in order SMS:
 
 | Tag | Replaced with |
 |---|---|
@@ -98,6 +143,8 @@ Click a tag above the messages to insert it where your cursor is.
 | `{site_name}` | Your store name |
 | `{site_url}` | Your store URL |
 
+Stock alerts have `{product_name}` (with the variation), `{product_sku}`, `{stock_quantity}` and `{product_url}`. WordPress alerts have `{first_name}` (or the display name), `{last_name}`, `{display_name}`, `{username}`, `{user_email}` and `{user_role}`. Both also have `{site_name}` and `{site_url}`.
+
 ## The SMS counter and preview
 
 Under each message, the counter shows the characters, the number of SMS parts and the encoding, using the preview's sample values:
@@ -107,7 +154,7 @@ Under each message, the counter shows the characters, the number of SMS parts an
 | GSM-7 (standard Latin letters, digits, common symbols) | 160 characters | 153 characters |
 | Unicode (emoji, non-Latin letters such as Bengali or Arabic) | 70 characters | 67 characters |
 
-A few GSM-7 characters, such as `€ [ ] { } ^ ~ | \`, count as two. One emoji or non-Latin letter switches the whole message to Unicode, and the counter turns amber to show it. Most gateways bill each part as one SMS.
+A few GSM-7 characters, such as € [ ] { } ^ ~ | and the backslash, count as two. One emoji or non-Latin letter switches the whole message to Unicode, and the counter turns amber to show it. Most gateways bill each part as one SMS.
 
 The preview below the counter shows the message with sample order data.
 

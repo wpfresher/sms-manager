@@ -103,6 +103,11 @@ class Telnyx extends Gateway {
 			$payload['messaging_profile_id'] = $this->get_setting( 'messaging_profile_id' );
 		}
 
+		$report_url = $this->get_report_url( $args );
+		if ( '' !== $report_url ) {
+			$payload['webhook_url'] = $report_url;
+		}
+
 		$response = $this->request(
 			'https://api.telnyx.com/v2/messages',
 			array(
@@ -128,5 +133,39 @@ class Telnyx extends Gateway {
 		}
 
 		return array( 'id' => isset( $data['data']['id'] ) ? (string) $data['data']['id'] : '' );
+	}
+
+	/**
+	 * Whether the gateway reports if a message was delivered.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function supports_delivery_reports() {
+		return true;
+	}
+
+	/**
+	 * Read the delivery reports in a request of the gateway.
+	 *
+	 * @param array $params The request parameters.
+	 *
+	 * @since 2.2.0
+	 * @return array[]
+	 */
+	public function get_delivery_reports( $params ) {
+		$message = isset( $params['data']['payload'] ) ? (array) $params['data']['payload'] : array();
+		$error   = isset( $message['errors'][0] ) ? (array) $message['errors'][0] : array();
+
+		return array(
+			$this->report(
+				isset( $message['id'] ) ? $message['id'] : '',
+				isset( $message['to'][0]['status'] ) ? $message['to'][0]['status'] : '',
+				array( 'delivered' ),
+				array( 'sending_failed', 'delivery_failed' ),
+				isset( $error['detail'] ) ? $error['detail'] : ( isset( $error['title'] ) ? $error['title'] : '' ),
+				isset( $error['code'] ) ? $error['code'] : ''
+			),
+		);
 	}
 }

@@ -9,8 +9,6 @@
   SEO Title: SMS Manager Pro — COD Verification, WhatsApp, 2FA & SMS Gateways
   Meta Description: Adds 20 regional gateways, WhatsApp, cash on delivery verification, two-factor login, failover, template rules and reports to SMS Manager for WooCommerce.
 
-  TODO: Update the live page with this version when SMS Manager Pro 1.1.0 is released.
-  TODO: Add the live demo link to the hero once a Pro demo exists.
 -->
 
 # Hero
@@ -23,7 +21,7 @@
 
 SMS Manager Pro holds cash on delivery orders until the customer confirms them from their phone, protects your staff accounts with two-factor login, and sends through WhatsApp or 20 regional SMS gateways. A backup gateway takes over when your main one returns an error, and reports show exactly what went out.
 
-[Get SMS Manager Pro](#pricing) · [Read the Docs](https://beautifulplugins.com/docs/sms-manager/)
+[Get SMS Manager Pro](#pricing) · [Try the live demo](https://demo.beautifulplugins.com/sms-manager/) · [Read the Docs](https://beautifulplugins.com/docs/sms-manager/)
 
 ✔ Built on the free SMS Manager plugin · ✔ WooCommerce HPOS compatible · ✔ Every gateway tested against its provider's API
 

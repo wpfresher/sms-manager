@@ -122,4 +122,54 @@ class Clickatell extends Gateway {
 
 		return array( 'id' => isset( $first['apiMessageId'] ) ? (string) $first['apiMessageId'] : '' );
 	}
+
+	/**
+	 * Whether the gateway reports if a message was delivered.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function supports_delivery_reports() {
+		return true;
+	}
+
+	/**
+	 * Clickatell knows one address per integration, set in its portal.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function needs_report_url() {
+		return true;
+	}
+
+	/**
+	 * Read the delivery reports in a request of the gateway.
+	 *
+	 * @param array $params The request parameters.
+	 *
+	 * @since 2.2.0
+	 * @return array[]
+	 */
+	public function get_delivery_reports( $params ) {
+		$updates = isset( $params['event']['messageStatusUpdate'] ) ? $params['event']['messageStatusUpdate'] : array( $params );
+		$reports = array();
+
+		foreach ( (array) $updates as $update ) {
+			if ( ! is_array( $update ) ) {
+				continue;
+			}
+
+			$reports[] = $this->report(
+				isset( $update['messageId'] ) ? $update['messageId'] : '',
+				isset( $update['status'] ) ? $update['status'] : '',
+				array( 'device_ack', 'delivered', 'received_by_recipient', 'read' ),
+				array( 'expired', 'stopped_by_user', 'stopped_by', 'delivery_failure', 'insufficient_account_balance', 'volume_limit', 'volume_limit_daily', 'volume_limit_monthly', 'recipient_does_not_exist', 'excessive_messages_sent_to_recipient', 'routing_error' ),
+				isset( $update['statusDescription'] ) ? $update['statusDescription'] : '',
+				isset( $update['statusCode'] ) ? $update['statusCode'] : ''
+			);
+		}
+
+		return $reports;
+	}
 }

@@ -43,6 +43,10 @@ Tick **Test mode** to write every SMS to the [SMS log](https://beautifulplugins.
 
 The **From** field takes a Twilio number in international format (`+15005550006`), an alphanumeric sender ID where your countries allow it, or a Messaging Service SID that starts with `MG`. A Messaging Service picks the sender for you.
 
+### Clickatell
+
+Clickatell takes one address for [delivery reports](https://beautifulplugins.com/docs/sms-manager/logs/#delivery-reports) per integration. Copy it from **SMS Manager → Gateways → Clickatell → Delivery reports** and paste it as the status callback URL of your integration in the Clickatell portal.
+
 ### Textlocal
 
 Choose the **Account region** your account was opened in: India (`api.textlocal.in`) or UK (`api.txtlocal.com`). The sender name must be approved in your account.

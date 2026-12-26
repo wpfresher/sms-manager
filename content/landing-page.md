@@ -61,6 +61,10 @@ Everything a store needs to keep customers informed by SMS, with no limits on me
 - **A message for every order status**: pending, processing, on hold, completed, cancelled, refunded, failed and custom statuses added by other plugins.
 - **Admin SMS**: get a text for new orders, or any status, on one or more numbers.
 - **Customer note SMS**: the note you add to an order for the customer also goes out by SMS.
+- **Stock alerts**: get a text when a product is low in stock or sold out.
+- **New user alerts**: know when someone registers, and send new users a welcome SMS.
+- **Contact Form 7 SMS**: per form, text yourself, the visitor or both, with the form's own fields in the message.
+- **Delivery reports**: the log shows whether an SMS reached the phone, for all six built-in gateways, and the order gets a note when it did not.
 - **Phone login (OTP)**: customers log in, register or reset their password with an SMS code, on the login page, My Account or any page with a block or shortcode.
 - **Protection against SMS pumping**: allowed countries and limits per number, per IP address and per hour are on from the start, with optional Cloudflare Turnstile.
 - **Consent and phone check at checkout**: ask customers if they want SMS updates, and stop orders with a number that cannot exist.
@@ -71,6 +75,9 @@ Everything a store needs to keep customers informed by SMS, with no limits on me
 - **Background sending with retries**: checkout never waits for the gateway, failed SMS are retried up to 3 times, and the same SMS is never sent twice.
 - **Phone number formatting**: national numbers are converted to international format with the billing country, and invalid numbers are flagged instead of sent.
 - **Setup wizard**: choose a gateway, send a test SMS and pick your statuses in a few minutes.
+- **REST API and WP-CLI**: send SMS and read the log from your own tools and scripts.
+- **AI-ready**: an AI agent can check your SMS setup, read the log and send a test SMS through the WordPress Abilities API, with an administrator's permissions.
+- **Site Health checks**: WordPress tells you when no gateway is set up, SMS are stuck or many of them fail.
 - **Privacy tools**: encrypted gateway credentials, and the SMS log in WordPress's personal data export and erase tools.
 
 ---
@@ -174,6 +181,9 @@ No. SMS are sent in the background with Action Scheduler, and failed messages ar
 
 **I use version 1.x. Will I lose my settings?**
 No. Your Twilio account, your message and the on/off switch move over automatically, and your message becomes the Completed template.
+
+**Does it show if an SMS was delivered?**
+Yes, with Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal. The gateway reports back, and the log changes from Sent to Delivered or Failed.
 
 **Does SMS Manager send my data anywhere?**
 Only to the SMS gateway you choose, to deliver your messages. If you add Cloudflare Turnstile keys, the login form also uses Cloudflare's bot check.

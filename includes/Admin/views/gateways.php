@@ -63,6 +63,28 @@ Admin::header(
 					}
 					?>
 				</table>
+				<?php if ( $smsm_gateway->supports_delivery_reports() ) : ?>
+					<h3><?php esc_html_e( 'Delivery reports', 'sms-manager' ); ?></h3>
+					<?php if ( $smsm_gateway->needs_report_url() ) : ?>
+						<p>
+							<?php
+							/* translators: %s: gateway name */
+							printf( esc_html__( 'To see in the SMS log whether a message was delivered, paste this address as the status callback URL of your integration in %s. Keep it private.', 'sms-manager' ), esc_html( $smsm_gateway->get_name() ) );
+							?>
+						</p>
+						<p><input type="text" class="large-text code smsm-report-url" readonly onfocus="this.select()" aria-label="<?php esc_attr_e( 'Address for the delivery reports', 'sms-manager' ); ?>" value="<?php echo esc_attr( \SMSManager\Webhooks::get_url( $smsm_id ) ); ?>"></p>
+					<?php elseif ( \SMSManager\Webhooks::is_available() ) : ?>
+						<p>
+							<?php
+							/* translators: %s: gateway name */
+							printf( esc_html__( '%s tells your site when a message is delivered or fails, and the SMS log shows it. There is nothing to set up.', 'sms-manager' ), esc_html( $smsm_gateway->get_name() ) );
+							?>
+						</p>
+					<?php endif; ?>
+					<?php if ( ! \SMSManager\Webhooks::is_available() ) : ?>
+						<p class="description"><?php esc_html_e( 'The gateway cannot reach this site, because it has no public address. Messages are sent, but they stay on "Sent" in the log.', 'sms-manager' ); ?></p>
+					<?php endif; ?>
+				<?php endif; ?>
 			</div>
 		<?php endforeach; ?>
 

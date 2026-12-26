@@ -27,6 +27,7 @@ class WooCommerce {
 		add_action( 'woocommerce_order_action_smsm_send_order_sms', array( __CLASS__, 'handle_order_action' ) );
 		add_action( 'smsm_message_sent', array( __CLASS__, 'add_sent_note' ), 10, 2 );
 		add_action( 'smsm_message_failed', array( __CLASS__, 'add_failed_note' ), 10, 2 );
+		add_action( 'smsm_delivery_status_updated', array( __CLASS__, 'add_undelivered_note' ), 10, 4 );
 	}
 
 	/**
@@ -478,6 +479,23 @@ class WooCommerce {
 					esc_html( $gateway->get_name() )
 				)
 			);
+		}
+	}
+
+	/**
+	 * Add an order note when the gateway reports that an order SMS was not delivered.
+	 *
+	 * @param int                          $log_id  The log ID.
+	 * @param string                       $status  delivered or failed.
+	 * @param \SMSManager\Gateways\Gateway $gateway The gateway.
+	 * @param string                       $error   The error.
+	 *
+	 * @since 2.2.0
+	 * @return void
+	 */
+	public static function add_undelivered_note( $log_id, $status, $gateway, $error ) {
+		if ( 'failed' === $status ) {
+			self::add_failed_note( $log_id, $error );
 		}
 	}
 

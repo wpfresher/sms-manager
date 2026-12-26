@@ -106,6 +106,11 @@ class Twilio extends Gateway {
 			$body['From'] = $from;
 		}
 
+		$report_url = $this->get_report_url( $args );
+		if ( '' !== $report_url ) {
+			$body['StatusCallback'] = $report_url;
+		}
+
 		$response = $this->request(
 			'https://api.twilio.com/2010-04-01/Accounts/' . rawurlencode( $sid ) . '/Messages.json',
 			array(
@@ -127,5 +132,36 @@ class Twilio extends Gateway {
 		}
 
 		return array( 'id' => isset( $response['data']['sid'] ) ? (string) $response['data']['sid'] : '' );
+	}
+
+	/**
+	 * Whether the gateway reports if a message was delivered.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function supports_delivery_reports() {
+		return true;
+	}
+
+	/**
+	 * Read the delivery reports in a request of the gateway.
+	 *
+	 * @param array $params The request parameters.
+	 *
+	 * @since 2.2.0
+	 * @return array[]
+	 */
+	public function get_delivery_reports( $params ) {
+		return array(
+			$this->report(
+				isset( $params['MessageSid'] ) ? $params['MessageSid'] : '',
+				isset( $params['MessageStatus'] ) ? $params['MessageStatus'] : '',
+				array( 'delivered', 'read' ),
+				array( 'undelivered', 'failed', 'canceled' ),
+				'',
+				isset( $params['ErrorCode'] ) ? $params['ErrorCode'] : ''
+			),
+		);
 	}
 }

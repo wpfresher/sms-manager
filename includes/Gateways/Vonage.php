@@ -105,6 +105,12 @@ class Vonage extends Gateway {
 			$body['type'] = 'unicode';
 		}
 
+		// Vonage takes up to 100 characters.
+		$report_url = $this->get_report_url( $args );
+		if ( '' !== $report_url && strlen( $report_url ) <= 100 ) {
+			$body['callback'] = $report_url;
+		}
+
 		$response = $this->request( 'https://rest.nexmo.com/sms/json', array( 'body' => $body ) );
 
 		if ( is_wp_error( $response ) ) {
@@ -118,5 +124,36 @@ class Vonage extends Gateway {
 		}
 
 		return array( 'id' => isset( $first['message-id'] ) ? (string) $first['message-id'] : '' );
+	}
+
+	/**
+	 * Whether the gateway reports if a message was delivered.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function supports_delivery_reports() {
+		return true;
+	}
+
+	/**
+	 * Read the delivery reports in a request of the gateway.
+	 *
+	 * @param array $params The request parameters.
+	 *
+	 * @since 2.2.0
+	 * @return array[]
+	 */
+	public function get_delivery_reports( $params ) {
+		return array(
+			$this->report(
+				isset( $params['messageId'] ) ? $params['messageId'] : '',
+				isset( $params['status'] ) ? $params['status'] : '',
+				array( 'delivered' ),
+				array( 'expired', 'failed', 'rejected' ),
+				'',
+				isset( $params['err-code'] ) ? $params['err-code'] : ''
+			),
+		);
 	}
 }

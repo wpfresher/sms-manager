@@ -93,17 +93,23 @@ class Plivo extends Gateway {
 	 * @return array|\WP_Error
 	 */
 	public function send( $to, $message, $args = array() ) {
-		$auth_id  = $this->get_setting( 'auth_id' );
+		$auth_id = $this->get_setting( 'auth_id' );
+		$payload = array(
+			'src'  => $this->get_setting( 'from' ),
+			'dst'  => $this->digits( $to ),
+			'text' => $message,
+		);
+
+		$report_url = $this->get_report_url( $args );
+		if ( '' !== $report_url ) {
+			$payload['url']    = $report_url;
+			$payload['method'] = 'POST';
+		}
+
 		$response = $this->request(
 			'https://api.plivo.com/v1/Account/' . rawurlencode( $auth_id ) . '/Message/',
 			array(
-				'body'    => wp_json_encode(
-					array(
-						'src'  => $this->get_setting( 'from' ),
-						'dst'  => $this->digits( $to ),
-						'text' => $message,
-					)
-				),
+				'body'    => wp_json_encode( $payload ),
 				'headers' => array(
 					'Content-Type'  => 'application/json',
 					'Authorization' => 'Basic ' . base64_encode( $auth_id . ':' . $this->get_setting( 'auth_token' ) ), // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- HTTP Basic authentication.
@@ -122,5 +128,36 @@ class Plivo extends Gateway {
 		}
 
 		return array( 'id' => isset( $data['message_uuid'][0] ) ? (string) $data['message_uuid'][0] : '' );
+	}
+
+	/**
+	 * Whether the gateway reports if a message was delivered.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function supports_delivery_reports() {
+		return true;
+	}
+
+	/**
+	 * Read the delivery reports in a request of the gateway.
+	 *
+	 * @param array $params The request parameters.
+	 *
+	 * @since 2.2.0
+	 * @return array[]
+	 */
+	public function get_delivery_reports( $params ) {
+		return array(
+			$this->report(
+				isset( $params['MessageUUID'] ) ? $params['MessageUUID'] : '',
+				isset( $params['Status'] ) ? $params['Status'] : '',
+				array( 'delivered', 'read' ),
+				array( 'undelivered', 'failed', 'rejected' ),
+				'',
+				isset( $params['ErrorCode'] ) && '000' !== $params['ErrorCode'] ? $params['ErrorCode'] : ''
+			),
+		);
 	}
 }

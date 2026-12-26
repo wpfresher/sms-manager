@@ -2,6 +2,8 @@
 
 namespace SMSManager\Gateways;
 
+use SMSManager\Webhooks;
+
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
 /**
@@ -102,6 +104,92 @@ abstract class Gateway {
 	 * @return array|\WP_Error Array with `id` (the gateway's message ID, may be empty) on success.
 	 */
 	abstract public function send( $to, $message, $args = array() );
+
+	/**
+	 * Whether the gateway reports if a message was delivered.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function supports_delivery_reports() {
+		return false;
+	}
+
+	/**
+	 * Whether the address for the reports has to be pasted in the gateway's console. Other gateways get
+	 * it with every message.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function needs_report_url() {
+		return false;
+	}
+
+	/**
+	 * Read the delivery reports in a request of the gateway.
+	 *
+	 * @param array $params The request parameters.
+	 *
+	 * @since 2.2.0
+	 * @return array[] Reports: { id: string, status: delivered|failed or empty while on its way, error: string, code: string }.
+	 */
+	public function get_delivery_reports( $params ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- For the gateways.
+		return array();
+	}
+
+	/**
+	 * Get the text shown in the log for a message that was not delivered.
+	 *
+	 * @param array $report The report.
+	 *
+	 * @since 2.2.0
+	 * @return string
+	 */
+	public function get_report_error( $report ) {
+		$reason = isset( $report['error'] ) ? sanitize_text_field( (string) $report['error'] ) : '';
+		$reason = '' === $reason ? __( 'Not delivered', 'sms-manager' ) : $reason;
+
+		return $this->error( $reason, isset( $report['code'] ) ? $report['code'] : '' )->get_error_message();
+	}
+
+	/**
+	 * Build a delivery report from the status a gateway uses.
+	 *
+	 * @param mixed    $id        The gateway's message ID.
+	 * @param mixed    $status    The gateway's status.
+	 * @param string[] $delivered Statuses that mean delivered, in lower case.
+	 * @param string[] $failed    Statuses that mean not delivered, in lower case.
+	 * @param mixed    $error     Why it failed.
+	 * @param mixed    $code      The gateway's error code.
+	 *
+	 * @since 2.2.0
+	 * @return array
+	 */
+	protected function report( $id, $status, $delivered, $failed, $error = '', $code = '' ) {
+		$status = is_scalar( $status ) ? strtolower( (string) $status ) : '';
+		$result = in_array( $status, $delivered, true ) ? 'delivered' : ( in_array( $status, $failed, true ) ? 'failed' : '' );
+
+		return array(
+			'id'     => is_scalar( $id ) ? (string) $id : '',
+			'status' => $result,
+			/* translators: %s: status word of the gateway, for example undelivered */
+			'error'  => is_scalar( $error ) && '' !== (string) $error ? (string) $error : sprintf( __( 'Not delivered: %s', 'sms-manager' ), $status ),
+			'code'   => is_scalar( $code ) ? (string) $code : '',
+		);
+	}
+
+	/**
+	 * Get the address the gateway calls with the delivery report of a message.
+	 *
+	 * @param array $args The arguments of send().
+	 *
+	 * @since 2.2.0
+	 * @return string Empty when the message is not in the log or the gateway cannot reach the site.
+	 */
+	protected function get_report_url( $args ) {
+		return ! empty( $args['log_id'] ) && Webhooks::is_available() ? Webhooks::get_url( $this->id, $args['log_id'] ) : '';
+	}
 
 	/**
 	 * Get the saved settings with defaults and decrypted secrets.

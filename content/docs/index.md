@@ -18,14 +18,14 @@ SMS Manager sends WooCommerce order notifications by SMS through your own SMS pr
 ## Using SMS Manager
 
 - [Gateways](https://beautifulplugins.com/docs/sms-manager/gateways/): every gateway, the credentials it needs, test mode and the custom HTTP gateway. Also the 20 regional gateways, more custom gateways, WhatsApp, failover and routing by country (**Pro**).
-- [Notifications](https://beautifulplugins.com/docs/sms-manager/notifications/): customer SMS, admin SMS, customer note SMS, merge tags, the SMS counter, consent at checkout and sending from the order screen. Also template rules and order verification (**Pro**).
+- [Notifications](https://beautifulplugins.com/docs/sms-manager/notifications/): customer SMS, admin SMS, customer note SMS, stock and new user alerts, Contact Form 7, merge tags, the SMS counter, consent at checkout and sending from the order screen. Also template rules and order verification (**Pro**).
 - [Phone Login & OTP](https://beautifulplugins.com/docs/sms-manager/login-otp/): log in, register and reset a password with an SMS code, and the protection against abuse. Also two-factor login and the login popup (**Pro**).
-- [SMS Log](https://beautifulplugins.com/docs/sms-manager/logs/): statuses, filters, resending, retries and retention. Also reports and CSV export (**Pro**).
+- [SMS Log](https://beautifulplugins.com/docs/sms-manager/logs/): statuses, delivery reports, filters, resending, retries and retention. Also reports and CSV export (**Pro**).
 - [Settings](https://beautifulplugins.com/docs/sms-manager/settings/): the main switch, background sending, log retention and data removal.
 
 ## Reference
 
-- [Developers](https://beautifulplugins.com/docs/sms-manager/developers/): `smsm_send_sms()`, actions, filters and adding your own gateway.
+- [Developers](https://beautifulplugins.com/docs/sms-manager/developers/): `smsm_send_sms()`, the REST API, WP-CLI, AI agents, actions, filters and adding your own gateway.
 - [FAQ](https://beautifulplugins.com/docs/sms-manager/faq/): common questions and troubleshooting.
 
 ## What Pro adds
@@ -46,7 +46,7 @@ SMS Manager Pro runs on top of the free plugin and adds:
 | SMS reports | **SMS Manager → Reports** | [Reports](https://beautifulplugins.com/docs/sms-manager/logs/#reports) |
 | CSV export and longer retention | **SMS Manager → Logs** and **Settings** | [Export](https://beautifulplugins.com/docs/sms-manager/logs/#exporting-the-log-to-csv) |
 
-[Installing Pro and activating your licence](https://beautifulplugins.com/docs/sms-manager/getting-started/#installing-sms-manager-pro) · [Get SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/)
+[Installing Pro and activating your licence](https://beautifulplugins.com/docs/sms-manager/getting-started/#installing-sms-manager-pro) · [Get SMS Manager Pro](https://beautifulplugins.com/plugins/sms-manager-pro/) · [Try the live demo](https://demo.beautifulplugins.com/sms-manager/)
 
 ## Need help?
 

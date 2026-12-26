@@ -221,10 +221,24 @@ class Plugin {
 		new Queue();
 		new Privacy();
 		new Login\Login();
+		new Notifications\WordPress();
+		new Webhooks();
+		new Rest\Controller();
+		new Abilities();
+		new SiteHealth();
+
+		if ( defined( 'WPCF7_VERSION' ) ) {
+			new Integrations\ContactForm7();
+		}
+
+		if ( defined( 'WP_CLI' ) && WP_CLI ) {
+			\WP_CLI::add_command( 'sms', Cli::class );
+		}
 
 		// Load the WooCommerce notifications only when WooCommerce is active.
 		if ( smsm_is_woocommerce_active() ) {
 			new Notifications\WooCommerce();
+			new Notifications\Stock();
 			new Checkout();
 		}
 

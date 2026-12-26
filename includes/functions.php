@@ -331,6 +331,46 @@ function smsm_get_notification_settings() {
 }
 
 /**
+ * Get the country used to format a national number when nothing else tells it.
+ *
+ * @since 2.2.0
+ * @return string Two-letter country code, or empty without WooCommerce.
+ */
+function smsm_get_default_country() {
+	return function_exists( 'WC' ) && WC()->countries ? WC()->countries->get_base_country() : '';
+}
+
+/**
+ * Split a list of phone numbers and remove duplicates.
+ *
+ * Numbers are separated by new lines, commas or semicolons, and by spaces before a + sign.
+ *
+ * @param string $text The list.
+ *
+ * @since 2.2.0
+ * @return string[]
+ */
+function smsm_parse_phone_list( $text ) {
+	$phones = preg_split( '/[\r\n,;]+|\s+(?=\+)/', (string) $text );
+
+	return array_values( array_unique( array_filter( array_map( 'trim', $phones ) ) ) );
+}
+
+/**
+ * Get the text of the test SMS.
+ *
+ * @since 2.2.0
+ * @return string
+ */
+function smsm_get_test_message() {
+	return sprintf(
+		/* translators: %s: site name */
+		__( 'This is a test SMS from %s. SMS Manager is working.', 'sms-manager' ),
+		smsm_to_plain_text( get_bloginfo( 'name' ) )
+	);
+}
+
+/**
  * Send an SMS.
  *
  * Messages are queued and sent in the background unless `immediate` is true. Every message is
