@@ -19,7 +19,7 @@ Every SMS that SMS Manager sends, or tries to send, is recorded under **SMS Mana
 | **Message** | The text sent, its number of SMS parts and, for failed SMS, the gateway's response. |
 | **Status** | See below. |
 | **Gateway** | The gateway that sent it, and the gateway's message ID. |
-| **Source** | What triggered it: an order status, an admin SMS, an order note, a login code, a test SMS or an SMS sent by hand. Order SMS link to the order. |
+| **Source** | What triggered it: an order status, an admin SMS, an order note, a stock or WordPress alert, a contact form, a login code, a test SMS, the REST API, WP-CLI or an SMS sent by hand. It links to the order, product, user or form. |
 
 ## Statuses
 
@@ -27,10 +27,23 @@ Every SMS that SMS Manager sends, or tries to send, is recorded under **SMS Mana
 |---|---|
 | **Queued** | Waiting to be sent in the background, or waiting for a retry. |
 | **Sent** | The gateway accepted the message. |
-| **Delivered** | The gateway confirmed delivery to the phone. Used for [WhatsApp](https://beautifulplugins.com/docs/sms-manager/gateways/#whatsapp) messages (**Pro**) and by integrations that receive delivery reports; accepted SMS stay **Sent**. |
-| **Failed** | The gateway refused it after every attempt, or the number was invalid. The error is shown under the message. |
+| **Delivered** | The gateway confirmed that the message reached the phone. See [Delivery reports](#delivery-reports). |
+| **Failed** | The gateway refused it after every attempt, reported later that it could not be delivered, or the number was invalid. The error is shown under the message. |
 | **Test** | Written by test mode, not sent. |
 | **Skipped** | Stopped before sending, for example by a developer filter. |
+
+## Delivery reports
+
+**Sent** only means that the gateway accepted the message. When the gateway reports what happened next, the entry changes to **Delivered** or **Failed**. An order SMS that was not delivered is also noted on the order.
+
+| Gateway | Setup |
+|---|---|
+| Twilio, Vonage, Plivo, Telnyx, Textlocal | Nothing to set up. The report address goes out with each message. |
+| Clickatell | Copy the address under **SMS Manager → Gateways → Clickatell → Delivery reports**, and paste it as the status callback URL of your integration in the Clickatell portal. |
+| WhatsApp (**Pro**) | See [WhatsApp](https://beautifulplugins.com/docs/sms-manager/gateways/#whatsapp). |
+| Custom HTTP gateway and the **Pro** regional gateways | No reports. Their messages stay **Sent**. |
+
+Each address is signed, so nobody else can change the log. Some networks never confirm delivery, and those messages stay **Sent**. Local sites without a public address get no reports.
 
 ## Filtering and searching
 
@@ -43,7 +56,7 @@ Choose how many entries a page shows under **Screen Options**.
 
 ## Resending and deleting
 
-Hover over an entry and click **Resend** to send the same message to the same number again through the active gateway. The resend is a new entry, so the original stays as it was. Click **Delete** to remove an entry, or tick several and use **Bulk actions**.
+Hover over an entry and click **Send again** to send the same message to the same number again through the active gateway. The resend is a new entry, so the original stays as it was. Click **Delete** to remove an entry, or tick several and use **Bulk actions**.
 
 > **Note:** Codes are masked in the log, so a login code can't be read or resent. The same goes for messages a developer marks as sensitive.
 

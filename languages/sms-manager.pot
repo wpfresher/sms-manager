@@ -2,25 +2,27 @@
 # This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMS Manager 2.1.1\n"
+"Project-Id-Version: SMS Manager 2.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/sms-manager\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T19:43:28+00:00\n"
+"POT-Creation-Date: 2026-12-26T18:03:41+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sms-manager\n"
 
 #. Plugin Name of the plugin
 #: sms-manager.php
-#: includes/Admin/Admin.php:92
-#: includes/Admin/Admin.php:93
+#: includes/Abilities.php:63
+#: includes/Admin/Admin.php:94
+#: includes/Admin/Admin.php:95
 #: includes/Admin/views/header.php:38
 #: includes/Admin/views/header.php:41
 #: includes/Privacy.php:231
+#: includes/SiteHealth.php:68
 msgid "SMS Manager"
 msgstr ""
 
@@ -44,38 +46,78 @@ msgstr ""
 msgid "https://beautifulplugins.com/"
 msgstr ""
 
-#: includes/Admin/Admin.php:101
+#: includes/Abilities.php:64
+msgid "The SMS gateway, the SMS log and test SMS."
+msgstr ""
+
+#: includes/Abilities.php:83
+msgid "Get the SMS status"
+msgstr ""
+
+#: includes/Abilities.php:84
+msgid "Returns whether SMS sending and test mode are on, the active gateway and whether it is set up, and the number of SMS per status in the last 30 days."
+msgstr ""
+
+#: includes/Abilities.php:104
+msgid "Get the SMS log"
+msgstr ""
+
+#: includes/Abilities.php:105
+msgid "Lists the SMS in the log, newest first, with the number, message, status and the error of the gateway. The numbers and messages are personal data."
+msgstr ""
+
+#: includes/Abilities.php:114
+#: includes/Rest/Controller.php:96
+msgid "Search in the number and the message."
+msgstr ""
+
+#: includes/Abilities.php:142
+#: includes/Admin/views/dashboard.php:84
+#: includes/Admin/views/gateways.php:104
+#: includes/SiteHealth.php:123
+msgid "Send a test SMS"
+msgstr ""
+
+#: includes/Abilities.php:143
+msgid "Sends the standard test SMS to one number, to check the gateway. The gateway may charge for it. In test mode it is only written to the log."
+msgstr ""
+
+#: includes/Abilities.php:148
+msgid "Phone number in international format, for example +447700900123."
+msgstr ""
+
+#: includes/Admin/Admin.php:103
 #: includes/Admin/views/dashboard.php:20
 #: includes/Admin/views/header.php:18
 msgid "Dashboard"
 msgstr ""
 
-#: includes/Admin/Admin.php:102
+#: includes/Admin/Admin.php:104
 #: includes/Admin/views/dashboard.php:59
 #: includes/Admin/views/header.php:19
-#: includes/Admin/views/notifications.php:27
+#: includes/Admin/views/notifications.php:22
 msgid "Notifications"
 msgstr ""
 
-#: includes/Admin/Admin.php:103
+#: includes/Admin/Admin.php:105
 #: includes/Admin/views/dashboard.php:54
 #: includes/Admin/views/gateways.php:20
 #: includes/Admin/views/header.php:20
 msgid "Gateways"
 msgstr ""
 
-#: includes/Admin/Admin.php:104
+#: includes/Admin/Admin.php:106
 #: includes/Admin/views/logs.php:16
 msgid "SMS Log"
 msgstr ""
 
-#: includes/Admin/Admin.php:104
+#: includes/Admin/Admin.php:106
 #: includes/Admin/views/header.php:21
 msgid "Logs"
 msgstr ""
 
-#: includes/Admin/Admin.php:105
-#: includes/Admin/Admin.php:259
+#: includes/Admin/Admin.php:107
+#: includes/Admin/Admin.php:271
 #: includes/Admin/views/dashboard.php:41
 #: includes/Admin/views/header.php:22
 #: includes/Admin/views/settings.php:20
@@ -84,94 +126,126 @@ msgid "Settings"
 msgstr ""
 
 #. translators: 1: number of characters, 2: number of SMS parts, 3: encoding name
-#: includes/Admin/Admin.php:172
+#: includes/Admin/Admin.php:174
 #, php-format
 msgid "%1$d characters · %2$d SMS · %3$s"
 msgstr ""
 
-#: includes/Admin/Admin.php:173
+#: includes/Admin/Admin.php:175
 msgid "GSM-7"
 msgstr ""
 
-#: includes/Admin/Admin.php:174
+#: includes/Admin/Admin.php:176
 msgid "Unicode"
 msgstr ""
 
-#: includes/Admin/Admin.php:175
+#: includes/Admin/Admin.php:177
 msgid "Sending…"
 msgstr ""
 
-#: includes/Admin/Admin.php:176
+#: includes/Admin/Admin.php:178
 msgid "Write a message first."
 msgstr ""
 
-#: includes/Admin/Admin.php:193
-msgid "Processing"
-msgstr ""
-
-#: includes/Admin/Admin.php:197
+#: includes/Admin/Admin.php:194
+#: includes/Admin/Admin.php:209
 msgid "Alex"
 msgstr ""
 
-#: includes/Admin/Admin.php:198
+#: includes/Admin/Admin.php:195
+#: includes/Admin/Admin.php:210
 msgid "Smith"
 msgstr ""
 
+#: includes/Admin/Admin.php:196
+msgid "Alex Smith"
+msgstr ""
+
 #: includes/Admin/Admin.php:200
+msgid "Coffee mug"
+msgstr ""
+
+#: includes/Admin/Admin.php:205
+msgid "Processing"
+msgstr ""
+
+#: includes/Admin/Admin.php:212
 msgid "Cash on delivery"
 msgstr ""
 
-#: includes/Admin/Admin.php:201
+#: includes/Admin/Admin.php:213
 msgid "Flat rate"
 msgstr ""
 
-#: includes/Admin/Admin.php:203
+#: includes/Admin/Admin.php:215
 msgid "Your parcel is on its way."
 msgstr ""
 
-#: includes/Admin/Admin.php:229
+#: includes/Admin/Admin.php:241
 msgid "Test mode is on."
 msgstr ""
 
-#: includes/Admin/Admin.php:230
+#: includes/Admin/Admin.php:242
 msgid "Messages are written to the SMS log and are not sent."
 msgstr ""
 
-#: includes/Admin/Admin.php:232
+#: includes/Admin/Admin.php:244
 msgid "Turn it off"
 msgstr ""
 
-#: includes/Admin/Admin.php:239
+#: includes/Admin/Admin.php:251
+#: includes/Integrations/views/contact-form-7.php:27
 msgid "SMS sending is turned off, so no automatic SMS are sent."
 msgstr ""
 
-#: includes/Admin/Admin.php:241
+#: includes/Admin/Admin.php:253
+#: includes/Integrations/views/contact-form-7.php:27
 msgid "Turn it on"
 msgstr ""
 
-#: includes/Admin/Admin.php:377
+#: includes/Admin/Admin.php:358
+msgid "Customer SMS"
+msgstr ""
+
+#: includes/Admin/Admin.php:359
+msgid "Admin SMS"
+msgstr ""
+
+#: includes/Admin/Admin.php:360
+msgid "Order notes"
+msgstr ""
+
+#: includes/Admin/Admin.php:361
+msgid "Stock"
+msgstr ""
+
+#: includes/Admin/Admin.php:365
+msgid "WordPress"
+msgstr ""
+
+#: includes/Admin/Admin.php:432
 msgid "General"
 msgstr ""
 
-#: includes/Admin/Admin.php:485
+#: includes/Admin/Admin.php:540
 msgid "Saved. Leave blank to keep."
 msgstr ""
 
-#: includes/Admin/Admin.php:494
+#: includes/Admin/Admin.php:549
 msgid "Saved and encrypted. Leave blank to keep it, or enter a new value to replace it."
 msgstr ""
 
-#: includes/Admin/Admin.php:494
+#: includes/Admin/Admin.php:549
 msgid "Stored encrypted."
 msgstr ""
 
-#: includes/Admin/Admin.php:512
+#: includes/Admin/Admin.php:567
 #: includes/Admin/Wizard.php:110
 msgid "You do not have permission to access this page."
 msgstr ""
 
-#: includes/Admin/Admin.php:526
-#: includes/Admin/Admin.php:813
+#: includes/Admin/Admin.php:581
+#: includes/Admin/Admin.php:893
 #: includes/Admin/LoginSettings.php:106
 #: includes/Admin/ReviewNotice.php:105
 #: includes/Admin/SaleNotice.php:157
@@ -180,61 +254,59 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: includes/Admin/Admin.php:583
+#: includes/Admin/Admin.php:638
 #: includes/Admin/LoginSettings.php:121
 msgid "Settings saved."
 msgstr ""
 
 #. translators: %s: gateway name
-#: includes/Admin/Admin.php:672
+#: includes/Admin/Admin.php:727
 #, php-format
 msgid "Gateways saved, but %s is missing required settings."
 msgstr ""
 
-#: includes/Admin/Admin.php:679
+#: includes/Admin/Admin.php:734
 msgid "Gateways saved. Send a test SMS to check the connection."
 msgstr ""
 
+#: includes/Admin/Admin.php:752
+msgid "Nothing was saved. Try again."
+msgstr ""
+
 #. translators: %s: comma separated phone numbers
-#: includes/Admin/Admin.php:742
+#: includes/Admin/Admin.php:826
 #, php-format
 msgid "Notifications saved. These numbers are not valid international numbers and were removed: %s"
 msgstr ""
 
-#: includes/Admin/Admin.php:749
+#: includes/Admin/Admin.php:833
 msgid "Notifications saved."
 msgstr ""
 
-#. translators: %s: site name
-#: includes/Admin/Admin.php:765
-#, php-format
-msgid "This is a test SMS from %s. SMS Manager is working."
-msgstr ""
-
 #. translators: %s: error message
-#: includes/Admin/Admin.php:790
+#: includes/Admin/Admin.php:870
 #, php-format
 msgid "The test SMS was not sent: %s"
 msgstr ""
 
-#: includes/Admin/Admin.php:800
+#: includes/Admin/Admin.php:880
 msgid "Test mode is on, so the SMS was written to the log and not sent."
 msgstr ""
 
-#: includes/Admin/Admin.php:801
+#: includes/Admin/Admin.php:881
 msgid "Test SMS sent. Check your phone, and the SMS log for the details."
 msgstr ""
 
-#: includes/Admin/Admin.php:819
+#: includes/Admin/Admin.php:899
 msgid "The link you followed has expired."
 msgstr ""
 
-#: includes/Admin/Admin.php:833
+#: includes/Admin/Admin.php:913
 msgid "Select at least one SMS."
 msgstr ""
 
 #. translators: %d: number of messages
-#: includes/Admin/Admin.php:842
+#: includes/Admin/Admin.php:922
 #, php-format
 msgid "%d SMS deleted from the log."
 msgid_plural "%d SMS deleted from the log."
@@ -242,14 +314,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of messages
-#: includes/Admin/Admin.php:868
+#: includes/Admin/Admin.php:948
 #, php-format
 msgid "%d SMS sent again."
 msgid_plural "%d SMS sent again."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Admin/Admin.php:874
+#: includes/Admin/Admin.php:954
 msgid "Choose an action."
 msgstr ""
 
@@ -266,9 +338,10 @@ msgstr ""
 
 #: includes/Admin/ListTables/LogsTable.php:60
 #: includes/Admin/OrderMetabox.php:107
+#: includes/Admin/views/alerts.php:50
 #: includes/Admin/views/dashboard.php:95
-#: includes/Admin/views/notifications.php:67
-#: includes/Admin/views/notifications.php:96
+#: includes/Admin/views/notifications.php:64
+#: includes/Admin/views/notifications.php:93
 #: includes/Admin/views/settings-login.php:116
 #: includes/Privacy.php:163
 msgid "Message"
@@ -372,43 +445,77 @@ msgstr ""
 msgid "Order #%s"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:365
+#: includes/Admin/ListTables/LogsTable.php:379
 #: includes/Admin/Wizard.php:97
 msgid "Test SMS"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:366
+#: includes/Admin/ListTables/LogsTable.php:380
 msgid "Sent by hand"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:367
+#: includes/Admin/ListTables/LogsTable.php:381
 msgid "Order note"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:368
+#: includes/Admin/ListTables/LogsTable.php:382
 msgid "Login code"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:369
+#: includes/Admin/ListTables/LogsTable.php:383
 msgid "Password reset code"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:370
+#: includes/Admin/ListTables/LogsTable.php:384
 msgid "Registration code"
 msgstr ""
 
-#: includes/Admin/ListTables/LogsTable.php:371
+#: includes/Admin/ListTables/LogsTable.php:385
 msgid "Phone number check"
 msgstr ""
 
+#: includes/Admin/ListTables/LogsTable.php:386
+msgid "New user"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:387
+msgid "Welcome SMS"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:388
+#: includes/Notifications/Stock.php:34
+msgid "Low stock"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:389
+#: includes/Notifications/Stock.php:40
+msgid "Out of stock"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:390
+msgid "Contact form"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:391
+msgid "Contact form, to the visitor"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:392
+msgid "REST API"
+msgstr ""
+
+#: includes/Admin/ListTables/LogsTable.php:393
+msgid "WP-CLI"
+msgstr ""
+
 #. translators: %s: order status
-#: includes/Admin/ListTables/LogsTable.php:384
+#: includes/Admin/ListTables/LogsTable.php:406
 #, php-format
 msgid "Admin: %s"
 msgstr ""
 
 #. translators: %s: order status
-#: includes/Admin/ListTables/LogsTable.php:386
+#: includes/Admin/ListTables/LogsTable.php:408
 #, php-format
 msgid "Order: %s"
 msgstr ""
@@ -592,6 +699,28 @@ msgstr ""
 msgid "Want a different message for cash on delivery, local pickup, a product category or big orders? Pro adds conditional templates for each status."
 msgstr ""
 
+#: includes/Admin/views/alerts.php:29
+msgid "Send to"
+msgstr ""
+
+#: includes/Admin/views/alerts.php:34
+msgid "One number per line, in international format."
+msgstr ""
+
+#. translators: %s: phone numbers
+#: includes/Admin/views/alerts.php:38
+#, php-format
+msgid "Leave it empty to use the admin phone numbers: %s"
+msgstr ""
+
+#: includes/Admin/views/alerts.php:40
+msgid "Leave it empty to use the admin phone numbers from the Admin SMS tab. There are none yet."
+msgstr ""
+
+#: includes/Admin/views/alerts.php:42
+msgid "Without a number, this SMS is not sent."
+msgstr ""
+
 #: includes/Admin/views/dashboard.php:22
 msgid "An overview of the SMS sent in the last 30 days."
 msgstr ""
@@ -657,11 +786,6 @@ msgstr ""
 msgid "Run the setup wizard"
 msgstr ""
 
-#: includes/Admin/views/dashboard.php:84
-#: includes/Admin/views/gateways.php:82
-msgid "Send a test SMS"
-msgstr ""
-
 #: includes/Admin/views/dashboard.php:90
 msgid "Latest messages"
 msgstr ""
@@ -694,11 +818,35 @@ msgstr ""
 msgid "Open the provider console"
 msgstr ""
 
-#: includes/Admin/views/gateways.php:78
+#: includes/Admin/views/gateways.php:67
+msgid "Delivery reports"
+msgstr ""
+
+#. translators: %s: gateway name
+#: includes/Admin/views/gateways.php:72
+#, php-format
+msgid "To see in the SMS log whether a message was delivered, paste this address as the status callback URL of your integration in %s. Keep it private."
+msgstr ""
+
+#: includes/Admin/views/gateways.php:75
+msgid "Address for the delivery reports"
+msgstr ""
+
+#. translators: %s: gateway name
+#: includes/Admin/views/gateways.php:80
+#, php-format
+msgid "%s tells your site when a message is delivered or fails, and the SMS log shows it. There is nothing to set up."
+msgstr ""
+
+#: includes/Admin/views/gateways.php:85
+msgid "The gateway cannot reach this site, because it has no public address. Messages are sent, but they stay on \"Sent\" in the log."
+msgstr ""
+
+#: includes/Admin/views/gateways.php:100
 msgid "Save gateways"
 msgstr ""
 
-#: includes/Admin/views/gateways.php:83
+#: includes/Admin/views/gateways.php:105
 msgid "Save your gateway first. The test uses the saved settings, and the result appears here and in the SMS log."
 msgstr ""
 
@@ -730,74 +878,62 @@ msgstr[1] ""
 msgid "Search SMS"
 msgstr ""
 
-#: includes/Admin/views/notifications.php:20
-msgid "Customer SMS"
-msgstr ""
-
-#: includes/Admin/views/notifications.php:21
-msgid "Admin SMS"
-msgstr ""
-
-#: includes/Admin/views/notifications.php:22
-msgid "Order notes"
+#: includes/Admin/views/notifications.php:23
+msgid "Choose which events send an SMS, and what each message says."
 msgstr ""
 
 #: includes/Admin/views/notifications.php:28
-msgid "Choose which order updates send an SMS, and what each message says."
+msgid "Order and stock SMS need WooCommerce. Install and activate WooCommerce to set them up."
 msgstr ""
 
-#: includes/Admin/views/notifications.php:33
-msgid "Order SMS need WooCommerce. Install and activate WooCommerce to set them up."
-msgstr ""
-
-#: includes/Admin/views/notifications.php:47
+#: includes/Admin/views/notifications.php:42
 msgid "Merge tags"
 msgstr ""
 
-#: includes/Admin/views/notifications.php:48
+#: includes/Admin/views/notifications.php:43
 msgid "Insert a merge tag:"
 msgstr ""
 
-#: includes/Admin/views/notifications.php:61
+#: includes/Admin/views/notifications.php:58
 msgid "Customer note SMS"
 msgstr ""
 
-#: includes/Admin/views/notifications.php:63
+#: includes/Admin/views/notifications.php:60
 msgid "Text the customer when you add a note to customer on an order."
 msgstr ""
 
-#: includes/Admin/views/notifications.php:72
+#: includes/Admin/views/notifications.php:69
 msgid "{customer_note} is replaced with the note text."
 msgstr ""
 
-#: includes/Admin/views/notifications.php:80
+#: includes/Admin/views/notifications.php:77
 msgid "Admin phone numbers"
 msgstr ""
 
-#: includes/Admin/views/notifications.php:83
+#: includes/Admin/views/notifications.php:80
 msgid "One number per line, in international format. Every number gets the admin SMS turned on below."
 msgstr ""
 
-#: includes/Admin/views/notifications.php:88
+#: includes/Admin/views/notifications.php:85
 msgid "Choose which order statuses text the customer's billing phone, and what each message says."
 msgstr ""
 
-#: includes/Admin/views/notifications.php:94
+#: includes/Admin/views/notifications.php:91
 msgid "Send"
 msgstr ""
 
-#: includes/Admin/views/notifications.php:95
-#: includes/Notifications/WooCommerce.php:147
+#: includes/Admin/views/notifications.php:92
+#: includes/Notifications/WooCommerce.php:148
 msgid "Order status"
 msgstr ""
 
 #. translators: %s: order status
-#: includes/Admin/views/notifications.php:114
+#: includes/Admin/views/notifications.php:111
 #, php-format
 msgid "Message for %s"
 msgstr ""
 
-#: includes/Admin/views/notifications.php:138
+#: includes/Admin/views/notifications.php:135
 msgid "Save notifications"
 msgstr ""
 
@@ -1288,6 +1424,12 @@ msgstr ""
 msgid "Your order#{order_number} is {order_status}. Thank you for shopping with us."
 msgstr ""
 
+#. translators: %s: site name
+#: includes/functions.php:368
+#, php-format
+msgid "This is a test SMS from %s. SMS Manager is working."
+msgstr ""
+
 #: includes/Gateways/Clickatell.php:40
 msgid "Global SMS through the Clickatell Platform HTTP API."
 msgstr ""
@@ -1385,22 +1527,32 @@ msgstr ""
 msgid "The API URL must start with https://."
 msgstr ""
 
-#: includes/Gateways/Gateway.php:80
+#: includes/Gateways/Gateway.php:82
 msgid "Global"
 msgstr ""
 
-#: includes/Gateways/Gateway.php:253
+#: includes/Gateways/Gateway.php:151
+msgid "Not delivered"
+msgstr ""
+
+#. translators: %s: status word of the gateway, for example undelivered
+#: includes/Gateways/Gateway.php:177
+#, php-format
+msgid "Not delivered: %s"
+msgstr ""
+
+#: includes/Gateways/Gateway.php:341
 msgid "Unknown error."
 msgstr ""
 
 #. translators: 1: gateway name, 2: error message
-#: includes/Gateways/Gateway.php:260
+#: includes/Gateways/Gateway.php:348
 #, php-format
 msgid "%1$s: %2$s"
 msgstr ""
 
 #. translators: 1: gateway name, 2: error message, 3: error code
-#: includes/Gateways/Gateway.php:266
+#: includes/Gateways/Gateway.php:354
 #, php-format
 msgid "%1$s: %2$s (code %3$s)"
 msgstr ""
@@ -1486,6 +1638,22 @@ msgstr ""
 msgid "Your approved sender name, for example TXTLCL. In India it must match your DLT registration."
 msgstr ""
 
+#: includes/Gateways/Textlocal.php:167
+msgid "Undelivered"
+msgstr ""
+
+#: includes/Gateways/Textlocal.php:168
+msgid "Invalid number"
+msgstr ""
+
+#: includes/Gateways/Textlocal.php:169
+msgid "Expired"
+msgstr ""
+
+#: includes/Gateways/Textlocal.php:170
+msgid "Blocked, for example by the Do Not Disturb register"
+msgstr ""
+
 #: includes/Gateways/Twilio.php:40
 msgid "Global SMS through your Twilio account. Send from a Twilio number or a Messaging Service."
 msgstr ""
@@ -1520,6 +1688,65 @@ msgstr ""
 
 #: includes/Gateways/Vonage.php:80
 msgid "A Vonage virtual number or an alphanumeric sender ID (up to 11 characters, where allowed)."
+msgstr ""
+
+#: includes/Integrations/ContactForm7.php:98
+#: includes/Integrations/views/contact-form-7.php:15
+msgid "SMS"
+msgstr ""
+
+#. translators: %s: list of mail tags
+#: includes/Integrations/views/contact-form-7.php:21
+#, php-format
+msgid "SMS Manager texts these messages when the form is sent. You can use these mail tags: %s"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:32
+msgid "SMS to you"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:33
+msgid "Text me when someone sends this form"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:36
+msgid "Your phone numbers"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:39
+msgid "One number per line, in international format. Leave it empty to use the admin phone numbers of SMS Manager."
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:43
+msgid "Message to you"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:47
+msgid "SMS to the visitor"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:48
+msgid "Text the person who sent this form"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:51
+msgid "Phone field"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:54
+msgid "Choose a field"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:59
+msgid "The field of the form that holds the visitor's number. Save the form after adding a field to see it here."
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:63
+msgid "Message to the visitor"
+msgstr ""
+
+#: includes/Integrations/views/contact-form-7.php:66
+msgid "Anyone can type any number here, so a form texts up to 30 visitors per hour, and each number once in 10 minutes. Links typed by the visitor are removed."
 msgstr ""
 
 #: includes/Login/Form.php:141
@@ -1764,136 +1991,224 @@ msgstr ""
 msgid "Skipped"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:63
-msgid "Hi {billing_first_name}, we received order #{order_number}. It is waiting for payment."
+#: includes/Notifications/Stock.php:35
+msgid "When an order takes a product down to its low stock threshold."
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:65
-msgid "Hi {billing_first_name}, thank you for order #{order_number} ({order_total}). We are getting it ready."
+#: includes/Notifications/Stock.php:36
+msgid "Low stock: {product_name} has {stock_quantity} left."
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:67
-msgid "Hi {billing_first_name}, order #{order_number} is on hold. We will be in touch soon."
+#: includes/Notifications/Stock.php:41
+msgid "When an order takes the last of a product."
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:71
-msgid "Order #{order_number} from {site_name} has been cancelled."
+#: includes/Notifications/Stock.php:42
+msgid "Out of stock: {product_name}."
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:73
-msgid "Order #{order_number} from {site_name} has been refunded."
+#: includes/Notifications/Stock.php:56
+msgid "Product name, with the variation"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:75
-msgid "Payment for order #{order_number} failed. Please try again or contact {site_name}."
+#: includes/Notifications/Stock.php:57
+msgid "SKU"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:77
-msgid "Your order #{order_number} from {site_name} is now {order_status}."
+#: includes/Notifications/Stock.php:58
+msgid "Number left in stock"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:91
-msgid "New order #{order_number} from {billing_first_name} {billing_last_name}: {order_total}."
+#: includes/Notifications/Stock.php:59
+msgid "Link to the product"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:94
-msgid "Order #{order_number} is now {order_status}."
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:104
-msgid "Update on order #{order_number}: {customer_note}"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:146
-msgid "Order number"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:148
-msgid "Total with currency"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:149
-msgid "Total without currency"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:150
-msgid "Order date"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:151
-msgid "First name"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:152
-msgid "Last name"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:153
-msgid "Billing phone"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:154
-msgid "Payment method"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:155
-msgid "Shipping method"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:156
-msgid "Number of items"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:157
-msgid "Customer note (note SMS only)"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:158
-msgid "Link to the order in My Account"
-msgstr ""
-
-#: includes/Notifications/WooCommerce.php:159
+#: includes/Notifications/Stock.php:60
+#: includes/Notifications/WooCommerce.php:160
 msgid "Store name"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:160
+#: includes/Notifications/Stock.php:61
+#: includes/Notifications/WooCommerce.php:161
 msgid "Store URL"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:386
+#: includes/Notifications/WooCommerce.php:64
+msgid "Hi {billing_first_name}, we received order #{order_number}. It is waiting for payment."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:66
+msgid "Hi {billing_first_name}, thank you for order #{order_number} ({order_total}). We are getting it ready."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:68
+msgid "Hi {billing_first_name}, order #{order_number} is on hold. We will be in touch soon."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:72
+msgid "Order #{order_number} from {site_name} has been cancelled."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:74
+msgid "Order #{order_number} from {site_name} has been refunded."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:76
+msgid "Payment for order #{order_number} failed. Please try again or contact {site_name}."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:78
+msgid "Your order #{order_number} from {site_name} is now {order_status}."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:92
+msgid "New order #{order_number} from {billing_first_name} {billing_last_name}: {order_total}."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:95
+msgid "Order #{order_number} is now {order_status}."
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:105
+msgid "Update on order #{order_number}: {customer_note}"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:147
+msgid "Order number"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:149
+msgid "Total with currency"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:150
+msgid "Total without currency"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:151
+msgid "Order date"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:152
+msgid "First name"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:153
+#: includes/Notifications/WordPress.php:68
+msgid "Last name"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:154
+msgid "Billing phone"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:155
+msgid "Payment method"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:156
+msgid "Shipping method"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:157
+msgid "Number of items"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:158
+msgid "Customer note (note SMS only)"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:159
+msgid "Link to the order in My Account"
+msgstr ""
+
+#: includes/Notifications/WooCommerce.php:387
 msgid "The order has no billing phone number."
 msgstr ""
 
 #. translators: %s: error message
-#: includes/Notifications/WooCommerce.php:411
+#: includes/Notifications/WooCommerce.php:412
 #, php-format
 msgid "SMS not sent: %s"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:429
+#: includes/Notifications/WooCommerce.php:430
 msgid "Send order SMS to customer"
 msgstr ""
 
 #. translators: %s: error message
-#: includes/Notifications/WooCommerce.php:449
+#: includes/Notifications/WooCommerce.php:450
 #, php-format
 msgid "SMS was not sent: %s"
 msgstr ""
 
-#: includes/Notifications/WooCommerce.php:455
+#: includes/Notifications/WooCommerce.php:456
 msgid "SMS sent to the customer."
 msgstr ""
 
 #. translators: 1: phone number, 2: gateway name
-#: includes/Notifications/WooCommerce.php:476
+#: includes/Notifications/WooCommerce.php:477
 #, php-format
 msgid "SMS sent to %1$s via %2$s."
 msgstr ""
 
 #. translators: 1: phone number, 2: error message
-#: includes/Notifications/WooCommerce.php:501
+#: includes/Notifications/WooCommerce.php:519
 #, php-format
 msgid "SMS to %1$s failed: %2$s"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:45
+msgid "New user, to the admins"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:46
+msgid "Text you when someone registers or an account is created. Imports don't send SMS."
+msgstr ""
+
+#: includes/Notifications/WordPress.php:47
+msgid "New user on {site_name}: {display_name} ({user_email})."
+msgstr ""
+
+#: includes/Notifications/WordPress.php:51
+msgid "Welcome SMS, to the new user"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:52
+msgid "Text the new user a minute after the account is created, when it has a login number or a billing phone."
+msgstr ""
+
+#: includes/Notifications/WordPress.php:53
+msgid "Hi {first_name}, welcome to {site_name}!"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:67
+msgid "First name, or the display name"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:69
+msgid "Display name"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:70
+msgid "Username"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:71
+#: templates/login/form.php:85
+msgid "Email address"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:72
+msgid "Role"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:73
+msgid "Site name"
+msgstr ""
+
+#: includes/Notifications/WordPress.php:74
+msgid "Site URL"
 msgstr ""
 
 #: includes/Privacy.php:47
@@ -1919,6 +2234,39 @@ msgstr ""
 
 #: includes/Privacy.php:228
 msgid "The form that sends codes is protected by Cloudflare Turnstile, which processes your IP address and browser details to tell people and bots apart."
+msgstr ""
+
+#: includes/Rest/Controller.php:43
+msgid "Phone number, in international format or national with a country."
+msgstr ""
+
+#: includes/Rest/Controller.php:50
+msgid "The message."
+msgstr ""
+
+#: includes/Rest/Controller.php:57
+msgid "Two-letter country code of a national number."
+msgstr ""
+
+#: includes/Rest/Controller.php:63
+msgid "Gateway ID, to use another gateway than the active one."
+msgstr ""
+
+#: includes/Rest/Controller.php:69
+msgid "Queue the SMS instead of sending it now."
+msgstr ""
+
+#: includes/Rest/Controller.php:137
+msgid "Date in the site's time zone, YYYY-MM-DD."
+msgstr ""
+
+#: includes/Rest/Controller.php:166
+msgid "There is no gateway with this ID."
+msgstr ""
+
+#: includes/Rest/Controller.php:223
+#: includes/Sender.php:291
+msgid "The SMS was not found."
 msgstr ""
 
 #: includes/Sender.php:54
@@ -1961,12 +2309,142 @@ msgstr ""
 msgid "%s is missing required settings."
 msgstr ""
 
-#: includes/Sender.php:291
-msgid "The SMS was not found."
-msgstr ""
-
 #: includes/Sender.php:295
 msgid "Messages with a code cannot be sent again."
+msgstr ""
+
+#: includes/SiteHealth.php:35
+msgid "SMS gateway"
+msgstr ""
+
+#: includes/SiteHealth.php:39
+msgid "SMS background sending"
+msgstr ""
+
+#: includes/SiteHealth.php:43
+msgid "HTTPS for SMS delivery reports"
+msgstr ""
+
+#: includes/SiteHealth.php:88
+msgid "SMS sending is turned off"
+msgstr ""
+
+#: includes/SiteHealth.php:88
+msgid "No automatic SMS are sent, so the gateway is not checked."
+msgstr ""
+
+#: includes/SiteHealth.php:88
+#: includes/SiteHealth.php:144
+#: includes/SiteHealth.php:149
+msgid "Open the settings"
+msgstr ""
+
+#: includes/SiteHealth.php:92
+msgid "SMS are not sent because test mode is on"
+msgstr ""
+
+#: includes/SiteHealth.php:92
+msgid "Every SMS is written to the log instead of being sent. Turn test mode off when your messages are ready."
+msgstr ""
+
+#: includes/SiteHealth.php:92
+msgid "Open the gateways"
+msgstr ""
+
+#: includes/SiteHealth.php:96
+msgid "SMS cannot be sent because no gateway is set up"
+msgstr ""
+
+#: includes/SiteHealth.php:96
+msgid "SMS sending is on, but there is no gateway, or it is missing required settings."
+msgstr ""
+
+#: includes/SiteHealth.php:96
+msgid "Set up a gateway"
+msgstr ""
+
+#. translators: %s: gateway name
+#: includes/SiteHealth.php:108
+#, php-format
+msgid "Many SMS through %s failed in the last 24 hours"
+msgstr ""
+
+#. translators: 1: number of failed SMS, 2: number of sent SMS
+#: includes/SiteHealth.php:110
+#, php-format
+msgid "Failed: %1$s. Sent: %2$s. The log shows the reason the gateway gave for each SMS."
+msgstr ""
+
+#: includes/SiteHealth.php:112
+msgid "Open the SMS log"
+msgstr ""
+
+#. translators: %s: gateway name
+#: includes/SiteHealth.php:120
+#, php-format
+msgid "SMS are sent through %s"
+msgstr ""
+
+#: includes/SiteHealth.php:121
+msgid "The gateway accepted SMS in the last 24 hours."
+msgstr ""
+
+#: includes/SiteHealth.php:121
+msgid "The gateway is set up. No SMS were sent in the last 24 hours, so send a test SMS to check the connection."
+msgstr ""
+
+#: includes/SiteHealth.php:140
+msgid "SMS are waiting in the queue for more than an hour"
+msgstr ""
+
+#. translators: %s: number of SMS
+#: includes/SiteHealth.php:142
+#, php-format
+msgid "Waiting: %s. Background SMS are sent by WP-Cron, which runs when the site gets visits. On a quiet site, or with WP-Cron turned off, set up a server cron job, or turn off background sending."
+msgstr ""
+
+#: includes/SiteHealth.php:149
+msgid "SMS are not sent in the background"
+msgstr ""
+
+#: includes/SiteHealth.php:149
+msgid "Checkout and order updates wait for the gateway, and failed SMS are not sent again."
+msgstr ""
+
+#: includes/SiteHealth.php:155
+msgid "SMS are sent in the background"
+msgstr ""
+
+#: includes/SiteHealth.php:157
+msgid "Action Scheduler sends the SMS, and no SMS is stuck in the queue."
+msgstr ""
+
+#: includes/SiteHealth.php:158
+msgid "WP-Cron sends the SMS, and no SMS is stuck in the queue. With WooCommerce, Action Scheduler does this more reliably."
+msgstr ""
+
+#: includes/SiteHealth.php:170
+msgid "SMS delivery reports are not sent over HTTPS"
+msgstr ""
+
+#: includes/SiteHealth.php:170
+msgid "Your site address does not use HTTPS, so reports from the gateway are not encrypted, and some gateways refuse to send them."
+msgstr ""
+
+#: includes/SiteHealth.php:174
+msgid "SMS delivery reports are off"
+msgstr ""
+
+#: includes/SiteHealth.php:174
+msgid "This site has no public address, or a filter turned the reports off. SMS stay on \"Sent\" in the log."
+msgstr ""
+
+#: includes/SiteHealth.php:177
+msgid "SMS gateways can send delivery reports over HTTPS"
+msgstr ""
+
+#: includes/SiteHealth.php:177
+msgid "The log shows whether an SMS was delivered when the gateway supports it."
 msgstr ""
 
 #: templates/login/form.php:34
@@ -2009,10 +2487,6 @@ msgstr ""
 
 #: templates/login/form.php:81
 msgid "First name (optional)"
-msgstr ""
-
-#: templates/login/form.php:85
-msgid "Email address"
 msgstr ""
 
 #: templates/login/form.php:89

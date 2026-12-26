@@ -130,6 +130,46 @@ class Logs {
 	}
 
 	/**
+	 * Set the status of a queued row. A delivery report that came first is kept.
+	 *
+	 * @param int    $id     The row ID.
+	 * @param string $status The status.
+	 *
+	 * @since 2.2.0
+	 * @return void
+	 */
+	public static function finish_queued( $id, $status ) {
+		global $wpdb;
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table, no WP API.
+		$wpdb->update(
+			self::table(),
+			array( 'status' => $status ),
+			array(
+				'id'     => absint( $id ),
+				'status' => 'queued',
+			)
+		);
+	}
+
+	/**
+	 * Count the messages that have waited in the queue for longer than some time.
+	 *
+	 * @param int $seconds The time. Messages waiting for a retry count from their last attempt.
+	 *
+	 * @since 2.2.0
+	 * @return int
+	 */
+	public static function count_waiting( $seconds ) {
+		global $wpdb;
+
+		$before = gmdate( 'Y-m-d H:i:s', time() - absint( $seconds ) );
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table, no WP API.
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE status = %s AND updated_at < %s', self::table(), 'queued', $before ) );
+	}
+
+	/**
 	 * Get a log row.
 	 *
 	 * @param int $id The row ID.

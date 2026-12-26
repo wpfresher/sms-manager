@@ -41,6 +41,9 @@ foreach ( $smsm_options as $smsm_option ) {
 	delete_option( $smsm_option );
 }
 
+// SMS settings of the Contact Form 7 forms.
+delete_post_meta_by_key( '_smsm_sms' );
+
 delete_transient( 'smsm_setup_redirect' );
 delete_transient( 'smsm_otp_alert' );
 delete_transient( 'smsm_test_codes' );
@@ -51,6 +54,7 @@ foreach ( array( 'smsm_test_phone', 'smsm_dismissed_upsells', 'smsm_review_notic
 
 wp_clear_scheduled_hook( 'smsm_purge_logs' );
 wp_unschedule_hook( 'smsm_send_queued_sms' );
+wp_unschedule_hook( 'smsm_send_welcome_sms' );
 
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
 	as_unschedule_all_actions( '', array(), 'sms-manager' );

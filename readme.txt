@@ -4,7 +4,7 @@ Tags: sms, woocommerce sms, sms notifications, otp login, twilio
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,7 @@ Need a local provider in Africa, the Middle East, India, Bangladesh or the Phili
 * **A text for every order status.** Pending, processing, on hold, completed, cancelled, refunded, failed, and custom statuses added by other plugins. Each status has its own message and its own on/off switch.
 * **Admin SMS alerts.** Get a text on one or more numbers when a new order arrives, or when an order reaches any status you pick.
 * **Customer note SMS.** When you add a note to the customer on an order, it can go out by SMS too.
+* **Stock alerts.** Get a text when a product is low in stock or sold out.
 * **Send an SMS from the order screen.** Text a customer by hand from a template or a free message, and see every SMS already sent for that order.
 * **15 merge tags** to personalise each message, including `{billing_first_name}`, `{order_number}`, `{order_total}`, `{order_status}`, `{payment_method}`, `{shipping_method}` and `{view_order_url}`.
 * **SMS counter and live preview.** See the character count, how many SMS parts a message uses and when emoji or non-Latin letters switch it to Unicode, before you save.
@@ -63,7 +64,13 @@ Let people log in with a one-time code sent to their phone, through your own SMS
 
 = SMS for any WordPress site =
 
-The gateways, test mode, the SMS log and the sending queue all work without WooCommerce. You can send a test SMS from the dashboard to check your gateway, and themes and plugins can send their own messages with one function:
+The gateways, test mode, the SMS log and the sending queue all work without WooCommerce.
+
+* **New user alerts:** a text to you when someone registers, and a welcome SMS to the new user.
+* **Contact Form 7:** choose per form to text yourself, the visitor or both, with the form's fields in the message.
+* **REST API and WP-CLI:** send SMS and read the log from your own tools with `wp sms send`, `wp sms test` and `wp sms logs`.
+
+Themes and plugins can send their own messages with one function:
 
 `smsm_send_sms( '+447700900123', 'Your appointment is confirmed for 3pm.' );`
 
@@ -78,6 +85,7 @@ Every message sent this way gets the same retries, formatting and logging as ord
 = SMS log =
 
 * Every SMS with its date, number, message, status, gateway, message ID and the gateway's error if it failed.
+* Delivery reports from Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal: the log shows whether the SMS reached the phone.
 * Filter by status, gateway and date, search by number or text, and resend or delete messages.
 * Old entries are cleaned up automatically after 7, 14 or 30 days.
 
@@ -131,7 +139,7 @@ Yes. Turn on **Test mode** in the setup wizard or under **SMS Manager > Gateways
 
 = Does it work without WooCommerce? =
 
-Yes. The gateways, test mode, the SMS log and the `smsm_send_sms()` function work on any WordPress site. The order notifications need WooCommerce 8.9 or later.
+Yes. The gateways, test mode, phone login, new user alerts, Contact Form 7 messages, the SMS log and the `smsm_send_sms()` function work on any WordPress site. The order and stock notifications need WooCommerce 8.9 or later.
 
 = Can customers log in with their phone number? =
 
@@ -145,9 +153,17 @@ Codes go only to numbers in the countries you allow, which is your own country u
 
 Yes. Turn on the checkbox under **SMS Manager > Settings > Checkout**. Customers who leave it empty get no automatic order SMS.
 
+= Can I see if an SMS was delivered? =
+
+Yes, with Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal. The gateway calls a signed address on your site when a message is delivered or fails, and the log is updated. There is nothing to set up, except for Clickatell, where you paste the address shown under **SMS Manager > Gateways** in its portal.
+
+= Can AI agents use SMS Manager? =
+
+On WordPress 6.9 or later, SMS Manager registers three abilities for AI agents: check the SMS status, read the SMS log and send a test SMS. An agent needs a connector plugin and an administrator's permissions, and it cannot send other messages.
+
 = Does the plugin use other external services? =
 
-Your messages and the phone numbers they go to are sent to the SMS gateway you set up. If you enter Cloudflare Turnstile keys, the login form loads a script from challenges.cloudflare.com, and your site sends Cloudflare the visitor's answer to check it. Turnstile is off by default. See Cloudflare's [terms](https://www.cloudflare.com/website-terms/) and [privacy policy](https://www.cloudflare.com/privacypolicy/).
+Your messages and the phone numbers they go to are sent to the SMS gateway you set up, with an address on your site for the delivery report. If you enter Cloudflare Turnstile keys, the login form loads a script from challenges.cloudflare.com, and your site sends Cloudflare the visitor's answer to check it. Turnstile is off by default. See Cloudflare's [terms](https://www.cloudflare.com/website-terms/) and [privacy policy](https://www.cloudflare.com/privacypolicy/).
 
 = Can I send SMS from my own theme or plugin? =
 
@@ -210,6 +226,17 @@ Your settings and the SMS log are kept, in case you reinstall. To remove everyth
 6. Send SMS box on the WooCommerce order screen.
 
 == Changelog ==
+= 2.2.0 =
+* New - Delivery reports: the log shows whether an SMS was delivered, for Twilio, Vonage, Plivo, Clickatell, Telnyx and Textlocal. Orders get a note when an SMS was not delivered.
+* New - Low stock and out of stock SMS for admins.
+* New - New user SMS for admins, and a welcome SMS for the new user.
+* New - Contact Form 7: an SMS to you, the visitor or both, set up per form.
+* New - REST API to send SMS and read the log.
+* New - WP-CLI commands: `wp sms send`, `wp sms test` and `wp sms logs`.
+* New - Abilities for AI agents on WordPress 6.9 and later: SMS status, SMS log and test SMS.
+* New - Site Health checks for the gateway, the queue and HTTPS.
+* Improvement - The Notifications screen works without WooCommerce.
+
 = 2.1.1 =
 * New - Christmas & New Year Sale notice: 60% OFF every BeautifulPlugins Pro plugin with code XMAS60, until January 3, 2027. Only administrators see it, on the SMS Manager screens and the Plugins screen. It can be snoozed or dismissed, and it is hidden while SMS Manager Pro is active.
 

@@ -4,7 +4,9 @@ namespace SMSManager\Admin;
 
 use SMSManager\Gateways\Gateway;
 use SMSManager\Logs;
+use SMSManager\Notifications\Stock;
 use SMSManager\Notifications\WooCommerce;
+use SMSManager\Notifications\WordPress;
 use SMSManager\Sender;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
@@ -189,6 +191,16 @@ class Admin {
 		$total = function_exists( 'wc_price' ) ? smsm_to_plain_text( wc_price( 49.90 ) ) : '49.90';
 
 		return array(
+			'{first_name}'         => __( 'Alex', 'sms-manager' ),
+			'{last_name}'          => __( 'Smith', 'sms-manager' ),
+			'{display_name}'       => __( 'Alex Smith', 'sms-manager' ),
+			'{username}'           => 'alex',
+			'{user_email}'         => 'alex@example.com',
+			'{user_role}'          => translate_user_role( 'Subscriber' ),
+			'{product_name}'       => __( 'Coffee mug', 'sms-manager' ),
+			'{product_sku}'        => 'MUG-01',
+			'{stock_quantity}'     => '2',
+			'{product_url}'        => home_url( '/product/coffee-mug/' ),
 			'{order_number}'       => '1042',
 			'{order_status}'       => __( 'Processing', 'sms-manager' ),
 			'{order_total}'        => $total,
@@ -320,12 +332,55 @@ class Admin {
 
 		$has_woocommerce = smsm_is_woocommerce_active();
 		$statuses        = $has_woocommerce ? WooCommerce::get_statuses() : array();
-		$merge_tags      = $has_woocommerce ? WooCommerce::get_merge_tags() : array();
 		$settings        = smsm_get_notification_settings();
+		$tabs            = self::get_notification_tabs();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display-only tab switch.
-		$tab = isset( $_GET['tab'] ) && in_array( sanitize_key( wp_unslash( $_GET['tab'] ) ), array( 'customer', 'admin', 'other' ), true ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'customer';
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		$tab = isset( $tabs[ $tab ] ) ? $tab : (string) key( $tabs );
+
+		$alerts_class = self::get_alerts_class( $tab );
+		$merge_tags   = '' !== $alerts_class ? call_user_func( array( $alerts_class, 'get_merge_tags' ) ) : WooCommerce::get_merge_tags();
 
 		require __DIR__ . '/views/notifications.php';
+	}
+
+	/**
+	 * Get the tabs of the Notifications screen. The order and stock tabs need WooCommerce.
+	 *
+	 * @since 2.2.0
+	 * @return array Tab ID => label.
+	 */
+	public static function get_notification_tabs() {
+		$tabs = array();
+
+		if ( smsm_is_woocommerce_active() ) {
+			$tabs = array(
+				'customer' => __( 'Customer SMS', 'sms-manager' ),
+				'admin'    => __( 'Admin SMS', 'sms-manager' ),
+				'other'    => __( 'Order notes', 'sms-manager' ),
+				'stock'    => __( 'Stock', 'sms-manager' ),
+			);
+		}
+
+		$tabs['wordpress'] = __( 'WordPress', 'sms-manager' ); // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText -- Tab ID.
+
+		return $tabs;
+	}
+
+	/**
+	 * Get the class that holds the alerts of a tab.
+	 *
+	 * @param string $tab The tab ID.
+	 *
+	 * @since 2.2.0
+	 * @return string The class name, or empty for the order tabs.
+	 */
+	protected static function get_alerts_class( $tab ) {
+		if ( 'stock' === $tab ) {
+			return Stock::class;
+		}
+
+		return 'wordpress' === $tab ? WordPress::class : ''; // phpcs:ignore WordPress.WP.CapitalPDangit.MisspelledInText -- Tab ID.
 	}
 
 	/**
@@ -692,9 +747,38 @@ class Admin {
 		$settings = smsm_get_notification_settings();
 		$bad      = array();
 		$tab      = isset( $_POST['tab'] ) ? sanitize_key( wp_unslash( $_POST['tab'] ) ) : 'customer';
-		$statuses = smsm_is_woocommerce_active() ? array_keys( WooCommerce::get_statuses() ) : array();
 
-		if ( in_array( $tab, array( 'customer', 'admin' ), true ) ) {
+		if ( ! isset( self::get_notification_tabs()[ $tab ] ) ) {
+			$this->back( smsm_admin_url( 'notifications' ), __( 'Nothing was saved. Try again.', 'sms-manager' ), 'error' );
+		}
+
+		$alerts_class = self::get_alerts_class( $tab );
+		$statuses     = smsm_is_woocommerce_active() ? array_keys( WooCommerce::get_statuses() ) : array();
+
+		if ( '' !== $alerts_class ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized per field below.
+			$posted = isset( $_POST['alerts'] ) && is_array( $_POST['alerts'] ) ? wp_unslash( $_POST['alerts'] ) : array();
+
+			foreach ( array_keys( call_user_func( array( $alerts_class, 'get_alerts' ) ) ) as $id ) {
+				$item  = isset( $posted[ $id ] ) && is_array( $posted[ $id ] ) ? $posted[ $id ] : array();
+				$valid = array();
+
+				foreach ( smsm_parse_phone_list( isset( $item['recipients'] ) ? sanitize_textarea_field( $item['recipients'] ) : '' ) as $phone ) {
+					$formatted = smsm_format_phone_number( $phone, smsm_get_default_country() );
+					if ( smsm_is_valid_phone_number( $formatted ) ) {
+						$valid[] = $formatted;
+					} else {
+						$bad[] = $phone;
+					}
+				}
+
+				$settings['alerts'][ $id ] = array(
+					'enabled'    => isset( $item['enabled'] ) ? 'yes' : 'no',
+					'template'   => isset( $item['template'] ) ? sanitize_textarea_field( $item['template'] ) : '',
+					'recipients' => implode( "\n", array_unique( $valid ) ),
+				);
+			}
+		} elseif ( in_array( $tab, array( 'customer', 'admin' ), true ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized per field below.
 			$posted = isset( $_POST['notifications'] ) && is_array( $_POST['notifications'] ) ? wp_unslash( $_POST['notifications'] ) : array();
 
@@ -759,12 +843,8 @@ class Admin {
 		$this->verify_request( 'smsm_send_test' );
 
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Verified in verify_request().
-		$phone   = isset( $_POST['test_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['test_phone'] ) ) : '';
-		$message = isset( $_POST['test_message'] ) && '' !== trim( sanitize_textarea_field( wp_unslash( $_POST['test_message'] ) ) ) ? sanitize_textarea_field( wp_unslash( $_POST['test_message'] ) ) : sprintf(
-			/* translators: %s: site name */
-			__( 'This is a test SMS from %s. SMS Manager is working.', 'sms-manager' ),
-			smsm_to_plain_text( get_bloginfo( 'name' ) )
-		);
+		$phone    = isset( $_POST['test_phone'] ) ? sanitize_text_field( wp_unslash( $_POST['test_phone'] ) ) : '';
+		$message  = isset( $_POST['test_message'] ) && '' !== trim( sanitize_textarea_field( wp_unslash( $_POST['test_message'] ) ) ) ? sanitize_textarea_field( wp_unslash( $_POST['test_message'] ) ) : smsm_get_test_message();
 		$redirect = isset( $_POST['redirect'] ) ? esc_url_raw( wp_unslash( $_POST['redirect'] ) ) : smsm_admin_url();
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 

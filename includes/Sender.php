@@ -211,13 +211,13 @@ class Sender {
 			Logs::update(
 				$row->id,
 				array(
-					'status'             => $gateway->is_live() ? 'sent' : 'test',
 					'gateway'            => $gateway->get_id(),
 					'gateway_message_id' => isset( $result['id'] ) ? substr( (string) $result['id'], 0, 191 ) : '',
 					'attempts'           => $attempts,
 					'error'              => empty( $errors ) ? null : implode( ' | ', $errors ),
 				)
 			);
+			Logs::finish_queued( $row->id, $gateway->is_live() ? 'sent' : 'test' );
 
 			if ( $gateway->is_live() ) {
 				update_option( 'smsm_sent_count', absint( get_option( 'smsm_sent_count', 0 ) ) + 1, false );

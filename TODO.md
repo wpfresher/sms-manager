@@ -1,4 +1,4 @@
-Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-12-22: Free 2.0.1 and Pro 1.0.0 live; Free 2.1.0 and Pro 1.1.0 in progress, code done)
+Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-12-27: Free 2.2.0 in release, Free 2.1.1 and Pro 1.1.0 live)
 
 The artifact is the source of truth: every release, item details (problem, impact, effort, files), the content tracker, competitors, risks and the shipped log. This file mirrors only the current release for Free and Pro.
 
@@ -24,45 +24,57 @@ Free 1.4.0, 2.0.0 and 2.0.1 are live on WordPress.org and Pro 1.0.0 was released
 - [ ] [F-012, P-002] Live test the gateways with real or trial accounts (open decision: gateway test accounts).
 - [ ] [P-006] Add SMS Manager Pro to the All Access Pass page, if that is the decision.
 
+## Free 2.2.0 — WordPress alerts and integrations (branch `release/2.2.0`)
+
+Code, readme and `content/` are done; 373 integration assertions pass. Run the suites one after another: they share the options and the log.
+
+- [x] [F-035] New user, welcome, low stock and out-of-stock SMS. *(code done)*
+- [x] [F-036] Delivery reports with signed addresses for the six gateways (`includes/Webhooks.php`). Clickatell needs its address pasted in the portal. *(code done)*
+  - [ ] Check one real report per gateway once there are test accounts.
+- [x] [F-037] Contact Form 7 SMS tab (`includes/Integrations/ContactForm7.php`). *(code done)*
+- [x] [F-038] REST API (`includes/Rest/Controller.php`) and WP-CLI (`includes/Cli.php`). *(code done)*
+- [x] [F-039] Abilities for AI agents. *(code done)*
+- [x] [F-040] Site Health checks. *(code done)*
+
+After the update check offers 2.2.0:
+- [ ] Website: docs `notifications`, `logs`, `developers`, `faq`, `gateways`, the docs index, and the free landing page.
+
 ## Free 2.1.1 — Christmas & New Year Sale notice (branch `release/2.1.1`)
 
-- [ ] Merge the pull request and tag `v2.1.1` before the sale ends on 2027-01-03. *(code and readme done)*
+- [x] Live on WordPress.org since 2026-12-23.
 - [ ] After the sale: remove `includes/Admin/SaleNotice.php` or point it at the next sale with a new ID and end date.
 
 ## Free 2.1.0 — Phone login and OTP (branch `release/2.1.0`)
 
-Code, readme and `content/` are done; 215 integration assertions pass (`tests/integration/*.php`). In review, not released yet.
+Code, readme and `content/` are done; 215 integration assertions pass (`tests/integration/*.php`). Released, and the website content is published (2026-12-25). Only the screenshots are open.
 
-- [ ] [F-028] OTP login and phone + password login — wp-login.php, My Account, `[smsm_login]`, SMS Login block. *(code done)*
-- [ ] [F-029] OTP security and SMS-pumping protection — allowed countries, limits per number, IP and hour, optional Turnstile. *(code done)*
-- [ ] [F-030] Phone registration and SMS password reset. *(code done)*
-- [ ] [F-031] Checkout SMS opt-in and phone check, block and classic. *(code done)*
-- [ ] [F-032] OTP autofill and accessibility. *(code done)*
+- [x] [F-028] OTP login and phone + password login — wp-login.php, My Account, `[smsm_login]`, SMS Login block. *(code done)*
+- [x] [F-029] OTP security and SMS-pumping protection — allowed countries, limits per number, IP and hour, optional Turnstile. *(code done)*
+- [x] [F-030] Phone registration and SMS password reset. *(code done)*
+- [x] [F-031] Checkout SMS opt-in and phone check, block and classic. *(code done)*
+- [x] [F-032] OTP autofill and accessibility. *(code done)*
 - [ ] [F-033] Login in the wizard and dashboard. *(code done)*
 - [ ] [F-034] Listing update for login. *(title, description, tag and FAQ done)*
   - [ ] Screenshot of the login form.
-- [ ] [F-017] Phone validation against each country's numbering plan, with bundled data instead of libphonenumber and intl-tel-input. *(code done)*
+- [x] [F-017] Phone validation against each country's numbering plan, with bundled data instead of libphonenumber and intl-tel-input. *(code done)*
 
-Before the release:
-- [ ] Merge the pull request and tag the release.
-- [ ] Publish the new docs page https://beautifulplugins.com/docs/sms-manager/login-otp/ and update the others and the landing page from `content/`.
+After the release:
+- [x] Published the docs page https://beautifulplugins.com/docs/sms-manager/login-otp/ and updated the others and both landing pages (2026-12-25).
 
 ## Pro 1.1.0 — Verified checkout and secure login (branch `release/1.1.0`, repo `sms-manager-pro`)
 
-Code and `content/` are done; 327 integration assertions pass. In review, not released yet. Release after Free 2.1.0.
+Code and `content/` are done; 327 integration assertions pass. Released on GitHub 2026-12-22, in the store since 2026-12-25, and the website content is published. Only the live tests are open.
 
-- [ ] [P-007] Order verification for COD, bank transfer and check. *(code done)*
+- [x] [P-007] Order verification for COD, bank transfer and check. *(code done)*
 - [ ] [P-008] Two-factor login with trusted devices and backup codes. *(code done)*
   - [ ] Log in once with a real SMS code. Only the backup code was tried in the browser.
-- [ ] [P-009] Login popup, colours, redirects by role, login before checkout. *(code done)*
+- [x] [P-009] Login popup, colours, redirects by role, login before checkout. *(code done)*
 - [ ] [P-010] WhatsApp Cloud API with SMS fallback and delivery reports. *(code done)*
   - [ ] Test with a real Meta account, including the webhook.
-- [ ] [P-002 remainder] Several custom HTTP gateways. *(code done)*
-- [ ] [P-004 remainder] Customer role and first order conditions. *(code done)*
+- [x] [P-002 remainder] Several custom HTTP gateways. *(code done)*
+- [x] [P-004 remainder] Customer role and first order conditions. *(code done)*
 
 ## Next up
-
-**Free 2.2.0 — WordPress alerts and integrations:** F-035 to F-040 (see the artifact)
 
 **Pro 1.2.0 — Revenue recovery:** P-011 to P-014
 

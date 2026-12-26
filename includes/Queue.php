@@ -60,19 +60,31 @@ class Queue {
 	 * @return void
 	 */
 	public static function push( $log_id, $delay = 0 ) {
-		$args = array( 'log_id' => absint( $log_id ) );
+		self::schedule( self::SEND_HOOK, array( 'log_id' => absint( $log_id ) ), $delay );
+	}
 
+	/**
+	 * Run a hook in the background.
+	 *
+	 * @param string $hook  The hook.
+	 * @param array  $args  The hook arguments.
+	 * @param int    $delay Seconds to wait.
+	 *
+	 * @since 2.2.0
+	 * @return void
+	 */
+	public static function schedule( $hook, $args, $delay = 0 ) {
 		if ( function_exists( 'as_schedule_single_action' ) && function_exists( 'as_enqueue_async_action' ) ) {
 			if ( $delay > 0 ) {
-				as_schedule_single_action( time() + $delay, self::SEND_HOOK, $args, self::GROUP );
+				as_schedule_single_action( time() + $delay, $hook, $args, self::GROUP );
 			} else {
-				as_enqueue_async_action( self::SEND_HOOK, $args, self::GROUP );
+				as_enqueue_async_action( $hook, $args, self::GROUP );
 			}
 
 			return;
 		}
 
-		wp_schedule_single_event( time() + max( 0, (int) $delay ), self::SEND_HOOK, $args );
+		wp_schedule_single_event( time() + max( 0, (int) $delay ), $hook, $args );
 	}
 
 	/**
@@ -128,6 +140,7 @@ class Queue {
 	public static function unschedule_all() {
 		wp_clear_scheduled_hook( self::PURGE_HOOK );
 		wp_unschedule_hook( self::SEND_HOOK );
+		wp_unschedule_hook( Notifications\WordPress::WELCOME_HOOK );
 
 		if ( function_exists( 'as_unschedule_all_actions' ) ) {
 			as_unschedule_all_actions( '', array(), self::GROUP );

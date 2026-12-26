@@ -121,6 +121,11 @@ class Textlocal extends Gateway {
 			$body['unicode'] = 'true';
 		}
 
+		$report_url = $this->get_report_url( $args );
+		if ( '' !== $report_url ) {
+			$body['receipt_url'] = $report_url;
+		}
+
 		$response = $this->request( $url, array( 'body' => $body ) );
 
 		if ( is_wp_error( $response ) ) {
@@ -136,5 +141,36 @@ class Textlocal extends Gateway {
 		}
 
 		return array( 'id' => isset( $data['messages'][0]['id'] ) ? (string) $data['messages'][0]['id'] : ( isset( $data['batch_id'] ) ? (string) $data['batch_id'] : '' ) );
+	}
+
+	/**
+	 * Whether the gateway reports if a message was delivered.
+	 *
+	 * @since 2.2.0
+	 * @return bool
+	 */
+	public function supports_delivery_reports() {
+		return true;
+	}
+
+	/**
+	 * Read the delivery reports in a request of the gateway.
+	 *
+	 * @param array $params The request parameters.
+	 *
+	 * @since 2.2.0
+	 * @return array[]
+	 */
+	public function get_delivery_reports( $params ) {
+		$status = isset( $params['status'] ) && is_string( $params['status'] ) ? strtoupper( $params['status'] ) : '';
+		$errors = array(
+			'U' => __( 'Undelivered', 'sms-manager' ),
+			'I' => __( 'Invalid number', 'sms-manager' ),
+			'E' => __( 'Expired', 'sms-manager' ),
+			'B' => __( 'Blocked, for example by the Do Not Disturb register', 'sms-manager' ),
+		);
+
+		// The receipt holds no message ID: the address tells which message it is.
+		return array( $this->report( '', $status, array( 'd' ), array( 'u', 'i', 'e', 'b' ), isset( $errors[ $status ] ) ? $errors[ $status ] : '' ) );
 	}
 }

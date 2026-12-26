@@ -347,6 +347,20 @@ class LogsTable extends \WP_List_Table {
 				/* translators: %s: order number */
 				$html .= '<br><a href="' . esc_url( $order->get_edit_order_url() ) . '">' . esc_html( sprintf( __( 'Order #%s', 'sms-manager' ), $order->get_order_number() ) ) . '</a>';
 			}
+		} elseif ( 'user' === $item->object_type && $item->object_id ) {
+			$user = get_userdata( $item->object_id );
+			$link = $user ? get_edit_user_link( $user->ID ) : '';
+			if ( $link ) {
+				$html .= '<br><a href="' . esc_url( $link ) . '">' . esc_html( $user->display_name ) . '</a>';
+			}
+		} elseif ( in_array( $item->object_type, array( 'product', 'cf7_form' ), true ) && $item->object_id ) {
+			// A variation is edited on its product.
+			$parent = wp_get_post_parent_id( $item->object_id );
+			$link   = 'product' === $item->object_type ? get_edit_post_link( $parent ? $parent : $item->object_id ) : admin_url( 'admin.php?page=wpcf7&action=edit&post=' . $item->object_id );
+			$title  = get_the_title( $item->object_id );
+			if ( $link && '' !== $title ) {
+				$html .= '<br><a href="' . esc_url( $link ) . '">' . esc_html( $title ) . '</a>';
+			}
 		}
 
 		return $html;
@@ -369,6 +383,14 @@ class LogsTable extends \WP_List_Table {
 			'otp_reset'    => __( 'Password reset code', 'sms-manager' ),
 			'otp_register' => __( 'Registration code', 'sms-manager' ),
 			'otp_link'     => __( 'Phone number check', 'sms-manager' ),
+			'new_user'     => __( 'New user', 'sms-manager' ),
+			'welcome'      => __( 'Welcome SMS', 'sms-manager' ),
+			'low_stock'    => __( 'Low stock', 'sms-manager' ),
+			'out_of_stock' => __( 'Out of stock', 'sms-manager' ),
+			'cf7_admin'    => __( 'Contact form', 'sms-manager' ),
+			'cf7_visitor'  => __( 'Contact form, to the visitor', 'sms-manager' ),
+			'rest_api'     => __( 'REST API', 'sms-manager' ),
+			'wp_cli'       => __( 'WP-CLI', 'sms-manager' ),
 		);
 
 		if ( isset( $labels[ $context ] ) ) {

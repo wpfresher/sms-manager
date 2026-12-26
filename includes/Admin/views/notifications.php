@@ -5,6 +5,8 @@
  * @var bool   $has_woocommerce Whether WooCommerce is active.
  * @var array  $statuses        Order statuses.
  * @var array  $merge_tags      Merge tags.
+ * @var array  $tabs            Tab ID => label.
+ * @var string $alerts_class    The class with the alerts of the tab, empty for the order tabs.
  * @var array  $settings        Notification settings.
  * @var string $tab             The current tab.
  *
@@ -16,25 +18,18 @@ use SMSManager\Notifications\WooCommerce;
 
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly.
 
-$smsm_tabs = array(
-	'customer' => __( 'Customer SMS', 'sms-manager' ),
-	'admin'    => __( 'Admin SMS', 'sms-manager' ),
-	'other'    => __( 'Order notes', 'sms-manager' ),
-);
-?>
-<?php
 \SMSManager\Admin\Admin::header(
 	__( 'Notifications', 'sms-manager' ),
-	array( 'subtitle' => __( 'Choose which order updates send an SMS, and what each message says.', 'sms-manager' ) )
+	array( 'subtitle' => __( 'Choose which events send an SMS, and what each message says.', 'sms-manager' ) )
 );
 ?>
 
 	<?php if ( ! $has_woocommerce ) : ?>
-		<div class="notice notice-warning inline"><p><?php esc_html_e( 'Order SMS need WooCommerce. Install and activate WooCommerce to set them up.', 'sms-manager' ); ?></p></div>
-	<?php else : ?>
+		<div class="notice notice-info inline"><p><?php esc_html_e( 'Order and stock SMS need WooCommerce. Install and activate WooCommerce to set them up.', 'sms-manager' ); ?></p></div>
+	<?php endif; ?>
 
 	<nav class="nav-tab-wrapper smsm-tabs">
-		<?php foreach ( $smsm_tabs as $smsm_key => $smsm_label ) : ?>
+		<?php foreach ( $tabs as $smsm_key => $smsm_label ) : ?>
 			<a href="<?php echo esc_url( smsm_admin_url( 'notifications', array( 'tab' => $smsm_key ) ) ); ?>" class="nav-tab<?php echo $smsm_key === $tab ? ' nav-tab-active' : ''; ?>"><?php echo esc_html( $smsm_label ); ?></a>
 		<?php endforeach; ?>
 	</nav>
@@ -51,7 +46,9 @@ $smsm_tabs = array(
 			<?php endforeach; ?>
 		</div>
 
-		<?php if ( 'other' === $tab ) : ?>
+		<?php if ( '' !== $alerts_class ) : ?>
+			<?php require __DIR__ . '/alerts.php'; ?>
+		<?php elseif ( 'other' === $tab ) : ?>
 			<?php
 			$smsm_note = isset( $settings['customer_note'] ) && is_array( $settings['customer_note'] ) ? $settings['customer_note'] : array();
 			$smsm_text = ! empty( $smsm_note['template'] ) ? $smsm_note['template'] : WooCommerce::get_default_note_template();
@@ -128,7 +125,7 @@ $smsm_tabs = array(
 		/**
 		 * Fires below the notification settings of a tab.
 		 *
-		 * @param string $tab The tab: customer, admin or other.
+		 * @param string $tab The tab: customer, admin, other, stock or the WordPress tab.
 		 *
 		 * @since 2.0.0
 		 */
@@ -137,5 +134,4 @@ $smsm_tabs = array(
 
 		<?php submit_button( __( 'Save notifications', 'sms-manager' ) ); ?>
 	</form>
-	<?php endif; ?>
 <?php \SMSManager\Admin\Admin::footer(); ?>

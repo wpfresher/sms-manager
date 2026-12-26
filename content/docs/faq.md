@@ -19,7 +19,10 @@ Yes. SMS Manager is free on WordPress.org with no limits on messages. You pay yo
 Only to the SMS gateway you choose, to deliver your messages. If you add Cloudflare Turnstile keys, the login form also loads Cloudflare's bot check. There is no tracking. **Pro** sends messages to Meta if you turn on WhatsApp, and also contacts beautifulplugins.com to check your licence and offer updates.
 
 **Does it work without WooCommerce?**
-The gateways, test SMS, phone login, the SMS log and `smsm_send_sms()` work without WooCommerce. Order SMS need WooCommerce 8.9 or later.
+The gateways, test SMS, phone login, new user alerts, Contact Form 7 messages, the SMS log and `smsm_send_sms()` work without WooCommerce. Order and stock SMS need WooCommerce 8.9 or later.
+
+**Can an AI agent use it?**
+Yes, on WordPress 6.9 or later. An administrator's agent can check the SMS status, read the log and send a test SMS through the Abilities API. It cannot send other messages. See [AI agents](https://beautifulplugins.com/docs/sms-manager/developers/#ai-agents).
 
 **Is it compatible with HPOS and the block checkout?**
 Yes, both.
@@ -87,6 +90,12 @@ The Pro features stop and the free plugin keeps sending through its own gateways
 
 ## Troubleshooting
 
+**Where do I start?**
+Open **Tools → Site Health**. SMS Manager checks three things there: a gateway is set up and accepts messages, no SMS is stuck in the queue, and delivery reports can reach your site over HTTPS. The checks read your settings and the log, and send nothing to the gateway. Then look at **SMS Manager → Logs** for the reason of a single SMS.
+
+**SMS stay on Sent and never change to Delivered.**
+The gateway has not sent a [delivery report](https://beautifulplugins.com/docs/sms-manager/logs/#delivery-reports). Clickatell needs the report address in its portal. Other causes are a site without a public address, a firewall or security plugin that blocks the WordPress REST API for visitors, or a phone network that does not confirm delivery. If you changed the salts in `wp-config.php`, copy the Clickatell address again.
+
 **No SMS is sent when an order changes status.**
 Check, in order: **Send automatic SMS** is on (**SMS Manager → Settings**); **Test mode** is off (**SMS Manager → Gateways**), or the SMS is in the log as **Test**; the status is ticked under **SMS Manager → Notifications**; the order has a billing or shipping phone. Then open **SMS Manager → Logs**: every attempt is there with its reason.
 
@@ -94,7 +103,7 @@ Check, in order: **Send automatic SMS** is on (**SMS Manager → Settings**); **
 Background SMS are sent by Action Scheduler or WP-Cron, which run when your site gets visits. On a quiet site, or with WP-Cron disabled, set up a server cron job, or turn off **Send automatic SMS in the background** under **SMS Manager → Settings**. You can see pending jobs under **WooCommerce → Status → Scheduled Actions**, group `sms-manager`.
 
 **The log shows Failed with a gateway error.**
-The error is the gateway's own message. The most common causes are wrong credentials, no balance, a sender ID that is not approved for the destination country, or a trial account that can only text verified numbers. Fix it in the gateway's console, then click **Resend**.
+The error is the gateway's own message. The most common causes are wrong credentials, no balance, a sender ID that is not approved for the destination country, or a trial account that can only text verified numbers. Fix it in the gateway's console, then click **Send again**.
 
 **The log says the number is not valid.**
 The number could not be turned into an international number. Make sure customers enter their country, or a number with the + and calling code. The order note shows the number that was used.
