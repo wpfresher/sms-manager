@@ -1,4 +1,4 @@
-Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-12-27: Free 2.2.0 in release, Free 2.1.1 and Pro 1.1.0 live)
+Roadmap artifact: https://claude.ai/artifact/KQNAnYo7Gre4dRsQagfjCu (last synced 2026-12-27: Free 2.2.0 released on 2026-12-26 at 18:08 UTC, Pro 1.1.0 live)
 
 The artifact is the source of truth: every release, item details (problem, impact, effort, files), the content tracker, competitors, risks and the shipped log. This file mirrors only the current release for Free and Pro.
 
@@ -24,7 +24,7 @@ Free 1.4.0, 2.0.0 and 2.0.1 are live on WordPress.org and Pro 1.0.0 was released
 - [ ] [F-012, P-002] Live test the gateways with real or trial accounts (open decision: gateway test accounts).
 - [ ] [P-006] Add SMS Manager Pro to the All Access Pass page, if that is the decision.
 
-## Free 2.2.0 — WordPress alerts and integrations (branch `release/2.2.0`)
+## Free 2.2.0 — WordPress alerts and integrations (released 2026-12-26)
 
 Code, readme and `content/` are done; 373 integration assertions pass. Run the suites one after another: they share the options and the log.
 
@@ -36,7 +36,7 @@ Code, readme and `content/` are done; 373 integration assertions pass. Run the s
 - [x] [F-039] Abilities for AI agents. *(code done)*
 - [x] [F-040] Site Health checks. *(code done)*
 
-After the update check offers 2.2.0:
+After the update check offers 2.2.0 (about 2026-12-27, 00:08 UTC):
 - [ ] Website: docs `notifications`, `logs`, `developers`, `faq`, `gateways`, the docs index, and the free landing page.
 
 ## Free 2.1.1 — Christmas & New Year Sale notice (branch `release/2.1.1`)
@@ -75,6 +75,8 @@ Code and `content/` are done; 327 integration assertions pass. Released on GitHu
 - [x] [P-004 remainder] Customer role and first order conditions. *(code done)*
 
 ## Next up
+
+**Free 2.3.0 — Polish, React admin and reach:** F-041 to F-046, on branch `release/2.3.0`. Also remove the sale notice after 3 January 2027.
 
 **Pro 1.2.0 — Revenue recovery:** P-011 to P-014
 
