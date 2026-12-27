@@ -36,8 +36,7 @@ Code, readme and `content/` are done; 373 integration assertions pass. Run the s
 - [x] [F-039] Abilities for AI agents. *(code done)*
 - [x] [F-040] Site Health checks. *(code done)*
 
-After the update check offers 2.2.0 (about 2026-12-27, 00:08 UTC):
-- [ ] Website: docs `notifications`, `logs`, `developers`, `faq`, `gateways`, the docs index, and the free landing page.
+- [x] Website: docs `notifications`, `logs`, `developers`, `faq`, `gateways`, the docs index, and the free landing page (2026-12-27).
 
 ## Free 2.1.1 — Christmas & New Year Sale notice (branch `release/2.1.1`)
 
